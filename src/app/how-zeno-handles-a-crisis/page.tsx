@@ -28,6 +28,20 @@ import type { Metadata, Viewport } from "next";
 /** Flip only when the clinician has signed and counsel has cleared every bracket (a bracket left fails the build). */
 const PUBLISHED = false;
 
+/*
+ * The root layout (src/app/layout.tsx, outside this page's slice) writes a SoftwareApplication JSON-LD into every
+ * page's head, this one included: the App Store downloadUrl and the marketing description. A page cannot remove a
+ * root layout's head, so the call is the lead's, recorded in the app repo's docs/zeno/build/DECISIONS.md before
+ * publishing: render that JSON-LD on the home page only (move it into src/app/page.tsx), or accept it here. Set this
+ * to true only once that call is recorded (and, if the call was to move it, made); until then the publish build fails.
+ */
+const ROOT_JSON_LD_CALL_RECORDED = false;
+if (PUBLISHED && !ROOT_JSON_LD_CALL_RECORDED) {
+  throw new Error(
+    "how-zeno-handles-a-crisis: the root layout's App Store JSON-LD call is not recorded (DECISIONS.md) at publish",
+  );
+}
+
 const PAGE_TITLE = "How Zeno handles a crisis";
 const PAGE_DESCRIPTION =
   "What Zeno, the AI coach inside Awekn, does when a message mentions suicide, self-harm or a crisis, and the lines it shows.";
