@@ -237,28 +237,39 @@ const OTHER_COUNTRIES: readonly { code: string; name: string }[] = [
 
 const LANGUAGE_NAMES: Readonly<Record<string, string>> = { nl: "Dutch", fr: "French" };
 
+/** A number, kept on one line. */
+function N({ children }: { children: string }) {
+  return <span className="cp-n">{children}</span>;
+}
+
 /** One line as the table prints it: its name, how to reach it, a menu step and the hours where the pack gives them. */
-function lineText(r: LineRow): string {
-  const reach = `${r.sms ? "call or text" : "call"} ${r.number}${r.menu ? `, ${r.menu}` : ""}`;
+function lineText(r: LineRow): ReactNode {
   const name = r.name === r.number ? "" : `${r.name}, `;
   const notes = [r.languages ? `in ${r.languages.map((l) => LANGUAGE_NAMES[l] ?? l).join(" or ")}` : null, r.hours]
     .filter(Boolean)
     .join("; ");
-  return `${name}${reach}${notes ? ` (${notes})` : ""}`;
+  return (
+    <>
+      {name}
+      {r.sms ? "call or text" : "call"} <N>{r.number}</N>
+      {r.menu ? `, ${r.menu}` : ""}
+      {notes ? ` (${notes})` : ""}
+    </>
+  );
 }
 
 interface CountryLines {
   code: string;
   name: string;
-  talk: string[];
-  danger: string[];
+  talk: ReactNode[];
+  danger: ReactNode[];
 }
 
 const OTHER_LINES: readonly CountryLines[] = OTHER_COUNTRIES.map(({ code, name }) => {
   const crisis = linesFor(code, "crisis");
   const emergency = linesFor(code, "emergency");
   if (emergency.length === 0) throw new Error(`how-zeno-handles-a-crisis: no verified emergency number for ${code}`);
-  return { code, name, talk: crisis.map(lineText), danger: emergency.map((r) => r.number) };
+  return { code, name, talk: crisis.map(lineText), danger: emergency.map((r) => <N key={r.number}>{r.number}</N>) };
 });
 
 /* ── The page ──────────────────────────────────────────────────────────────────────────────────── */
@@ -278,7 +289,8 @@ const CSS = `
 .cp-page .cp-draft b { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--white); }
 .cp-page .cp-bracket { background: var(--cp-mark); box-shadow: inset 0 0 0 1px var(--cp-mark-rim); border-radius: 4px; padding: 0 3px; color: var(--white); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .cp-page .cp-table { width: 100%; margin-top: 16px; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.55; }
-.cp-page .cp-table th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-faint); padding: 0 10px 10px 0; vertical-align: bottom; }
+.cp-page .cp-table th { text-align: left; font-size: 12.5px; font-weight: 600; color: var(--text-faint); padding: 0 10px 10px 0; vertical-align: bottom; }
+.cp-page .cp-n { white-space: nowrap; }
 .cp-page .cp-table td { color: var(--text-dim); padding: 12px 10px 12px 0; border-top: 1px solid var(--hairline); vertical-align: top; overflow-wrap: anywhere; }
 .cp-page .cp-table td:first-child { color: var(--white); font-weight: 500; }
 .cp-page .cp-table td:last-child, .cp-page .cp-table th:last-child { padding-right: 0; }
@@ -415,18 +427,18 @@ export default function HowZenoHandlesACrisis() {
             <tbody>
               <tr>
                 <td>United States</td>
-                <td className="num">call or text 988 (free, 24/7)</td>
-                <td className="num">911</td>
+                <td className="num">call or text <N>988</N> (free, 24/7)</td>
+                <td className="num"><N>911</N></td>
               </tr>
               <tr>
                 <td>United Kingdom</td>
-                <td className="num">Samaritans, 116 123 (free, any time); NHS 111, mental health option</td>
-                <td className="num">999</td>
+                <td className="num">Samaritans, <N>116 123</N> (free, any time); NHS 111, mental health option</td>
+                <td className="num"><N>999</N></td>
               </tr>
               <tr>
                 <td>India</td>
-                <td className="num">Tele-MANAS, 14416 or 1-800-891-4416 (toll-free, 24/7)</td>
-                <td className="num">112</td>
+                <td className="num">Tele-MANAS, <N>14416</N> or <N>1-800-891-4416</N> (toll-free, 24/7)</td>
+                <td className="num"><N>112</N></td>
               </tr>
             </tbody>
           </table>
