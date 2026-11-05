@@ -132,7 +132,7 @@ const AMEND = {
       // :14, daily 6 and weekly 26 days, each then 1 noncurrent day; 20261101100100_zeno_thread_feed.sql:2314, "the
       // longest backup window, 29"), 30 with S3's removal lag (MEMORY_DURABILITY_PLAN.md:1019-1023, :1949). Until that
       // job runs (.github/workflows/zeno-db-backup.yml:6, inert) the only backups are Supabase's own, 7 days on Pro
-      // (MEMORY_DURABILITY_PLAN.md:969). Up to 30 days is true in both.
+      // (MEMORY_DURABILITY_PLAN.md:968). Up to 30 days is true in both.
       pack: "remain in our encrypted backups for up to [30] days until they are replaced",
       page: "remain in our encrypted backups for up to 30 days until they are replaced",
     },
