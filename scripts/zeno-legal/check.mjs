@@ -8,6 +8,11 @@
 //                                                     also proves no published paragraph still waits for a word:
 //                                                     no placeholder, and no line the pack keeps "only if the founder
 //                                                     confirms" (settled in the pack and re-vendored, or by AMEND)
+//                                                     Until the pack is re-vendored it passes on AMEND alone: the
+//                                                     vendored pack still reads "[30]" and still waits on the founder
+//                                                     for 3.2 A, so its pass means the lead's AMEND settled those
+//                                                     lines (awekn DECISIONS 2026-11-05 23:40), not the founder or
+//                                                     the pack, and the pass line says so.
 //
 // Exit 0: pass. Exit 1: a failure. Exit 2: everything else passes but an unsettled line is still on a page (the
 // "[30]" backup days and the subscriber renewal promise): the pages are not ready to push.
@@ -117,7 +122,9 @@ const packWaits = /only if the founder confirms/.test(vendored.replace(/\s+/g, "
 const read = (page) =>
   htmlDir ? readFileSync(join(htmlDir, `${page}.html`), "utf8") : readFileSync(join(root, "src", "app", page, "page.tsx"), "utf8");
 
-// The lead's corrections (WB6 follow-up, 2026-11-05). Evidence in the awekn repo at restore/pre-v3 cee481b80.
+// The lead's corrections (WB6 follow-up, 2026-11-05; awekn DECISIONS 2026-11-05 23:40). Evidence in the awekn repo at
+// the lead's local restore/pre-v3 commit cee481b80 (not yet on origin/restore/pre-v3, which is 03851a0a0; pushed with
+// wip/zeno-p6-WB6b). The cited lines hold there.
 const AMEND = {
   privacy: [
     {
@@ -199,9 +206,6 @@ const pages = {
       // Held (CMP 2.3, F): the GitHub row waits for GitHub's DPF status, checked by the lead before the first backup
       // run; it then returns with its transfer mechanism, and GitHub joins the matching list in section 12.
       "nightly processing of the database for encrypted backups, including Zeno chats and health data",
-      // Health Connect: active calories are no longer requested or read (awekn DECISIONS 2026-11-05 23:00; app.json:213-214,
-      // lib/healthConnect.ts:58-59 ask for Steps and Distance only).
-      "active calories",
       // No trial or intro offer since 2026-10-04 (awekn app/(onboarding)/paywall.tsx:68, lib/revenueCat.ts:708-709): no
       // one starts a trial or is sent a trial reminder, and no analytics event carries a trial flag property.
       "start a trial",
@@ -214,7 +218,13 @@ const pages = {
       "Last updated: November 5, 2026",
       "Transfer Impact Assessments for the remainder (Supabase, RevenueCat), and on Standard Contractual Clauses with the UK and Swiss addenda for Anthropic (Section 6).",
       "our AI provider, Anthropic, stores data in the United States and may process it in other countries (Section 6)",
-      "awekn reads your steps and distance from Google Health Connect",
+      // Health Connect keeps active calories until no Android build that requests READ_ACTIVE_CALORIES_BURNED is in
+      // users' hands: the local awekn commit cee481b80 drops the permission (app.json:213-214, lib/healthConnect.ts:58-59
+      // there), but it takes effect at the next native build, and the Play builds already installed (origin
+      // restore/pre-v3 03851a0a0 app.json:143, lib/healthConnect.ts:61) still request and read it. Once that build
+      // ships, this line narrows to "steps and distance" and "active calories" joins absent (awekn DECISIONS 2026-11-05
+      // 23:40).
+      "awekn reads your steps, distance, and active calories burned from Google Health Connect",
       "Erased data can remain in our encrypted backups for up to 30 days until they are replaced",
     ],
     // CMP 3.1 G: "[30]" holds until the founder and counsel settle the backup days.
@@ -296,4 +306,11 @@ if (unsettledLeft.length) {
   );
   process.exit(2);
 }
-console.log(`zeno legal check: pass${htmlDir ? " (built html)" : ""}${founderSettled ? " (founder settled)" : ""}`);
+// Settled by the pack only once the vendored pack has no placeholder and no longer waits on the founder; until then the
+// lines are settled by the lead's AMEND entries, and the pass says that instead.
+const packSettled = !PLACEHOLDER.test(vendored) && !packWaits;
+const amends = Object.values(AMEND).flat().length;
+const settledBy = packSettled
+  ? " (settled in the pack)"
+  : ` (settled by the lead's AMEND, ${amends} entr${amends === 1 ? "y" : "ies"}, not by the founder or the pack: owed back to COMPLIANCE_PACK.md 3.1 G1 and 3.2 A, then re-vendor)`;
+console.log(`zeno legal check: pass${htmlDir ? " (built html)" : ""}${founderSettled ? settledBy : ""}`);
