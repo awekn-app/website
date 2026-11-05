@@ -5,12 +5,16 @@
 //   node scripts/zeno-legal/check.mjs --html <dir>    checks the built pages instead (<dir>/privacy.html, terms.html),
 //                                                     for example .next/server/app after `npx next build`
 //   node scripts/zeno-legal/check.mjs --founder-settled
-//                                                     only after the founder settles the unsettled lines below in
-//                                                     COMPLIANCE_PACK.md section 3 and the pack is re-vendored
+//                                                     also proves no published paragraph still waits for a word:
+//                                                     no placeholder, and no line the pack keeps "only if the founder
+//                                                     confirms" (settled in the pack and re-vendored, or by AMEND)
 //
 // Exit 0: pass. Exit 1: a failure. Exit 2: everything else passes but an unsettled line is still on a page (the
-// "[30]" backup days and the subscriber renewal promise): the pages are not ready to push until the founder settles
-// them, the pack is re-vendored, the lines are edited and this check passes with --founder-settled.
+// "[30]" backup days and the subscriber renewal promise): the pages are not ready to push.
+//
+// AMEND holds the lead's corrections where the pack's own words are not what the app's code does: the page carries the
+// pack paragraph with that one change, and the pack's words are absent. Each is owed back to COMPLIANCE_PACK.md
+// section 3; once the pack carries the page's words and is re-vendored, its entry fails here and is deleted.
 //
 // Every blockquoted paragraph of CMP section 3 must be the whole text of one element on its page. Every fragment
 // below must appear verbatim in the pack (lines joined) and inside one element of its page. Held lines and the
@@ -106,21 +110,55 @@ const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const htmlDir = argOf("--html");
 const founderSettled = args.includes("--founder-settled");
 const unsettledLeft = [];
-// A settled pack carries no bracketed placeholder, so with --founder-settled none may reach a page.
+// A settled paragraph carries no bracketed placeholder, so with --founder-settled none may reach a page.
 const PLACEHOLDER = /\[\d+\]/;
-if (founderSettled) {
-  // The settled pack is the proof: no placeholder days and no line still waiting for the founder's word.
-  if (PLACEHOLDER.test(vendored)) fail("--founder-settled but the vendored pack still carries a bracketed placeholder");
-  if (/only if the founder confirms/.test(vendored.replace(/\s+/g, " "))) {
-    fail("--founder-settled but the vendored pack still waits for the founder's word (\"only if the founder confirms\")");
-  }
-}
+// The pack's note on 3.2 A: the renewal line is kept "only if the founder confirms it".
+const packWaits = /only if the founder confirms/.test(vendored.replace(/\s+/g, " "));
 const read = (page) =>
   htmlDir ? readFileSync(join(htmlDir, `${page}.html`), "utf8") : readFileSync(join(root, "src", "app", page, "page.tsx"), "utf8");
 
+// The lead's corrections (WB6 follow-up, 2026-11-05). Evidence in the awekn repo at restore/pre-v3 cee481b80.
+const AMEND = {
+  privacy: [
+    {
+      // 3.1 G1: the backup days. Every offsite dump copy is gone within 29 days (scripts/zeno/backup/bucket/lifecycle.json:7,
+      // :14, daily 6 and weekly 26 days, each then 1 noncurrent day; 20261101100100_zeno_thread_feed.sql:2314, "the
+      // longest backup window, 29"), 30 with S3's removal lag (MEMORY_DURABILITY_PLAN.md:1019-1023, :1949). Until that
+      // job runs (.github/workflows/zeno-db-backup.yml:6, inert) the only backups are Supabase's own, 7 days on Pro
+      // (MEMORY_DURABILITY_PLAN.md:969). Up to 30 days is true in both.
+      pack: "remain in our encrypted backups for up to [30] days until they are replaced",
+      page: "remain in our encrypted backups for up to 30 days until they are replaced",
+    },
+  ],
+  terms: [
+    {
+      // 3.2 A: no code keeps a subscriber's limits until a renewal. Every begin reads the one global
+      // zeno_config.allowances (20261020100200_zeno_request_path.sql:318, 20261025100000_zeno_operation.sql:926), and
+      // nothing in lib/zeno, supabase/functions/zeno or the Zeno migrations reads a renewal date.
+      pack: " If you already subscribe, you keep your current limits until your next renewal.",
+      page: "",
+    },
+  ],
+};
+
+function amended(page, paragraphs) {
+  const out = paragraphs.slice();
+  for (const a of AMEND[page] ?? []) {
+    const hits = out.filter((p) => p.includes(a.pack)).length;
+    const count = out.reduce((n, p) => n + p.split(a.pack).length - 1, 0);
+    if (hits !== 1 || count !== 1) {
+      fail(`${page}: AMEND expects the pack to read once: ${a.pack.trim().slice(0, 80)} (found ${count}); if the re-vendored pack carries the page's words, delete the entry`);
+      continue;
+    }
+    const i = out.findIndex((p) => p.includes(a.pack));
+    out[i] = out[i].replace(a.pack, a.page);
+  }
+  return out;
+}
+
 const pages = {
   privacy: {
-    paragraphs: blockquotes(s31),
+    paragraphs: amended("privacy", blockquotes(s31)),
     fragments: [
       // 3.1 C
       "and, if you turn it on, to run Zeno, the AI coach (Section 3A)",
@@ -161,6 +199,14 @@ const pages = {
       // Held (CMP 2.3, F): the GitHub row waits for GitHub's DPF status, checked by the lead before the first backup
       // run; it then returns with its transfer mechanism, and GitHub joins the matching list in section 12.
       "nightly processing of the database for encrypted backups, including Zeno chats and health data",
+      // Health Connect: active calories are no longer requested or read (awekn DECISIONS 2026-11-05 23:00; app.json:213-214,
+      // lib/healthConnect.ts:58-59 ask for Steps and Distance only).
+      "active calories",
+      // No trial or intro offer since 2026-10-04 (awekn app/(onboarding)/paywall.tsx:68, lib/revenueCat.ts:708-709): no
+      // one starts a trial or is sent a trial reminder, and no analytics event carries a trial flag property.
+      "start a trial",
+      "free trial",
+      "trial flag",
     ],
     // 3.1 K has no CMP words: the lead's wording (DECISIONS), Anthropic on SCCs, never on a transfer impact assessment
     // (the DPIA leaves the US TIA to counsel, Q2), and the geography the Anthropic row states.
@@ -168,24 +214,40 @@ const pages = {
       "Last updated: November 5, 2026",
       "Transfer Impact Assessments for the remainder (Supabase, RevenueCat), and on Standard Contractual Clauses with the UK and Swiss addenda for Anthropic (Section 6).",
       "our AI provider, Anthropic, stores data in the United States and may process it in other countries (Section 6)",
+      "awekn reads your steps and distance from Google Health Connect",
+      "Erased data can remain in our encrypted backups for up to 30 days until they are replaced",
     ],
     // CMP 3.1 G: "[30]" holds until the founder and counsel settle the backup days.
     unsettled: ["[30]"],
   },
   terms: {
-    paragraphs: blockquotes(s32),
+    paragraphs: amended("terms", blockquotes(s32)),
     fragments: [
       "Zeno, the AI coach in Section 6A, is only for users aged 18 or over.",
       "(h) use Zeno against Section 6A",
       "Zeno does not read your Regimen entries, and they are never sent to our AI provider.",
     ],
     exact: [],
-    absent: ["7-day free trial"],
+    absent: ["7-day free trial", "you keep your current limits until your next renewal"],
     // CMP 3.2 A: kept only if the founder confirms it.
     unsettled: ["you keep your current limits until your next renewal"],
     contains: ["Last updated: November 5, 2026", "Sections 3, 6, 6A, 7, 8, 12, 13, 14, and 15 survive."],
   },
 };
+
+if (founderSettled) {
+  // Settled: no published paragraph (after AMEND) holds a placeholder, or a line the pack still waits on the founder for.
+  for (const [page, spec] of Object.entries(pages)) {
+    for (const p of spec.paragraphs) {
+      if (PLACEHOLDER.test(p)) fail(`--founder-settled but ${page}'s paragraph still holds ${p.match(PLACEHOLDER)[0]}: ${p.slice(0, 60)}`);
+      for (const u of spec.unsettled ?? []) {
+        if (packWaits && !PLACEHOLDER.test(u) && p.toLowerCase().includes(u.toLowerCase())) {
+          fail(`--founder-settled but ${page} still carries a line the pack keeps only if the founder confirms: ${u}`);
+        }
+      }
+    }
+  }
+}
 
 for (const [page, spec] of Object.entries(pages)) {
   const src = read(page);
