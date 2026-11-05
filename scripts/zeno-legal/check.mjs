@@ -4,6 +4,13 @@
 //   node scripts/zeno-legal/check.mjs --cmp <file>    also proves the vendored copy equals sections 2 and 3 of that pack
 //   node scripts/zeno-legal/check.mjs --html <dir>    checks the built pages instead (<dir>/privacy.html, terms.html),
 //                                                     for example .next/server/app after `npx next build`
+//   node scripts/zeno-legal/check.mjs --founder-settled
+//                                                     only after the founder settles the unsettled lines below in
+//                                                     COMPLIANCE_PACK.md section 3 and the pack is re-vendored
+//
+// Exit 0: pass. Exit 1: a failure. Exit 2: everything else passes but an unsettled line is still on a page (the
+// "[30]" backup days and the subscriber renewal promise): the pages are not ready to push until the founder settles
+// them, the pack is re-vendored, the lines are edited and this check passes with --founder-settled.
 //
 // Every blockquoted paragraph of CMP section 3 must be the whole text of one element on its page. Every fragment
 // below must appear verbatim in the pack (lines joined) and inside one element of its page. Held lines and the
@@ -97,6 +104,17 @@ function elements(src) {
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
 const htmlDir = argOf("--html");
+const founderSettled = args.includes("--founder-settled");
+const unsettledLeft = [];
+// A settled pack carries no bracketed placeholder, so with --founder-settled none may reach a page.
+const PLACEHOLDER = /\[\d+\]/;
+if (founderSettled) {
+  // The settled pack is the proof: no placeholder days and no line still waiting for the founder's word.
+  if (PLACEHOLDER.test(vendored)) fail("--founder-settled but the vendored pack still carries a bracketed placeholder");
+  if (/only if the founder confirms/.test(vendored.replace(/\s+/g, " "))) {
+    fail("--founder-settled but the vendored pack still waits for the founder's word (\"only if the founder confirms\")");
+  }
+}
 const read = (page) =>
   htmlDir ? readFileSync(join(htmlDir, `${page}.html`), "utf8") : readFileSync(join(root, "src", "app", page, "page.tsx"), "utf8");
 
@@ -125,7 +143,6 @@ const pages = {
       "reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs and, if you turn Zeno on, can be part of what Zeno reads",
       'the content-free Zeno notification ("Zeno finished your review", no body)',
       "progress photo files, and encrypted database backups including Zeno chats and health data",
-      "nightly processing of the database for encrypted backups, including Zeno chats and health data",
     ],
     // Whole elements quoted in the pack: 3.1 E's bullet and the Anthropic row of 2.1 (cell by cell).
     exact: [
@@ -141,8 +158,19 @@ const pages = {
       "encrypted local SQLite",
       "processed on-device only",
       `EU${EN}US`,
+      // Held (CMP 2.3, F): the GitHub row waits for GitHub's DPF status, checked by the lead before the first backup
+      // run; it then returns with its transfer mechanism, and GitHub joins the matching list in section 12.
+      "nightly processing of the database for encrypted backups, including Zeno chats and health data",
     ],
-    contains: ["Last updated: November 5, 2026", "(Supabase, RevenueCat, Anthropic)"],
+    // 3.1 K has no CMP words: the lead's wording (DECISIONS), Anthropic on SCCs, never on a transfer impact assessment
+    // (the DPIA leaves the US TIA to counsel, Q2), and the geography the Anthropic row states.
+    contains: [
+      "Last updated: November 5, 2026",
+      "Transfer Impact Assessments for the remainder (Supabase, RevenueCat), and on Standard Contractual Clauses with the UK and Swiss addenda for Anthropic (Section 6).",
+      "our AI provider, Anthropic, stores data in the United States and may process it in other countries (Section 6)",
+    ],
+    // CMP 3.1 G: "[30]" holds until the founder and counsel settle the backup days.
+    unsettled: ["[30]"],
   },
   terms: {
     paragraphs: blockquotes(s32),
@@ -153,6 +181,8 @@ const pages = {
     ],
     exact: [],
     absent: ["7-day free trial"],
+    // CMP 3.2 A: kept only if the founder confirms it.
+    unsettled: ["you keep your current limits until your next renewal"],
     contains: ["Last updated: November 5, 2026", "Sections 3, 6, 6A, 7, 8, 12, 13, 14, and 15 survive."],
   },
 };
@@ -176,8 +206,14 @@ for (const [page, spec] of Object.entries(pages)) {
     if (!joined.includes(f)) fail(`${page}: fragment not in the pack: ${f.slice(0, 90)}`);
     if (!els.some((e) => e.includes(f) || e.startsWith(cap(f)))) fail(`${page}: fragment missing on the page: ${f.slice(0, 90)}`);
   }
-  for (const a of spec.absent) if (all.includes(a)) fail(`${page}: must be absent: ${a}`);
+  // Case-insensitive: a table cell capitalises its first letter.
+  for (const a of spec.absent) if (all.toLowerCase().includes(a.toLowerCase())) fail(`${page}: must be absent: ${a}`);
   for (const c of spec.contains) if (!all.includes(c)) fail(`${page}: must contain: ${c}`);
+  // Settled, a kept line is proved by the paragraph check against the re-vendored pack; unsettled, it blocks the push.
+  if (!founderSettled) {
+    for (const u of spec.unsettled ?? []) if (all.toLowerCase().includes(u.toLowerCase())) unsettledLeft.push(`${page}: ${u}`);
+  }
+  if (founderSettled && PLACEHOLDER.test(all)) fail(`${page}: a bracketed placeholder is on the page: ${all.match(PLACEHOLDER)[0]}`);
   if (DASH_IN_PAGE.test(src)) fail(`${page}: carries an em or en dash`);
   console.log(`${page}: ${spec.paragraphs.length} paragraphs, ${spec.exact.length} exact lines, ${spec.fragments.length} fragments checked`);
 }
@@ -191,4 +227,11 @@ if (failures.length) {
   console.error(`zeno legal check: ${failures.length} failure(s)`);
   process.exit(1);
 }
-console.log(`zeno legal check: pass${htmlDir ? " (built html)" : ""}`);
+if (unsettledLeft.length) {
+  console.error(unsettledLeft.map((u) => `UNSETTLED ${u}`).join("\n"));
+  console.error(
+    `zeno legal check: pass except ${unsettledLeft.length} unsettled line(s); not ready to push: the founder settles them in COMPLIANCE_PACK.md section 3, re-vendor, edit, rerun with --founder-settled`,
+  );
+  process.exit(2);
+}
+console.log(`zeno legal check: pass${htmlDir ? " (built html)" : ""}${founderSettled ? " (founder settled)" : ""}`);
