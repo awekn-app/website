@@ -31,12 +31,12 @@ const ZENO_POINTS: readonly { name: string; line: string }[] = [
   { name: "Reads your log", line: "Your training, food, body and recovery logs, read before it answers. Plain words, your own numbers." },
   // row 22 (its Use wording), row 21
   { name: "Does the logging", line: "Say what you ate or lifted and it is logged straight away, with Undo. Bigger changes, like a new plan, wait for your tap." },
-  // rows 15, 16, 13
-  { name: "Remembers what you tell it", line: "A goal, an old injury, the days you can train. It asks before keeping anything else, and you can see, change or delete every fact." },
+  // rows 15, 16, 13 (a health fact such as an injury is kept only after a tap on Save)
+  { name: "Remembers what you tell it", line: "A goal, the days you can train. It asks before keeping anything else, keeps a health fact like an old injury only when you tap Save, and lets you see, change or delete every fact." },
   // row 36
   { name: "Speaks your language", line: "It replies in the language you write in." },
   // row 17
-  { name: "Knows its limits", line: "Zeno is built not to diagnose, and points you to a professional." },
+  { name: "Not a doctor", line: "Zeno is built not to diagnose, and points you to a professional." },
 ];
 
 /** the receipt's numbers: the site's own chicken row (RoomFuel, 148 kcal and 32 g protein per 100 g), 200 g */
@@ -105,7 +105,7 @@ export function Zeno() {
           <span className={s.titleHeat}>Zeno answers from your log.</span>
         </h2>
         <p className={s.lede}>
-          A coach in the middle of the app. It reads what you logged, answers in plain words, and does the logging when you ask.
+          An AI coach in the middle of the app. It reads your training and food, answers in plain words, and does the logging when you ask.
         </p>
       </header>
       <ol className={s.points}>
@@ -132,9 +132,9 @@ export function Zeno() {
 /* ── the food knowledge base ──────────────────────────────────────────────── */
 
 const FOOD_POINTS: readonly { name: string; line: string }[] = [
-  { name: "Every food names its source", line: "The brand's own published nutrition, and the day it was checked, on the food itself." },
+  { name: "Every food it finds names its source", line: "The brand's own published nutrition and the day it was checked, or the public food table it came from, on the food itself." },
   { name: "Never a made-up zero", line: "A number the brand does not print says Not published. It is never filled in as 0." },
-  { name: "Found once, there for everyone", line: "A food added for one person is in the tracker for the next, wherever they are, with the menu or label it came from." },
+  { name: "Found once, there for everyone", line: "A food found for one person is in the tracker for the next, wherever they are, with the source it came from." },
   { name: "Yours stays yours", line: "A food is stored with no name, no account, nothing that points back to who asked." },
 ];
 
