@@ -40,7 +40,7 @@ Store, Play Billing, Sign in with Google and Health Connect's provider, as the p
 | Row (privacy/page.tsx) | Change | Why |
 |---|---|---|
 | Supabase (:85) | Add "Zeno conversations, summaries, what Zeno remembers and Zeno's action log" to what they receive | the Zeno tables live there (section 1) |
-| PostHog (:90 and the paragraph at :44) | Add: five content-free Zeno events: a message sent (its route, script, length band and device language), a change applied or undone (the tool), a plan card applied (tap or chat, landed or not), a fact kept (how, kept or not), and a reply-menu choice (its kind); never the words, a fact, a memory kind or a split | lib/analytics.ts:79-89; lib/zeno/ui/thread.ts:2185-2240 |
+| PostHog (:90 and the paragraph at :44) | Add: five content-free Zeno events: a message sent (its route, script, length band and device language), a change applied or undone (the tool), a plan card applied (tap or chat, landed or not), a fact kept (how, kept or not), and a reply-menu choice (its kind); never the words, a fact, a memory kind or a split | lib/analytics.ts:79-89; lib/zeno/ui/thread.ts:2507-2562 |
 | Apple (:91) and Google (:92) | Replace "HealthKit processed on-device only" and "Health Connect processed on-device only" with: reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs and, if you turn Zeno on, can be part of what Zeno reads | lib/healthAutoLog.ts:1-10; lib/zeno/signals/habits.ts:111, :130-136. The current wording is already inaccurate for the synced auto-logs; Zeno adds a processor |
 | Expo (:94) | Add the content-free Zeno notification ("Zeno finished your review", no body) | 20261021100200_zeno_food_lookup_push.sql:31-37, :460-483 |
 | AWS (photos only today) | Widen to "progress photo files, and encrypted database backups including Zeno chats and health data", published before the first backup run | MEMORY_DURABILITY_PLAN decision 60a; .github/workflows/zeno-db-backup.yml:1-15 |
@@ -245,7 +245,7 @@ RCW 19.373 applies (question Q11); it would list Zeno's categories and Anthropic
 > **Reports.** You can report a reply from inside the chat. We use reports to fix Zeno and read a reported reply only to
 > handle your report.
 
-Report is built (lib/zeno/ui/viewModel.ts:954), so the "Reports" paragraph stands. "You keep your current limits until your next renewal" is the master
+Report is built (lib/zeno/ui/viewModel.ts:1118), so the "Reports" paragraph stands. "You keep your current limits until your next renewal" is the master
 plan's rule (docs/zeno/ZENO_MASTER_PLAN.md:1969-1971); keep it only if the founder confirms it.
 
 **B. Section 1 (line 30):** add: "Zeno, the AI coach in Section 6A, is only for users aged 18 or over."
