@@ -10,6 +10,7 @@ import { Light } from "./site/Light";
 import { AppTour } from "./site/AppTour";
 import { Band } from "./site/ShowcaseArt";
 import { WebApp } from "./site/WebApp";
+import { Zeno, FoodKnowledge } from "./site/Zeno";
 
 /**
  * awekn.com, rebuilt from scratch (2026-09-27, docs/REBUILD_2026_PLAN.md). One idea per screen:
@@ -20,6 +21,8 @@ import { WebApp } from "./site/WebApp";
  * Brand revamp (docs/BRAND_REVAMP_PLAN_2026-09-28.md): chrome on black, the A mark forged in the hero.
  * Showcase (docs/SHOWCASE_POLISH_PLAN_2026-09-28.md): real app screens in CSS iPhones (the hero, the
  * tour, the closing wall), the band, and the app's orange as the heat.
+ * The launch (app 1.0.14): Zeno, the AI coach, and the food knowledge base, right after the tour
+ * (site/Zeno.tsx; every line checked against the app's claims checklist).
  */
 export default function Home() {
   return (
@@ -31,6 +34,8 @@ export default function Home() {
         <Band />
         <Problem />
         <AppTour />
+        <Zeno />
+        <FoodKnowledge />
         <Arc />
         <Rooms />
         <Year />

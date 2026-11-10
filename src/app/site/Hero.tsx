@@ -39,6 +39,7 @@ export function Hero() {
         </a>
         <div className={s.links}>
           <a href="#inside" className={s.link}>The app</a>
+          <a href="#zeno" className={s.link}>Zeno</a>
           <a href="#try" className={s.link}>Try it</a>
           <a href="#everything" className={s.link}>Everything</a>
           <a href={LOGIN} className={s.login}>Log in</a>

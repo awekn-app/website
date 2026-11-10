@@ -1,0 +1,177 @@
+/* THE LAUNCH: Zeno and the food knowledge base (Zeno.tsx). The room's frame (Room.module.css):
+   words on one side, the plate on the other, stacked on a phone; the plate, the well and the keys are
+   the rooms' own (roomStyles), so nothing here invents a new material. Static: no loops, no blur. */
+
+.room {
+  position: relative;
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 88px var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  scroll-margin-top: 24px;
+}
+/* the heat the app throws on the room, as the tour's */
+.room::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(38% 34% at 70% 42%, rgba(255, 87, 18, 0.07), rgba(255, 87, 18, 0) 70%);
+  pointer-events: none;
+}
+.flip::before { background: radial-gradient(38% 34% at 30% 46%, rgba(255, 87, 18, 0.06), rgba(255, 87, 18, 0) 70%); }
+
+/* phones: the words, the plate (seen early), the points, the fine print. Wide: the headline across
+   the page, then the points beside the plate (the plate first on the food section). */
+.room { grid-template-areas: "head" "plate" "points" "fine"; }
+.head { grid-area: head; }
+.plate { grid-area: plate; }
+.points { grid-area: points; }
+.fine { grid-area: fine; }
+.flip { grid-template-areas: "head" "plate" "points"; }
+/* the two launch rooms read as one chapter: less air between them */
+.room + .flip { padding-top: 24px; }
+@media (min-width: 900px) {
+  .room + .flip { padding-top: 40px; }
+  .room {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: "head head" "points plate" "fine fine";
+    column-gap: 64px;
+    row-gap: 48px;
+    align-items: start;
+    padding: 120px var(--gutter);
+  }
+  .flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: "head head" "plate points"; }
+}
+
+/* ── the words ── */
+.head { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--heat-hot); }
+/* the launch tag: engraved, not lit (a hairline in the heat, the word in silver) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--silver);
+  box-shadow: inset 0 0 0 1px rgba(255, 122, 61, 0.55);
+  background: rgba(255, 87, 18, 0.08);
+}
+.title {
+  font-size: clamp(36px, 9vw, 72px);
+  line-height: 1.06;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.titleHeat { color: var(--heat); }
+/* the heat line on its own line on a wide screen (one thought per line) */
+@media (min-width: 700px) { .titleHeat { display: block; } }
+.lede { font-size: 17px; line-height: 1.5; color: var(--text-3); max-width: 44ch; }
+
+/* the points: the site's sequence (the Everything list), not a card grid */
+.points { list-style: none; display: flex; flex-direction: column; min-width: 0; border-top: 1px solid var(--hairline); }
+.point { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--hairline); }
+.pointName { font-size: 17px; font-weight: 600; letter-spacing: -0.2px; color: var(--text); }
+.pointLine { font-size: 15.5px; line-height: 1.5; color: var(--text-3); max-width: 46ch; }
+
+@media (min-width: 900px) {
+  .lede { font-size: 19px; max-width: 40ch; }
+  .pointName { font-size: 18px; }
+  .pointLine { font-size: 16px; }
+}
+
+/* the fine print under Zeno: full width, quiet, readable */
+.fine {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-4);
+  max-width: 82ch;
+}
+
+.n { font-variant-numeric: tabular-nums; }
+.dot { color: var(--text-5); padding: 0 2px; }
+
+/* ── the thread (a sample, in the app's words) ── */
+.thread { gap: 14px; padding: 18px 18px 20px; }
+.threadHead { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline); }
+.threadMark { width: 22px; height: auto; flex: 0 0 22px; }
+.threadName { display: flex; flex-direction: column; }
+.threadTitle { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.threadSub { font-size: 12.5px; color: var(--text-4); line-height: 1.3; }
+.aiLine { font-size: 13px; color: var(--text-4); text-align: center; }
+
+/* the person's words: a graphite bubble on the right */
+.you {
+  align-self: flex-end;
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 18px 18px 6px 18px;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--text);
+  background: linear-gradient(180deg, #2A2A2F, #222226);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+/* Zeno's words: plain text on the plate, no bubble */
+.reply { display: flex; flex-direction: column; gap: 8px; max-width: 94%; font-size: 15.5px; line-height: 1.5; color: var(--text-2); }
+.reply .n { color: var(--text); font-weight: 600; }
+
+/* the receipt: a well with the logged row and its Undo */
+.receipt { display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: opacity 0.25s var(--ease-out); }
+.receiptWords { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.receiptTitle { font-size: 13px; font-weight: 600; color: var(--text-3); }
+.receiptRow { font-size: 15px; color: var(--text); }
+.receiptNums { font-size: 13.5px; color: var(--text-3); }
+.receiptRow, .receiptNums { transition: color 0.25s var(--ease-out); text-decoration-color: rgba(255, 255, 255, 0.4); }
+.undo { flex: 0 0 auto; }
+.undo:disabled { opacity: 0.4; cursor: default; }
+.receiptUndone .receiptTitle { color: var(--text-4); }
+.receiptUndone .receiptRow, .receiptUndone .receiptNums { color: var(--text-5); text-decoration-line: line-through; }
+
+/* ── the food card (a sample, in the app's words) ── */
+.food { gap: 14px; padding: 20px; }
+.foodHead { display: flex; flex-direction: column; gap: 4px; }
+.foodName { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.foodMeta { font-size: 14px; color: var(--text-4); }
+
+.panel { display: flex; flex-direction: column; gap: 14px; }
+.kcal { display: flex; align-items: baseline; gap: 6px; }
+.kcalNum { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.kcalUnit { font-size: 14px; color: var(--text-4); }
+.macros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+@media (min-width: 520px) { .macros { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.macros div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.macros dt { font-size: 12.5px; color: var(--text-4); }
+.macros dd { font-size: 16px; color: var(--text); }
+.dash { color: var(--text-4); }
+.notPublished { display: block; font-size: 12px; color: var(--text-5); }
+
+/* the source line: 13 on 18, text3, wrapping; the publisher's words underlined as the app's link */
+.source { font-size: 13px; line-height: 18px; color: var(--text-3); }
+.sourceLink { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.3); }
+
+.report { min-height: 44px; display: flex; align-items: center; }
+.reportLine {
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--text-3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-align: left;
+}
+.reportLine:hover { color: var(--text); }
+.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.choicesTitle { flex: 1 0 100%; font-size: 13px; color: var(--text-3); }
+.choice { font-size: 14px; }
+.thanks { font-size: 13px; color: var(--text-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt, .receiptRow, .receiptNums { transition: none; }
+}
