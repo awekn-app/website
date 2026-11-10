@@ -202,6 +202,11 @@ const pages = {
       "You can also pause Zeno at any time and keep your history.",
       "encrypted local SQLite",
       "processed on-device only",
+      // Section 1 said the same as the rows 3.4 replaces ("HealthKit data is processed on your device", "The data is
+      // processed on your device"), already untrue for the synced auto-logs (awekn lib/healthAutoLog.ts:1-10, CMP 2.3 and
+      // 5.2). The pack gives no section 1 words, so its Apple and Google paragraphs carry the 2.3 wording (pinned in
+      // contains below), owed back to COMPLIANCE_PACK.md section 3.
+      "is processed on your device",
       `EU${EN}US`,
       // Held (CMP 2.3, F): the GitHub row waits for GitHub's DPF status, checked by the lead before the first backup
       // run; it then returns with its transfer mechanism, and GitHub joins the matching list in section 12.
@@ -226,6 +231,9 @@ const pages = {
       // 23:40).
       "awekn reads your steps, distance, and active calories burned from Google Health Connect",
       "Erased data can remain in our encrypted backups for up to 30 days until they are replaced",
+      // Section 1's Apple and Google paragraphs: the 2.3 wording, with the source named before it.
+      "HealthKit reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs and, if you turn Zeno on, can be part of what Zeno reads.",
+      "Health Connect reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs and, if you turn Zeno on, can be part of what Zeno reads.",
     ],
     // CMP 3.1 G: "[30]" holds until the founder and counsel settle the backup days.
     unsettled: ["[30]"],
