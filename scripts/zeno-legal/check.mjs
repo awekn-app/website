@@ -216,20 +216,20 @@ const pages = {
       "start a trial",
       "free trial",
       "trial flag",
+      "reads your steps, distance, and active calories burned",
     ],
     // 3.1 K has no CMP words: the lead's wording (DECISIONS), Anthropic on SCCs, never on a transfer impact assessment
     // (the DPIA leaves the US TIA to counsel, Q2), and the geography the Anthropic row states.
     contains: [
-      "Last updated: November 5, 2026",
+      "Last updated: November 10, 2026",
       "Transfer Impact Assessments for the remainder (Supabase, RevenueCat), and on Standard Contractual Clauses with the UK and Swiss addenda for Anthropic (Section 6).",
       "our AI provider, Anthropic, stores data in the United States and may process it in other countries (Section 6)",
-      // Health Connect keeps active calories until no Android build that requests READ_ACTIVE_CALORIES_BURNED is in
-      // users' hands: the local awekn commit cee481b80 drops the permission (app.json:213-214, lib/healthConnect.ts:58-59
-      // there), but it takes effect at the next native build, and the Play builds already installed (origin
-      // restore/pre-v3 03851a0a0 app.json:143, lib/healthConnect.ts:61) still request and read it. Once that build
-      // ships, this line narrows to "steps and distance" and "active calories" joins absent (awekn DECISIONS 2026-11-05
-      // 23:40).
-      "awekn reads your steps, distance, and active calories burned from Google Health Connect",
+      // Health Connect reads steps and distance only: awekn cee481b80 dropped active calories and is on origin
+      // restore/pre-v3 and wip/lead-b4e (app.json:213-214, lib/healthConnect.ts:57-59). Earlier builds read the number
+      // but nothing saved or sent it (no consumer of activeCalories outside lib/healthConnect.ts at cee481b80~1), and the
+      // page says so in those words.
+      "awekn reads your steps and distance from Google Health Connect",
+      "Earlier Android versions of awekn also asked for active calories burned; that number stayed on your phone and was never saved or sent, and current versions no longer ask for it.",
       "Erased data can remain in our encrypted backups for up to 30 days until they are replaced",
       // Section 1's Apple and Google paragraphs: the 2.3 wording, with the source named before it.
       "HealthKit reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs and, if you turn Zeno on, can be part of what Zeno reads.",
