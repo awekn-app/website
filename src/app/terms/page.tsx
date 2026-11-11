@@ -19,7 +19,7 @@ export default function TermsOfService() {
       <div className="legal-container">
         <a href="/" className="legal-back">&larr; Back to home</a>
         <h1 className="legal-title">Terms of Service</h1>
-        <p className="legal-updated">Last updated: September 2, 2026</p>
+        <p className="legal-updated">Last updated: November 5, 2026</p>
 
         <div className="legal-content">
           <p>
@@ -27,7 +27,7 @@ export default function TermsOfService() {
           </p>
 
           <h2>1. Who Can Use awekn</h2>
-          <p>You must be at least 13 years old to use awekn, and at least 18 (or the age of majority in your jurisdiction) to purchase a subscription. If you are between 13 and 18, you may use awekn only with the involvement of a parent or guardian. The store age rating is set by Apple and Google based on the features awekn offers (including the optional community, where users can share content and message each other). The age gate here is about legal capacity to enter a contract, not content suitability.</p>
+          <p>You must be at least 13 years old to use awekn, and at least 18 (or the age of majority in your jurisdiction) to purchase a subscription. If you are between 13 and 18, you may use awekn only with the involvement of a parent or guardian. The store age rating is set by Apple and Google based on the features awekn offers (including the optional community, where users can share content and message each other). The age gate here is about legal capacity to enter a contract, not content suitability. Zeno, the AI coach in Section 6A, is only for users aged 18 or over.</p>
 
           <h2>2. Your Account</h2>
           <p>You need an account to use awekn. You are responsible for the accuracy of the information you provide, for keeping your password and sign-in credentials confidential, and for any activity under your account. Notify us at <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> if you suspect unauthorized use.</p>
@@ -48,7 +48,6 @@ export default function TermsOfService() {
           <h2>4. awekn Pro Subscription</h2>
           <p>awekn Pro is a recurring subscription that unlocks the full app. On iOS, the subscription is sold through the Apple App Store and billed to your Apple ID. On Android, the subscription is sold through the Google Play Store and billed to your Google account (Google Play Billing).</p>
           <ul>
-            <li><strong>Free trial.</strong> New users receive a 7-day free trial. The trial is limited to one per Apple ID (iOS) or Google account (Android) per subscription group, as enforced by the respective store. Your payment method is not charged during the trial.</li>
             <li><strong>Auto-renewal.</strong> Unless you cancel at least 24 hours before the end of the current period, your subscription automatically renews at the then-current price for the same duration (monthly or annual). Payment is charged to your Apple ID or Google account at purchase confirmation and again at each renewal.</li>
             <li><strong>Pricing.</strong> The exact price, period, and currency are shown to you on the purchase screen in your local currency, set by Apple (iOS) or Google (Android) for your store country. We do not control regional pricing conversion; each store determines its own rates.</li>
             <li><strong>Manage or cancel.</strong>
@@ -67,18 +66,28 @@ export default function TermsOfService() {
               </ul>
               If a refund is issued, we are notified server-side and revoke Pro access immediately.
               <br /><br />
-              <strong>Exception &mdash; Service wind-down in your market.</strong> If we ever withdraw awekn from the App Store or Google Play in your country, and the store declines to refund the unused portion of your current paid period, we will process a pro-rated refund outside the store on request for subscribers located in the European Economic Area, the United Kingdom, and Switzerland. To claim, email <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> within 60 days of the wind-down notice with your store receipt. We commit to this outside any obligation imposed by the App Store, Google Play, or applicable law, because we recognise that App Store removal does not normally trigger a refund and we do not want users in those jurisdictions to lose paid time through circumstances outside their control.
+              <strong>Exception: Service wind-down in your market.</strong> If we ever withdraw awekn from the App Store or Google Play in your country, and the store declines to refund the unused portion of your current paid period, we will process a pro-rated refund outside the store on request for subscribers located in the European Economic Area, the United Kingdom, and Switzerland. To claim, email <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> within 60 days of the wind-down notice with your store receipt. We commit to this outside any obligation imposed by the App Store, Google Play, or applicable law, because we recognise that App Store removal does not normally trigger a refund and we do not want users in those jurisdictions to lose paid time through circumstances outside their control.
             </li>
           </ul>
 
           <h2>5. Acceptable Use</h2>
-          <p>You agree not to: (a) attempt to reverse-engineer, decompile, or extract source from the app beyond what applicable law allows, (b) probe, scan, or test the vulnerability of any system or network, (c) access or use the Service to build a competing product, scrape content, or train machine-learning models, (d) impersonate another person, misrepresent your identity, or interfere with another user&rsquo;s enjoyment of the Service, (e) upload unlawful, infringing, harassing, or otherwise objectionable content (see Section 3A for the community rules), (f) bypass usage limits, entitlement checks, or safety features, or (g) use the Service to violate any applicable law or regulation. We may suspend or terminate accounts that breach this section.</p>
+          <p>You agree not to: (a) attempt to reverse-engineer, decompile, or extract source from the app beyond what applicable law allows, (b) probe, scan, or test the vulnerability of any system or network, (c) access or use the Service to build a competing product, scrape content, or train machine-learning models, (d) impersonate another person, misrepresent your identity, or interfere with another user&rsquo;s enjoyment of the Service, (e) upload unlawful, infringing, harassing, or otherwise objectionable content (see Section 3A for the community rules), (f) bypass usage limits, entitlement checks, or safety features, (g) use the Service to violate any applicable law or regulation, or (h) use Zeno against Section 6A. We may suspend or terminate accounts that breach this section.</p>
 
           <h2>6. Health and Fitness Disclaimer</h2>
           <p>awekn is a fitness tracking tool, not a medical device, diagnostic aid, or substitute for professional advice. Exercise involves risk of injury. Consult a qualified healthcare professional before starting any new training, nutrition, or supplementation regimen, especially if you have a medical condition or take medication. You use awekn at your own risk. We are not liable for injury, illness, or adverse outcomes that may occur during or as a result of activity you log in the app.</p>
 
+          <h2>6A. Zeno, the AI coach</h2>
+          <p>Zeno is an optional AI coach inside Awekn. It uses an AI model from our provider, Anthropic, to write its replies. It is not a person, and no human writes or checks a reply before you see it.</p>
+          <p><strong>Who can use it.</strong> Zeno is part of Awekn Pro and is only for people aged 18 or over. We may pause Zeno on an account if its date of birth or a message says the user is under 18, or if we see unusual activity. You can ask us to review a pause in Settings, Help and feedback.</p>
+          <p><strong>Zeno can be wrong.</strong> Zeno's replies, including numbers, food values and explanations, can be false, incomplete, misleading or out of date. Check anything important before you rely on it. Zeno is not a doctor, dietitian, physiotherapist or therapist. It does not diagnose or treat any condition and does not give advice about medicines or doses. Section 6 applies to everything Zeno says. If you have chest pain, faint, or have other serious symptoms, stop training and get medical help. Do not wait for Zeno.</p>
+          <p><strong>You stay in charge.</strong> Zeno can log, edit and remove entries in your own account and propose changes to your plan and goals. A change you ask for in so many words is made at once and can be undone for a limited time where the app shows Undo; other changes wait for your tap. Check what Zeno logs or changes. Zeno cannot act on your account, subscription, consents, privacy settings, community posts or messages.</p>
+          <p><strong>Using Zeno fairly.</strong> Use Zeno for your own training, nutrition and recovery. Do not use it to write programmes for other people as a service, to get content that has nothing to do with fitness, to try to make it ignore its safety rules or reveal its instructions, to send it other people's personal data, or to break the law or our AI provider's usage policy. Daily and monthly limits keep Zeno fair; they are shown in the app, and we tell you in the app before we lower them.</p>
+          <p><strong>Availability.</strong> Zeno may be slower, lighter or paused at times, for example when our provider is down or a limit is reached. Logging by hand always works. We may change or withdraw Zeno as Section 10 describes.</p>
+          <p><strong>Your data.</strong> Zeno runs only after you agree to it in the app. The Privacy Policy (Section 3A) explains what is sent, to whom and for how long, and how to turn Zeno off; turning it off erases your Zeno history. Zeno's replies are for your personal use.</p>
+          <p><strong>Reports.</strong> You can report a reply from inside the chat. We use reports to fix Zeno and read a reported reply only to handle your report.</p>
+
           <h2>7. Regimen Tracking. User-Provided Content Only</h2>
-          <p>awekn includes a private regimen tracker where you can record supplements, medications, or other items you choose to track. All entries are free text that you type yourself. awekn does not provide, recommend, or validate any substance. We do not promote, supply, or endorse any controlled substance, prescription medication, or performance-enhancing drug. Your regimen entries are private to your account and are never shared with any third party.</p>
+          <p>awekn includes a private regimen tracker where you can record supplements, medications, or other items you choose to track. All entries are free text that you type yourself. awekn does not provide, recommend, or validate any substance. We do not promote, supply, or endorse any controlled substance, prescription medication, or performance-enhancing drug. Your regimen entries are private to your account and are never shared with any third party. Zeno does not read your Regimen entries, and they are never sent to our AI provider.</p>
 
           <h2>8. Intellectual Property</h2>
           <p>The awekn name, logo, app design, and source code are owned by Venex Labs and protected by applicable intellectual-property laws. We grant you a limited, personal, non-transferable, non-exclusive, revocable license to use the Service for your own personal, non-commercial purposes. Nothing in these Terms transfers any intellectual-property right to you beyond that license.</p>
@@ -88,7 +97,7 @@ export default function TermsOfService() {
 
           <h2>10. Availability, Changes, and Service Wind-Down</h2>
           <p>We strive to keep the Service available and working well, but we do not guarantee uninterrupted or error-free operation. We may modify or discontinue features with notice. We may update these Terms from time to time. Material changes will be notified in the app or by email, and continued use of the Service after changes become effective constitutes acceptance.</p>
-          <p><strong>If we ever wind down the Service in your market</strong> &mdash; whether globally or only in a specific country &mdash; the following commitments apply:</p>
+          <p><strong>If we ever wind down the Service in your market</strong>, whether globally or only in a specific country, the following commitments apply:</p>
           <ul>
             <li><strong>30-day notice</strong> via in-app banner and email before the planned shutdown date.</li>
             <li><strong>Data export remains available</strong> for the full notice window and for at least 90 days after the Service ends. If the app itself is no longer reachable, email <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> and we will send you a JSON archive of your account. Section 4 lists the supplementary EU/UK/Swiss pro-rated refund commitment.</li>
@@ -97,7 +106,7 @@ export default function TermsOfService() {
           </ul>
 
           <h2>11. Termination</h2>
-          <p>You may terminate your account at any time from Settings, Account, Delete Account. Account deletion permanently removes your profile, workout history, body logs, progress photos, regimen entries, and all other account-scoped data from our servers and from our S3 storage. We may suspend or terminate your access if you violate these Terms or use the Service in a way that risks harm to us or to other users. Upon termination, the license granted to you ends. Sections 3, 6, 7, 8, 12, 13, 14, and 15 survive. Note that deleting your awekn account does not cancel your App Store or Google Play subscription; you must cancel that separately in the respective store&rsquo;s subscription management.</p>
+          <p>You may terminate your account at any time from Settings, Account, Delete Account. Account deletion permanently removes your profile, workout history, body logs, progress photos, regimen entries, and all other account-scoped data from our servers and from our S3 storage. We may suspend or terminate your access if you violate these Terms or use the Service in a way that risks harm to us or to other users. Upon termination, the license granted to you ends. Sections 3, 6, 6A, 7, 8, 12, 13, 14, and 15 survive. Note that deleting your awekn account does not cancel your App Store or Google Play subscription; you must cancel that separately in the respective store&rsquo;s subscription management.</p>
 
           <h2>12. Disclaimer of Warranties</h2>
           <p>The Service is provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis. To the maximum extent permitted by law, we disclaim all warranties, express or implied, including merchantability, fitness for a particular purpose, non-infringement, and any warranty arising out of course of dealing or usage of trade. We do not warrant that the Service will meet your requirements, be error-free, or that any data will be preserved against loss.</p>
