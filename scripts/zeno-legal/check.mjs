@@ -184,7 +184,7 @@ const pages = {
       "Zeno's AI key is held only on our server, never in the app, and requests to our AI provider carry a code instead of your account identifier.",
       // 3.1 F: the changed rows of 2.3
       "Zeno conversations, summaries, what Zeno remembers and Zeno's action log",
-      "five content-free Zeno events: a message sent (its route, script, length band and device language), a change applied or undone (the tool), a plan card applied (tap or chat, landed or not), a fact kept (how, kept or not), and a reply-menu choice (its kind); never the words, a fact, a memory kind or a split",
+      "eight content-free Zeno events: a message sent (its route, script, length band and device language), a change applied or undone (the tool), a plan card applied (tap or chat, landed or not), a fact kept (how, kept or not), a reply-menu choice (its kind), a pull of the chat history (how it ended and its counts), a restored server seen (a count), and a message the phone gave up sending (its refusal code); never the words, a fact, a memory kind, a split, a day or a range",
       "reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs and, if you turn Zeno on, can be part of what Zeno reads",
       'the content-free Zeno notification ("Zeno finished your review", no body)',
       "progress photo files, and encrypted database backups including Zeno chats and health data",
