@@ -19,7 +19,7 @@ export default function PrivacyPolicy() {
       <div className="legal-container">
         <a href="/" className="legal-back">&larr; Back to home</a>
         <h1 className="legal-title">Privacy Policy</h1>
-        <p className="legal-updated">Last updated: November 10, 2026</p>
+        <p className="legal-updated">Last updated: November 11, 2026</p>
 
         <div className="legal-content">
           <p>
@@ -58,6 +58,7 @@ export default function PrivacyPolicy() {
           <p>Workout-only data (sets, reps, weights, exercises, RPE) is processed under contract (Article 6(1)(b) GDPR) and does not require Article 9 consent. We separate the two so that you can use the workout log without granting health-data consent, although several features (Maintenance Calculator, body composition charts, cardio strip) require Article 9 consent to function.</p>
 
           <h2>3A. Zeno, the AI coach</h2>
+          <p><strong>Not yet offered.</strong> The versions of Awekn on the App Store and Google Play do not include Zeno; only test versions of the app can show it. This section and the Zeno lines elsewhere in this policy say what Zeno collects and sends wherever it runs, and they apply to everyone once we offer Zeno.</p>
           <p>Zeno is an AI coach inside Awekn. It is software, not a person. Zeno is off until you turn it on, and it is only for Awekn Pro members aged 18 or over.</p>
           <p><strong>What Zeno uses.</strong> When you message Zeno, we send our AI provider, Anthropic: your message; a summary of your logs that the app computes on your phone (for example your training, food, weight and body measurements, recovery, steps, supplements and goals, your age in years, sex and height); the earlier messages of the same conversation; the records Zeno reads to answer you (for example the sets of one exercise or the food of one day); and the facts you asked Zeno to remember. Daily steps that Awekn logs from Apple Health or Health Connect are part of that summary, and distance can be part of what Zeno reads. We never send your name, email address, username, account identifier, date of birth, location or photos, and Zeno never reads your Regimen entries. Anything you type in a message is sent as you typed it. Each request carries a code made from your account identifier with a secret key, so Anthropic can detect abuse without knowing who you are.</p>
           <p><strong>What Zeno can change.</strong> In your own account, Zeno can log and edit entries, save facts you ask it to remember, and propose changes to your plan and goals. A change you ask for in so many words is made at once, with Undo where the app shows it; anything else waits for your tap. Zeno cannot post, message or follow anyone, and cannot change your account, subscription, consents or privacy settings.</p>

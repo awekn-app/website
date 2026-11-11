@@ -221,7 +221,10 @@ const pages = {
     // 3.1 K has no CMP words: the lead's wording (DECISIONS), Anthropic on SCCs, never on a transfer impact assessment
     // (the DPIA leaves the US TIA to counsel, Q2), and the geography the Anthropic row states.
     contains: [
-      "Last updated: November 10, 2026",
+      "Last updated: November 11, 2026",
+      // Zeno launches hidden: no store build shows it (awekn lib/zeno/ui/visibility.ts:49-51, LAUNCH_STORE_PACK
+      // Variant A), so 3A opens by saying it is not yet offered. Drop this pin and the paragraph with Variant B.
+      "Not yet offered. The versions of Awekn on the App Store and Google Play do not include Zeno; only test versions of the app can show it.",
       "Transfer Impact Assessments for the remainder (Supabase, RevenueCat), and on Standard Contractual Clauses with the UK and Swiss addenda for Anthropic (Section 6).",
       "our AI provider, Anthropic, stores data in the United States and may process it in other countries (Section 6)",
       // Health Connect reads steps and distance only: awekn cee481b80 dropped active calories and is on origin
@@ -249,7 +252,12 @@ const pages = {
     absent: ["7-day free trial", "you keep your current limits until your next renewal"],
     // CMP 3.2 A: kept only if the founder confirms it.
     unsettled: ["you keep your current limits until your next renewal"],
-    contains: ["Last updated: November 5, 2026", "Sections 3, 6, 6A, 7, 8, 12, 13, 14, and 15 survive."],
+    contains: [
+      "Last updated: November 11, 2026",
+      // As privacy 3A: Zeno is hidden in every store build until Variant B.
+      "Not yet offered. The versions of Awekn on the App Store and Google Play do not include Zeno; only test versions of the app can show it.",
+       "Sections 3, 6, 6A, 7, 8, 12, 13, 14, and 15 survive.",
+    ],
   },
 };
 

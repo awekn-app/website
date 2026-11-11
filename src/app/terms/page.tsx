@@ -19,7 +19,7 @@ export default function TermsOfService() {
       <div className="legal-container">
         <a href="/" className="legal-back">&larr; Back to home</a>
         <h1 className="legal-title">Terms of Service</h1>
-        <p className="legal-updated">Last updated: November 5, 2026</p>
+        <p className="legal-updated">Last updated: November 11, 2026</p>
 
         <div className="legal-content">
           <p>
@@ -77,6 +77,7 @@ export default function TermsOfService() {
           <p>awekn is a fitness tracking tool, not a medical device, diagnostic aid, or substitute for professional advice. Exercise involves risk of injury. Consult a qualified healthcare professional before starting any new training, nutrition, or supplementation regimen, especially if you have a medical condition or take medication. You use awekn at your own risk. We are not liable for injury, illness, or adverse outcomes that may occur during or as a result of activity you log in the app.</p>
 
           <h2>6A. Zeno, the AI coach</h2>
+          <p><strong>Not yet offered.</strong> The versions of Awekn on the App Store and Google Play do not include Zeno; only test versions of the app can show it. This section and the Zeno lines elsewhere in these Terms apply wherever Zeno runs, and to everyone once we offer Zeno.</p>
           <p>Zeno is an optional AI coach inside Awekn. It uses an AI model from our provider, Anthropic, to write its replies. It is not a person, and no human writes or checks a reply before you see it.</p>
           <p><strong>Who can use it.</strong> Zeno is part of Awekn Pro and is only for people aged 18 or over. We may pause Zeno on an account if its date of birth or a message says the user is under 18, or if we see unusual activity. You can ask us to review a pause in Settings, Help and feedback.</p>
           <p><strong>Zeno can be wrong.</strong> Zeno's replies, including numbers, food values and explanations, can be false, incomplete, misleading or out of date. Check anything important before you rely on it. Zeno is not a doctor, dietitian, physiotherapist or therapist. It does not diagnose or treat any condition and does not give advice about medicines or doses. Section 6 applies to everything Zeno says. If you have chest pain, faint, or have other serious symptoms, stop training and get medical help. Do not wait for Zeno.</p>
