@@ -1,0 +1,47 @@
+/* A topic page (/hevy-alternative, /powerlifting, /bodybuilding): the homepage's materials on one subject. */
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: var(--max-wide); margin: 0 auto; padding: 18px var(--gutter);
+  background: linear-gradient(180deg, rgba(5, 5, 6, 0.92), rgba(5, 5, 6, 0));
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.navWord { width: 104px; height: auto; display: block; }
+.navLinks { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+.navLinks a { color: var(--text-3); text-decoration: none; }
+.navLinks a:hover { color: var(--text); }
+.navCta { color: var(--text) !important; font-weight: 600; padding: 9px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rim-strong); }
+
+.hero { max-width: var(--max-wide); margin: 0 auto; padding: 72px var(--gutter) 40px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.eyebrow { font-size: 14px; font-weight: 600; color: var(--text-4); }
+.h1 { font-family: var(--font-display); font-size: clamp(40px, 9vw, 84px); line-height: 1.02; font-weight: 600; letter-spacing: -0.04em; max-width: 15ch; }
+.sub { font-size: 19px; line-height: 1.55; color: var(--text-2); max-width: 52ch; }
+.heroCta { margin-top: 8px; }
+
+.rows { max-width: var(--max-wide); margin: 0 auto; padding: 24px var(--gutter) 40px; display: flex; flex-direction: column; gap: 24px; }
+.row {
+  display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center;
+  padding: 32px 0; border-top: 1px solid var(--hairline);
+}
+@media (min-width: 900px) {
+  .row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; padding: 56px 0; }
+  .row:nth-child(even) .rowWords { order: 2; }
+}
+.rowWords { display: flex; flex-direction: column; gap: 12px; }
+.rowTitle { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+.rowLine { font-size: 17px; line-height: 1.6; color: var(--text-3); max-width: 48ch; }
+.rowPhone { width: min(62%, 280px); justify-self: center; }
+
+.faq { max-width: var(--max-reading); margin: 0 auto; padding: 40px var(--gutter) 24px; }
+.faqTitle { font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 12px; }
+.q { border-top: 1px solid var(--hairline); padding: 18px 0; }
+.q summary { cursor: pointer; list-style: none; font-size: 17px; font-weight: 600; color: var(--text); display: flex; justify-content: space-between; gap: 16px; }
+.q summary::-webkit-details-marker { display: none; }
+.q summary::after { content: "+"; color: var(--text-4); font-weight: 400; transition: transform 0.2s var(--ease-out); }
+.q[open] summary::after { transform: rotate(45deg); }
+.q p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--text-3); }
+
+.close { max-width: var(--max-wide); margin: 0 auto; padding: 64px var(--gutter) 96px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.closeTitle { font-family: var(--font-display); font-size: clamp(34px, 7vw, 56px); font-weight: 600; letter-spacing: -0.035em; }
+.more { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; font-size: 14px; }
+.more a { color: var(--text-3); }

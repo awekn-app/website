@@ -11,7 +11,9 @@ import s from "./Phone.module.css";
  */
 export type Screen =
   | "home" | "workout" | "active" | "session" | "deadlift" | "squat" | "muscles" | "weight" | "weight-chart"
-  | "calories" | "food" | "cardio" | "journal" | "supplements" | "consistency" | "records";
+  | "calories" | "food" | "cardio" | "journal" | "supplements" | "consistency" | "records"
+  // the community (captured into public/app before launch; site/Launch.tsx shows them only once they exist)
+  | "community" | "community-post";
 
 export const SCREEN_ALT: Record<Screen, string> = {
   home: "The awekn Home screen: today's Pull A session, 8,412 steps, 1,661 kcal, supplements and the last session",
@@ -30,6 +32,8 @@ export const SCREEN_ALT: Record<Screen, string> = {
   supplements: "The supplements tracker: creatine and whey taken, vitamin D3 next",
   consistency: "Consistency: all six habits on track, with streaks",
   records: "Personal records: a new deadlift estimated 1RM and records by month",
+  community: "The community feed: sessions shared by people who lift, with their sets and records",
+  "community-post": "A shared session in the community: the lifts, the sets and the comments under it",
 };
 
 type Props = {
