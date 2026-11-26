@@ -140,7 +140,16 @@ const AMEND = {
       // 3.1 M, gap-legal P1 (Apple 5.1.2(i), lens 6 item 2): the import's AI step is an explicit choice, the provider is
       // named as a US company, and Strong is covered. Owed back to COMPLIANCE_PACK.md section 3.1 M, then re-vendor.
       pack: "Importing from Hevy. If you import your Hevy history and Awekn cannot read some exercise names or dates in your file, we send those exercise names, how each was logged (sets, weights and reps), and a few of the dates it could not read to our AI provider, Anthropic, once, to match them to Awekn's exercises.",
-      page: "Importing from Hevy or Strong. Your export file is read on your phone. Matching exercise names with AI is optional and the app asks you first. Only if you choose it, and Awekn cannot read some exercise names or dates in your file, we send those exercise names, how each was logged (sets, weights and reps), and a few of the dates it could not read to our AI provider, Anthropic (a US company), once, to match them to Awekn's exercises. If you say no, Awekn matches what it can by its own rules on your phone and asks you about the rest. Anthropic does not train its models on what we send.",
+      // The P1 review's defect 3: the choice is only in the build that ships lane P5's switch, so the live page carries
+      // today's wording (IMPORT_AI_CHOICE_LIVE false in src/app/privacy/page.tsx); when the flag turns true, this entry's
+      // page words become the "asks you first" paragraph of the flag's other branch.
+      page: "Importing from Hevy or Strong. Your export file is read on your phone. If Awekn cannot read some exercise names or dates in your file, we send those exercise names, how each was logged (sets, weights and reps), and a few of the dates it could not read to our AI provider, Anthropic (a US company), once, to match them to Awekn's exercises. Anthropic does not train its models on what we send.",
+    },
+    {
+      // 3.1 A1, gap-legal P1 review defect 5: Zeno has a free taste (the app's taste plan, lib/zeno/ui/limits.ts), so
+      // "only for Awekn Pro members" misdescribed the free tier. Owed back to COMPLIANCE_PACK.md section 3.1, then re-vendor.
+      pack: "it is only for Awekn Pro members aged 18 or over.",
+      page: "it is only for people aged 18 or over: with Awekn Pro you can message it within a monthly allowance, and without a subscription you get a free taste, a few of Zeno's suggested questions answered each month.",
     },
   ],
   terms: [
@@ -150,6 +159,11 @@ const AMEND = {
       // nothing in lib/zeno, supabase/functions/zeno or the Zeno migrations reads a renewal date.
       pack: " If you already subscribe, you keep your current limits until your next renewal.",
       page: "",
+    },
+    {
+      // 6A, gap-legal P1 review defect 5: the free taste. Owed back to COMPLIANCE_PACK.md section 3.2, then re-vendor.
+      pack: "Zeno is part of Awekn Pro and is only for people aged 18 or over.",
+      page: "Zeno is part of Awekn Pro, within a monthly allowance; without a subscription you get a free taste, a few of Zeno's suggested questions answered each month. Zeno is only for people aged 18 or over.",
     },
   ],
 };
@@ -198,8 +212,12 @@ const pages = {
     // Whole elements quoted in the pack: 3.1 E's bullet and the Anthropic row of 2.1 (cell by cell).
     exact: [
       "Zeno. Zeno's conversations, summaries and what it remembers are stored in Supabase (US East) with the rest of your data and its backups (Section 7), and a copy of your Zeno chat is kept on your phone. When Zeno answers, your request is processed by Anthropic (Section 6).",
-      "Anthropic (the AI model behind Zeno, only if you turn Zeno on; and the Hevy import's AI step, only when you import a Hevy file Awekn cannot fully read)",
-      "Your messages to Zeno, a summary of your logs that the app computes, the records Zeno reads to answer you, facts you asked Zeno to remember, a reply you report, and a code made from your account identifier instead of the identifier itself; for food lookups, only the food's name; if you import from Hevy, the exercise names in your file and how each was logged (sets, weights and reps), and a few dates whose month Awekn cannot read. Never your name, email, username, date of birth, location, photos or Regimen.",
+      // gap-legal P1 review defect 3: the import's AI step covers Strong (the row and its data cell). Owed back to
+      // COMPLIANCE_PACK.md section 2.1, then re-vendor.
+      { pack: "Anthropic (the AI model behind Zeno, only if you turn Zeno on; and the Hevy import's AI step, only when you import a Hevy file Awekn cannot fully read)",
+        page: "Anthropic (the AI model behind Zeno, only if you turn Zeno on; and the import's AI step, only when you import a Hevy or Strong file Awekn cannot fully read)" },
+      { pack: "Your messages to Zeno, a summary of your logs that the app computes, the records Zeno reads to answer you, facts you asked Zeno to remember, a reply you report, and a code made from your account identifier instead of the identifier itself; for food lookups, only the food's name; if you import from Hevy, the exercise names in your file and how each was logged (sets, weights and reps), and a few dates whose month Awekn cannot read. Never your name, email, username, date of birth, location, photos or Regimen.",
+        page: "Your messages to Zeno, a summary of your logs that the app computes, the records Zeno reads to answer you, facts you asked Zeno to remember, a reply you report, and a code made from your account identifier instead of the identifier itself; for food lookups, only the food's name; if you import from Hevy or Strong, the exercise names in your file and how each was logged (sets, weights and reps), and a few dates whose month Awekn cannot read. Never your name, email, username, date of birth, location, photos or Regimen." },
       "stored in the United States; processing may take place in other countries",
       "Standard Contractual Clauses with the UK and Swiss addenda (Anthropic's DPA); deleted within 30 days, or up to 2 years if flagged by Anthropic's safety systems; never used to train models.",
     ],
@@ -300,10 +318,15 @@ for (const [page, spec] of Object.entries(pages)) {
   for (const p of spec.paragraphs) {
     if (!els.includes(p)) fail(`${page}: no element equals CMP paragraph: ${p.slice(0, 90)}`);
   }
-  for (const p of spec.exact) {
+  // an exact line may be amended ({ pack, page }: the pack's words, and the page's that replace them, owed back to the pack)
+  const pageOf = (p) => (typeof p === "string" ? p : p.page);
+  const packOf = (p) => (typeof p === "string" ? p : p.pack);
+  for (const e of spec.exact) {
+    const p = pageOf(e);
     if (!els.includes(p) && !els.includes(cap(p))) fail(`${page}: no element equals CMP line: ${p.slice(0, 90)}`);
   }
-  for (const p of spec.exact) {
+  for (const e of spec.exact) {
+    const p = packOf(e);
     if (!joined.replace(/\*\*/g, "").includes(p)) fail(`${page}: exact line not in the pack: ${p.slice(0, 90)}`);
   }
   for (const f of spec.fragments) {

@@ -30,6 +30,24 @@ must("no current read of active calories", !page.includes("reads your steps, dis
 must("no on-device-only claim", !/processed on-device only|is processed on your device|The data is processed on your device/.test(page));
 must("HealthKit totals sync", page.includes("HealthKit reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs"));
 must("Health Connect totals sync", page.includes("Health Connect reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs"));
+// awekn gap hunt P1 review (2026-11-26): the import's AI step, the Telegram row and the export's name
+// defect 3: the "asks you first" wording only while IMPORT_AI_CHOICE_LIVE is true (the app's switch is released); the
+// row names Strong and no longer says the step is Hevy only
+const choiceFlag = page.match(/const IMPORT_AI_CHOICE_LIVE = (true|false);/);
+must("the import AI choice flag is declared", !!choiceFlag);
+const askFirst = (page.match(/the app asks you first/g) ?? []).length;
+must("the 'asks you first' wording appears once, behind the flag", askFirst === 1 && /IMPORT_AI_CHOICE_LIVE \? \(\s*<p><strong>Importing from Hevy or Strong\.<\/strong>[^<]*Matching exercise names with AI is optional and the app asks you first/.test(page));
+must("today's wording (no choice) is the flag's other branch", /\) : \(\s*<p><strong>Importing from Hevy or Strong\.<\/strong> Your export file is read on your phone\. If Awekn cannot read some exercise names/.test(page));
+must("the Anthropic row names Hevy or Strong", page.includes("the import's AI step, only when you import a Hevy or Strong file Awekn cannot fully read") && page.includes("if you import from Hevy or Strong, the exercise names in your file"));
+must("the Anthropic row no longer says Hevy only", !page.includes("the Hevy import's AI step"));
+// defect 4: health-consent alerts carry no account id; service alerts are listed
+must("the Telegram row lists service alerts", page.includes("Service alerts (for example a Zeno limit or review access applied to an account) may carry your account identifier and nothing else about you."));
+must("the Telegram row says health-consent alerts carry no id", page.includes("Alerts about health-data consent (a withdrawal, or an erasure running late) carry no account identifier."));
+// the export row's name as the app shows it
+must("no stale 'Export Data' row name", !page.includes("Settings &gt; Account &gt; Export Data"));
+// defect 5: Zeno's free taste is described
+must("3A describes the free taste", page.includes("without a subscription you get a free taste, a few of Zeno's suggested questions answered each month"));
+
 // house rule: no em or en dash characters in the new words
 must("no em or en dash character", !/[–—]/.test(page));
 
