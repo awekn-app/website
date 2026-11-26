@@ -4,7 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import RecoveryRedirect from "./components/RecoveryRedirect";
 import { CampaignCapture } from "./site/Campaign";
-import { SITE, APP_STORE, APP_STORE_ID, INSTAGRAM, SUPPORT_EMAIL } from "./lib/links";
+import { smartBanner } from "./lib/attribution";
+import { SITE, APP_STORE, INSTAGRAM, SUPPORT_EMAIL } from "./lib/links";
 import "./globals.css";
 
 // The app's typeface (the whole iOS app is set in Hanken Grotesk), self-hosted via next/font:
@@ -43,8 +44,9 @@ export const metadata: Metadata = {
   // its own (the homepage in page.tsx).
   openGraph: { title: TITLE, description: DESCRIPTION, type: "website", siteName: "Awekn" },
   twitter: { card: "summary_large_image", title: TITLE, description: "Every rep, on the record. The training log for people who lift." },
-  // Safari's own "Open in the App Store" banner on iPhone (the one Apple allows; no JS)
-  itunes: { appId: APP_STORE_ID },
+  // Safari's own "Open in the App Store" banner on iPhone (the one Apple allows; no JS), with the install campaign
+  // when there is a provider token (lib/attribution smartBanner); a shared page replaces it with its app-argument
+  other: { "apple-itunes-app": smartBanner() },
   appleWebApp: { capable: true, title: "Awekn", statusBarStyle: "black-translucent" },
   robots: { index: true, follow: true },
 };

@@ -39,9 +39,13 @@
 /* phones see "Open Awekn"; a laptop sees the code to scan instead */
 .phoneOnly { display: contents; }
 .deskOnly { display: none; }
+/* words for one kind of screen: a phone acts on the page, a laptop scans a code or goes to the web */
+.deskText { display: none; }
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
   .phoneOnly { display: none; }
   .deskOnly { display: block; }
+  .phoneText { display: none; }
+  .deskText { display: block; }
 }
 .qr {
   width: 168px; height: 168px; margin: 4px auto 0; padding: 0; border-radius: 18px; overflow: hidden;

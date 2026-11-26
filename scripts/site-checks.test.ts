@@ -2,9 +2,10 @@
 // email-link landings and the shared-link pages.
 import { describe, expect, test } from "bun:test";
 import { aasa, assetlinks, APP_PATHS, APP_ID } from "../src/app/lib/applinks";
-import { campaignFrom, cleanCampaign, storeUrl } from "../src/app/lib/attribution";
-import { appLink, belongsOnConfirm, readAuthLink } from "../src/app/lib/authLink";
-import { cleanHandle, cleanId, sharedWords } from "../src/app/lib/shared";
+import { campaignFrom, cleanCampaign, smartBanner, storeUrl } from "../src/app/lib/attribution";
+import { appLink, belongsOnConfirm, confirmWords, readAuthLink } from "../src/app/lib/authLink";
+import { landingMetadata } from "../src/app/lib/landingMeta";
+import { cleanHandle, cleanId, sharedMetadata, sharedWords } from "../src/app/lib/shared";
 
 describe("universal links", () => {
   test("the AASA claims exactly the app's paths for the team's app, in both formats", () => {
@@ -81,5 +82,47 @@ describe("shared links", () => {
     expect(sharedWords("u", "areeb").title).toBe("@areeb");
     expect(sharedWords("p").title).toBe("A post on Awekn");
     expect(sharedWords("r").title).toBe("A routine on Awekn");
+  });
+});
+
+describe("share cards, titles and the App Store banner (P7 review)", () => {
+  test("a topic page keeps the root share card on og and twitter", () => {
+    const m = landingMetadata("/powerlifting", "Powerlifting", "d");
+    expect(m.openGraph.images[0]).toMatchObject({ url: "/opengraph-image", width: 1200, height: 630 });
+    expect(m.twitter.images).toEqual(["/opengraph-image"]);
+  });
+  test("a shared page's title says the brand once", () => {
+    expect(sharedMetadata("u", "areeb", "areeb").title).toBe("@areeb on Awekn");
+    expect(sharedMetadata("p", "abc").title).toBe("A post on Awekn");
+    expect(sharedMetadata("r", "abc").title).toBe("A routine on Awekn");
+    expect(String(sharedMetadata("u", "areeb", "areeb").title)).not.toContain("· Awekn");
+  });
+  test("a shared page hands its link to the app through the banner", () => {
+    const banner = (sharedMetadata("p", "abc").other as Record<string, string>)["apple-itunes-app"];
+    expect(banner).toContain("app-id=6762414034");
+    expect(banner).toContain("app-argument=https://awekn.com/p/abc");
+  });
+  test("the banner carries the install campaign only with a real provider token", () => {
+    expect(smartBanner({}, "")).toBe("app-id=6762414034");
+    expect(smartBanner({}, "118612345")).toBe("app-id=6762414034, affiliate-data=pt=118612345&ct=smart-banner");
+    expect(smartBanner({ appArgument: "https://awekn.com/u/a", campaign: "shared-link" }, "118612345"))
+      .toBe("app-id=6762414034, affiliate-data=pt=118612345&ct=shared-link, app-argument=https://awekn.com/u/a");
+  });
+  test("the shared page's laptop words never promise a store link or app it does not show", () => {
+    for (const k of ["u", "p", "r"] as const) {
+      const w = sharedWords(k, "areeb");
+      expect(w.desk).toMatch(/^Scan the code with your phone/);
+      expect(w.desk).not.toMatch(/Get the app|come back/);
+    }
+  });
+  test("the confirm page's words and title follow the link, and fit a laptop", () => {
+    expect(confirmWords("expired", false).title).toBe("Link expired");
+    expect(confirmWords("email_changed", false).title).toBe("Email changed");
+    expect(confirmWords("sign_in", false).desk).not.toContain("this phone");
+    expect(confirmWords("sign_in", false).desk).toContain("on the web");
+    expect(confirmWords("sign_in", true).desk).toContain("Scan the code");
+    for (const k of ["confirmed", "email_changed", "sign_in", "expired", "failed"] as const) {
+      expect(confirmWords(k, false).desk).not.toMatch(/this phone/);
+    }
   });
 });

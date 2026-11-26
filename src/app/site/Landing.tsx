@@ -73,14 +73,5 @@ export async function Landing({ eyebrow, title, sub, rows, faq, closing, campaig
   );
 }
 
-/** the per-page metadata every topic page shares (own canonical, og:url, "X · Awekn") */
-export function landingMetadata(path: string, title: string, description: string) {
-  const url = `https://awekn.com${path}`;
-  return {
-    title: `${title} · Awekn`,
-    description,
-    alternates: { canonical: url },
-    openGraph: { title: `${title} · Awekn`, description, url, type: "website" as const, siteName: "Awekn" },
-    twitter: { card: "summary_large_image" as const, title: `${title} · Awekn`, description },
-  };
-}
+// the per-page metadata lives in lib/landingMeta (pure, so the site checks can pin it)
+export { landingMetadata } from "../lib/landingMeta";

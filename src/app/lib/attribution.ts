@@ -1,4 +1,4 @@
-import { APP_STORE } from "./links";
+import { APP_STORE, APP_STORE_ID } from "./links";
 
 /**
  * Install attribution for paid creator reels (App Store Connect, App Analytics, Campaigns). Every App Store link
@@ -32,4 +32,18 @@ export function storeUrl(campaign: string | null, pt = PROVIDER_TOKEN, base = AP
   u.searchParams.set("ct", cleanCampaign(campaign) ?? "site");
   u.searchParams.set("mt", "8");
   return u.toString();
+}
+
+/**
+ * Safari's own App Store banner (the apple-itunes-app meta). With a provider token it carries affiliate-data, so an
+ * install through the banner is counted under its own campaign instead of arriving unattributed; app-argument hands
+ * a shared link to the app. The meta is in the HTML before any script runs, so a per-visit creator campaign cannot
+ * reach it on the static pages: banner installs count as "smart-banner" (or "shared-link" on a shared page).
+ */
+export function smartBanner(opts: { appArgument?: string; campaign?: string } = {}, pt = PROVIDER_TOKEN, appId = APP_STORE_ID): string {
+  const parts = [`app-id=${appId}`];
+  const token = (pt ?? "").trim();
+  if (/^\d{4,20}$/.test(token)) parts.push(`affiliate-data=pt=${token}&ct=${cleanCampaign(opts.campaign) ?? "smart-banner"}`);
+  if (opts.appArgument) parts.push(`app-argument=${opts.appArgument}`);
+  return parts.join(", ");
 }

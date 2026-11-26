@@ -3,16 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Door, doorStyles as s } from "../../site/Door";
 import { StoreLink } from "../../site/Campaign";
-import { appLink, readAuthLink, type AuthLinkKind } from "../../lib/authLink";
+import { appLink, confirmWords, readAuthLink, type AuthLinkKind } from "../../lib/authLink";
 import { SITE, WEB_APP } from "../../lib/links";
-
-const WORDS: Record<AuthLinkKind, { title: string; line: string }> = {
-  confirmed: { title: "Email confirmed", line: "You are all set. Go back to Awekn on your phone and carry on where you left off." },
-  email_changed: { title: "Email changed", line: "Your Awekn account uses the new address from now on. Sign in with it next time." },
-  sign_in: { title: "Signing you in", line: "Open Awekn on this phone to finish signing in." },
-  expired: { title: "Link expired", line: "Each link works once, for an hour. Open Awekn and ask for a new one." },
-  failed: { title: "That link did not work", line: "Open Awekn and try again. If it keeps happening, write to areeb@awekn.com." },
-};
 
 export function ConfirmLanding() {
   const [state, setState] = useState<{ kind: AuthLinkKind; open: string; qr: string | null } | null>(null);
@@ -39,12 +31,27 @@ export function ConfirmLanding() {
     return () => { live = false; };
   }, []);
 
+  // the tab says what the page says (the static title cannot know the link)
+  const title = state ? confirmWords(state.kind, !!state.qr).title : null;
+  useEffect(() => {
+    if (!title) return;
+    const want = `${title} · Awekn`;
+    const keep = () => { if (document.title !== want) document.title = want; };
+    keep();
+    // the static metadata's <title> commits after this effect (it hydrates in its own boundary) and would put the
+    // first state back: hold the tab to what the page shows while it is on screen
+    const watch = new MutationObserver(keep);
+    watch.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => watch.disconnect();
+  }, [title]);
+
   if (!state) return <Door title="One moment"><p className={s.line}>Reading your link.</p></Door>;
-  const w = WORDS[state.kind];
+  const w = confirmWords(state.kind, !!state.qr);
   const done = state.kind === "confirmed" || state.kind === "email_changed";
   return (
     <Door title={w.title}>
-      <p className={s.line}>{w.line}</p>
+      <p className={`${s.line} ${s.phoneText}`}>{w.phone}</p>
+      <p className={`${s.line} ${s.deskText}`}>{w.desk}</p>
       <div className={s.actions}>
         <span className={s.phoneOnly}>
           <a className={s.primary} href={state.open}>Open Awekn</a>

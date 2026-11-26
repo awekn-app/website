@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ConfirmLanding } from "./ConfirmLanding";
 
 export const metadata: Metadata = {
-  title: "Email confirmed · Awekn",
+  // the page sets the tab to what it shows (Email confirmed, Link expired, ...) once it has read the link
+  title: "Your link · Awekn",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://awekn.com/auth/confirm" },
 };
