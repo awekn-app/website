@@ -1,5 +1,7 @@
 import { StoreButton } from "./StoreButton";
 import { SUPPORT_EMAIL, INSTAGRAM, LOGIN } from "../lib/links";
+import { qrSvg } from "../lib/qr";
+import { storeUrl } from "../lib/attribution";
 import { Mark, Wordmark } from "./brand/Brand";
 import { Wall } from "./ShowcaseArt";
 import { Phone } from "./Phone";
@@ -88,14 +90,15 @@ export function Vows() {
   );
 }
 
-export function Download() {
+export async function Download() {
+  const qr = await qrSvg(storeUrl("site-qr"));
   return (
     <section className={s.downloadRoom} id="download" aria-labelledby="download-title">
       <Wall>
         <Mark className={s.downloadMark} />
         <h2 className={`${s.big} chrome-type`} id="download-title">Start your record.</h2>
         <p className={s.downloadLine}>Everything above, in your pocket, today.</p>
-        <StoreButton size="lg" showAndroid />
+        <StoreButton size="lg" showAndroid qr={qr} />
       </Wall>
     </section>
   );

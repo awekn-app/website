@@ -22,7 +22,7 @@ const STEPS: readonly Step[] = [
     screen: "active",
     kicker: "Log",
     title: "Two taps a set.",
-    body: "Last time's weight and reps are already filled in. Tick the set and it turns green, and the rest timer starts on its own.",
+    body: "Last time's weight and reps are already filled in. Tick the set and it locks in, and the rest timer starts on its own.",
     facts: ["Warm-ups, drop sets, supersets", "Last time beside every set", "Works with no signal"],
   },
   {

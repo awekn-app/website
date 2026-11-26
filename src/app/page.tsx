@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "./site/Hero";
 import { Problem } from "./site/Problem";
 import { Arc } from "./site/Arc";
@@ -21,6 +22,18 @@ import { WebApp } from "./site/WebApp";
  * Showcase (docs/SHOWCASE_POLISH_PLAN_2026-09-28.md): real app screens in CSS iPhones (the hero, the
  * tour, the closing wall), the band, and the app's orange as the heat.
  */
+export const metadata: Metadata = {
+  alternates: { canonical: "https://awekn.com" },
+  // a page's openGraph replaces the layout's whole, so it is whole here
+  openGraph: {
+    title: "Awekn: Lifting, Gym Log & Diet",
+    description: "Every rep, on the record. The training log for people who lift: sets and records, meals and macros, the bodyweight trend, in one place.",
+    type: "website",
+    url: "https://awekn.com",
+    siteName: "Awekn",
+  },
+};
+
 export default function Home() {
   return (
     <>

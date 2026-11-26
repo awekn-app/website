@@ -1,22 +1,22 @@
 'use client';
 
-// awekn.com/reset-password (2026-07-16). The password-recovery landing page.
+// awekn.com/reset-password (2026-07-16; on brand 2026-11-26). The password-recovery landing page.
 //
-// Supabase emails a verify link whose redirect lands here (or on the site root,
-// from which components/RecoveryRedirect.tsx forwards it) with the recovery
-// session in the URL fragment: #access_token=...&type=recovery. Before this
-// page, that link dead-ended on the marketing landing page - password reset was
-// broken for every user whose link fell back to the Site URL (dashboard-
-// triggered resets, the old bare emails, any non-app client). This page reads
-// the recovery token and lets the user set a new password via the Supabase auth
-// REST API. No SDK, no server; the publishable key below is public by design.
+// Supabase emails a verify link whose redirect lands here (or on the site root, from which
+// components/RecoveryRedirect.tsx forwards it) with the recovery session in the URL fragment:
+// #access_token=...&type=recovery. With the app installed, the same link opens the app (a universal link); this
+// page is for everyone else. It reads the token, wipes it from the address bar, sets the new password through the
+// auth REST API, then signs every other session out. No SDK, no server; the publishable key is public by design.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Door, doorStyles as s } from '../site/Door';
+import { StoreLink } from '../site/Campaign';
+import { WEB_APP } from '../lib/links';
 
 const SUPABASE_URL = 'https://ggibohelhxqkyeyqrlub.supabase.co';
-// Supabase PUBLISHABLE key - explicitly public (shipped in every client). RLS is
-// the real boundary; this only authorises the gateway. Safe to embed.
+// Supabase PUBLISHABLE key - explicitly public (shipped in every client). RLS is the real boundary.
 const SUPABASE_ANON = 'sb_publishable_VLoO3b7QNGP0pXAp_SVfXw_mNjlQmqQ';
+const MIN = 8;
 
 type Phase = 'checking' | 'ready' | 'submitting' | 'done' | 'invalid';
 
@@ -27,164 +27,102 @@ export default function ResetPassword() {
   const [confirm, setConfirm] = useState('');
   const [show, setShow] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // the fragment is read once: the address bar is wiped right after, so a second run (React's dev double effect)
+  // must not read the empty one
+  const hash = useRef<string | null>(null);
 
   useEffect(() => {
-    const raw = (window.location.hash || '').replace(/^#/, '');
-    const params = new URLSearchParams(raw);
+    hash.current ??= window.location.hash || '';
+    const params = new URLSearchParams(hash.current.replace(/^#/, ''));
     const at = params.get('access_token');
-    const type = params.get('type');
-    if (at && type === 'recovery') {
+    if (at && params.get('type') === 'recovery') {
       setToken(at);
       setPhase('ready');
-      // strip the token from the address bar / history immediately
-      try { window.history.replaceState(null, '', window.location.pathname); } catch {}
     } else {
       setPhase('invalid');
     }
+    // the token never stays in the address bar or history
+    try { window.history.replaceState(null, '', window.location.pathname); } catch {}
   }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (pw.length < 8) { setError('Use at least 8 characters.'); return; }
+    if (pw.length < MIN) { setError(`Use at least ${MIN} characters.`); return; }
     if (pw !== confirm) { setError('The two passwords do not match.'); return; }
     if (!token) { setPhase('invalid'); return; }
     setPhase('submitting');
+    const headers = { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
     try {
-      const res = await fetch(SUPABASE_URL + '/auth/v1/user', {
-        method: 'PUT',
-        headers: {
-          apikey: SUPABASE_ANON,
-          Authorization: 'Bearer ' + token,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ password: pw }),
-      });
+      const res = await fetch(SUPABASE_URL + '/auth/v1/user', { method: 'PUT', headers, body: JSON.stringify({ password: pw }) });
       if (!res.ok) {
-        const body = await res.json().catch(() => ({} as Record<string, unknown>));
-        const msg = String((body as Record<string, string>).msg
-          || (body as Record<string, string>).error_description
-          || (body as Record<string, string>).message
-          || '');
-        if (res.status === 401 || res.status === 403 || /expired|invalid|jwt|token/i.test(msg)) {
-          setError('This reset link has expired. Open the app and request a new one from Settings, Account, Change password.');
-        } else {
-          setError(msg || 'Could not update the password. Please try again.');
-        }
-        setPhase('ready');
+        const body = (await res.json().catch(() => ({}))) as Record<string, string>;
+        const code = String(body.error_code || body.code || '');
+        const msg = String(body.msg || body.error_description || body.message || '');
+        if (res.status === 401 || res.status === 403 || /expired|invalid|jwt|token/i.test(msg)) setPhase('invalid');
+        else if (code === 'same_password' || /same|different from the old/i.test(msg)) { setError('That is your current password. Pick a new one.'); setPhase('ready'); }
+        else if (code === 'weak_password' || /weak|should/i.test(msg)) { setError('Pick a stronger password: longer, and not a common one.'); setPhase('ready'); }
+        else if (res.status === 429) { setError('Too many tries. Wait a minute, then try again.'); setPhase('ready'); }
+        else { setError('The password was not saved. Try again.'); setPhase('ready'); }
         return;
       }
+      // every other device signs out (someone who had the old password is out); this one's token ends here too
+      await fetch(SUPABASE_URL + '/auth/v1/logout?scope=others', { method: 'POST', headers }).catch(() => {});
+      setToken(null);
       setPhase('done');
     } catch {
-      setError('Network error. Check your connection and try again.');
+      setError('No connection. Check it and try again.');
       setPhase('ready');
     }
   }
 
+  if (phase === 'checking') return <Door title="One moment"><p className={s.line}>Checking your link.</p></Door>;
+
+  if (phase === 'invalid') {
+    return (
+      <Door title="Link expired">
+        <p className={s.line}>Each reset link works once, for an hour. Ask for a new one from the sign-in screen in Awekn, or at app.awekn.com.</p>
+        <div className={s.actions}>
+          <a className={s.primary} href={`${WEB_APP}/sign-in?reset=1`}>Send a new link</a>
+          <StoreLink className={s.quiet}>Get Awekn on the App Store</StoreLink>
+        </div>
+      </Door>
+    );
+  }
+
+  if (phase === 'done') {
+    return (
+      <Door title="You are set">
+        <div className={s.done} aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22"><path d="M5.5 11.5 L9.2 15 L16.5 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </div>
+        <p className={s.line}>Your password is changed and your other devices are signed out. Sign in with your email and the new password, in the app or on the web. Apple or Google sign-in still works too.</p>
+        <div className={s.actions}>
+          <span className={s.phoneOnly}><a className={s.primary} href="awekn://">Open Awekn</a></span>
+          <a className={s.quiet} href={`${WEB_APP}/sign-in`}>Sign in on the web</a>
+        </div>
+      </Door>
+    );
+  }
+
   return (
-    <main style={S.wrap}>
-      <div style={S.card}>
-        <div style={S.wordmark}>awekn</div>
-
-        {phase === 'checking' && (
-          <p style={S.dim}>Checking your link...</p>
-        )}
-
-        {phase === 'invalid' && (
-          <>
-            <h1 style={S.h1}>Link expired</h1>
-            <p style={S.body}>
-              This password reset link is no longer valid. Open the awekn app and
-              request a fresh one from <b style={S.b}>Settings &rarr; Account &rarr; Change password</b>.
-            </p>
-            <a href="https://apps.apple.com/in/app/awekn-lifting-gym-log-diet/id6762414034" style={S.ghost}>Get the app</a>
-          </>
-        )}
-
-        {phase === 'done' && (
-          <>
-            <div style={S.check}>&#10003;</div>
-            <h1 style={S.h1}>You&apos;re set</h1>
-            <p style={S.body}>
-              Your password is updated. Open awekn and sign in with your email and
-              new password. Your Google or Apple sign-in still works too.
-            </p>
-            <a href="https://apps.apple.com/in/app/awekn-lifting-gym-log-diet/id6762414034" style={S.cta}>Open awekn</a>
-          </>
-        )}
-
-        {(phase === 'ready' || phase === 'submitting') && (
-          <form onSubmit={submit}>
-            <h1 style={S.h1}>Set a new password</h1>
-            <p style={S.body}>Choose a password for your awekn account.</p>
-
-            <label style={S.label}>New password</label>
-            <div style={S.inputRow}>
-              <input
-                type={show ? 'text' : 'password'}
-                value={pw}
-                onChange={(e) => setPw(e.target.value)}
-                autoComplete="new-password"
-                autoFocus
-                style={S.input}
-                placeholder="At least 8 characters"
-              />
-            </div>
-
-            <label style={S.label}>Confirm password</label>
-            <div style={S.inputRow}>
-              <input
-                type={show ? 'text' : 'password'}
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                autoComplete="new-password"
-                style={S.input}
-                placeholder="Re-enter it"
-              />
-            </div>
-
-            <button type="button" onClick={() => setShow((v) => !v)} style={S.showBtn}>
-              {show ? 'Hide' : 'Show'} password
-            </button>
-
-            {error && <p style={S.error}>{error}</p>}
-
-            <button type="submit" disabled={phase === 'submitting'} style={{ ...S.cta, opacity: phase === 'submitting' ? 0.6 : 1 }}>
-              {phase === 'submitting' ? 'Saving...' : 'Set password'}
-            </button>
-          </form>
-        )}
-      </div>
-    </main>
+    <Door title="Choose a new password">
+      <p className={s.line}>For your Awekn account. Every other device signs out after.</p>
+      <form className={s.form} onSubmit={submit} noValidate>
+        <label className={s.label}>
+          New password
+          <input className={s.input} type={show ? 'text' : 'password'} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" autoFocus maxLength={128} placeholder={`At least ${MIN} characters`} />
+        </label>
+        <label className={s.label}>
+          Type it again
+          <input className={s.input} type={show ? 'text' : 'password'} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" maxLength={128} />
+        </label>
+        <button type="button" className={s.toggle} onClick={() => setShow((v) => !v)} aria-pressed={show}>{show ? 'Hide' : 'Show'} the password</button>
+        {error ? <p role="alert" className={s.error}>{error}</p> : null}
+        <div className={s.formActions}>
+          <button type="submit" className={s.primary} disabled={phase === 'submitting'}>{phase === 'submitting' ? 'Saving' : 'Save the password'}</button>
+        </div>
+      </form>
+    </Door>
   );
 }
-
-const S: Record<string, React.CSSProperties> = {
-  wrap: {
-    minHeight: '100dvh', background: 'var(--bg, #0B0B0D)', color: 'var(--text, #F5F5F7)',
-    display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20,
-    fontFamily: 'var(--font-sans)',
-  },
-  card: { width: '100%', maxWidth: 400, textAlign: 'center' },
-  wordmark: { fontSize: 22, letterSpacing: 3, color: 'var(--silver, #E9EAF0)', marginBottom: 34, fontWeight: 300 },
-  h1: { fontSize: 28, fontWeight: 700, color: 'var(--text, #F5F5F7)', margin: '0 0 10px', letterSpacing: -0.6 },
-  body: { fontSize: 15, lineHeight: 1.55, color: 'var(--text-3, #A1A1A6)', margin: '0 0 22px' },
-  b: { color: 'var(--text, #F5F5F7)', fontWeight: 600 },
-  dim: { color: 'var(--text-faint, #545458)', fontSize: 14 },
-  label: { display: 'block', textAlign: 'left', fontSize: 13, fontWeight: 600, color: 'var(--text-4, #8E8E93)', margin: '0 0 7px' },
-  inputRow: { marginBottom: 16 },
-  input: {
-    width: '100%', boxSizing: 'border-box', padding: '14px 15px', borderRadius: 12,
-    background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border, rgba(255,255,255,0.10))',
-    color: 'var(--text, #F5F5F7)', fontSize: 16, outline: 'none',
-  },
-  showBtn: { background: 'none', border: 'none', color: 'var(--text-dim, #8E8E93)', fontSize: 12.5, cursor: 'pointer', padding: '2px 0', marginBottom: 18, textAlign: 'left', display: 'block' },
-  cta: {
-    display: 'block', width: '100%', boxSizing: 'border-box', padding: '16px 18px', borderRadius: 999, marginTop: 6,
-    background: 'var(--chrome, #E9EAF0)',
-    color: 'var(--chrome-ink, #050506)', fontSize: 16, fontWeight: 700, border: 'none', cursor: 'pointer', textDecoration: 'none', textAlign: 'center',
-  },
-  ghost: { display: 'inline-block', marginTop: 8, color: 'var(--champagne, #E9EAF0)', fontSize: 14, textDecoration: 'none', borderBottom: '1px solid var(--border, rgba(255,255,255,0.2))', paddingBottom: 2 },
-  check: { fontSize: 40, color: 'var(--done, #30D158)', marginBottom: 8, lineHeight: 1 },
-  error: { color: '#E0855A', fontSize: 13.5, lineHeight: 1.5, textAlign: 'left', margin: '0 0 14px' },
-};

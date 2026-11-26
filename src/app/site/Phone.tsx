@@ -16,7 +16,7 @@ export type Screen =
 export const SCREEN_ALT: Record<Screen, string> = {
   home: "The awekn Home screen: today's Pull A session, 8,412 steps, 1,661 kcal, supplements and the last session",
   workout: "The Workout tab: the Push Pull Legs split and today's Push A, ready to start",
-  active: "Logging a bench press session: warm-ups and working sets ticked green, the rest timer running",
+  active: "Logging a bench press session: warm-ups and working sets ticked, the rest timer running",
   session: "A Pull A session read back: 6,596 kg of volume, every set against its estimated max, a deadlift record",
   deadlift: "Deadlift analytics: an estimated 1RM of 220 kg, the staircase of bests and the sessions between",
   squat: "Squat analytics: an estimated 1RM of 172.5 kg and its climb over three months",

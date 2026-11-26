@@ -3,7 +3,8 @@ import { Hanken_Grotesk, Lexend } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import RecoveryRedirect from "./components/RecoveryRedirect";
-import { SITE, APP_STORE, APP_STORE_ID } from "./lib/links";
+import { CampaignCapture } from "./site/Campaign";
+import { SITE, APP_STORE, APP_STORE_ID, INSTAGRAM, SUPPORT_EMAIL } from "./lib/links";
 import "./globals.css";
 
 // The app's typeface (the whole iOS app is set in Hanken Grotesk), self-hosted via next/font:
@@ -38,8 +39,9 @@ export const metadata: Metadata = {
   ],
   applicationName: "Awekn",
   authors: [{ name: "Awekn" }],
-  alternates: { canonical: SITE },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: SITE, siteName: "Awekn" },
+  // no canonical here: a canonical in the root layout made every subpage claim to be the homepage. Each page names
+  // its own (the homepage in page.tsx).
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", siteName: "Awekn" },
   twitter: { card: "summary_large_image", title: TITLE, description: "Every rep, on the record. The training log for people who lift." },
   // Safari's own "Open in the App Store" banner on iPhone (the one Apple allows; no JS)
   itunes: { appId: APP_STORE_ID },
@@ -68,7 +70,20 @@ const jsonLd = {
     priceCurrency: "USD",
     description: "Free to download.",
   },
-  publisher: { "@type": "Organization", name: "Awekn", url: SITE },
+  publisher: { "@id": `${SITE}/#org` },
+};
+
+// JSON-LD: who makes it (the logo and the profiles search engines tie to the name)
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE}/#org`,
+  name: "Awekn",
+  url: SITE,
+  logo: `${SITE}/apple-icon`,
+  sameAs: [INSTAGRAM, APP_STORE],
+  contactPoint: { "@type": "ContactPoint", email: SUPPORT_EMAIL, contactType: "customer support" },
+  parentOrganization: { "@type": "Organization", name: "Venex Labs" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -76,10 +91,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${hanken.variable} ${lexend.variable}`}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </head>
       <body>
         {/* forwards a password-recovery link that lands on any path to /reset-password: keep global */}
         <RecoveryRedirect />
+        <CampaignCapture />
         {children}
         <Analytics />
         <SpeedInsights />
