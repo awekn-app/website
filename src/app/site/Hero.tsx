@@ -32,7 +32,7 @@ export async function Hero() {
     <header className={s.hero} id="top">
       <HeroTilt className={s.room}>
         <div className={s.depth}>
-          <WallBackdrop columns={HERO_COLUMNS} className={s.wall} sizes="(min-width: 900px) 210px, 30vw" />
+          <WallBackdrop columns={HERO_COLUMNS} className={s.wall} sizes="(min-width: 900px) 210px, 30vw" eager />
         </div>
       </HeroTilt>
       <div className={s.veil} aria-hidden="true" />

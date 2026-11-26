@@ -53,9 +53,11 @@ type Props = {
   decorative?: boolean;
   /** the cheap variant for walls of many phones */
   lite?: boolean;
+  /** in the first viewport but not the LCP (the hero wall): load now, at low priority (lazy left the wall blank) */
+  eager?: boolean;
 };
 
-export function Phone({ screen, screens, active = 0, sizes, priority, glow = "none", className, style, decorative, lite }: Props) {
+export function Phone({ screen, screens, active = 0, sizes, priority, glow = "none", className, style, decorative, lite, eager }: Props) {
   return (
     <figure
       className={`${s.phone} ${glow !== "none" ? s[glow] : ""} ${lite ? s.lite : ""} ${className ?? ""}`}
@@ -87,6 +89,7 @@ export function Phone({ screen, screens, active = 0, sizes, priority, glow = "no
                 height={2622}
                 sizes={sizes}
                 priority={priority}
+                {...(eager && !priority ? { loading: "eager" as const, fetchPriority: "low" as const } : {})}
                 quality={90}
                 className={s.img}
               />
