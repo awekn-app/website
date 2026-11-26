@@ -136,6 +136,12 @@ const AMEND = {
       pack: "remain in our encrypted backups for up to [30] days until they are replaced",
       page: "remain in our encrypted backups for up to 30 days until they are replaced",
     },
+    {
+      // 3.1 M, gap-legal P1 (Apple 5.1.2(i), lens 6 item 2): the import's AI step is an explicit choice, the provider is
+      // named as a US company, and Strong is covered. Owed back to COMPLIANCE_PACK.md section 3.1 M, then re-vendor.
+      pack: "Importing from Hevy. If you import your Hevy history and Awekn cannot read some exercise names or dates in your file, we send those exercise names, how each was logged (sets, weights and reps), and a few of the dates it could not read to our AI provider, Anthropic, once, to match them to Awekn's exercises.",
+      page: "Importing from Hevy or Strong. Your export file is read on your phone. Matching exercise names with AI is optional and the app asks you first. Only if you choose it, and Awekn cannot read some exercise names or dates in your file, we send those exercise names, how each was logged (sets, weights and reps), and a few of the dates it could not read to our AI provider, Anthropic (a US company), once, to match them to Awekn's exercises. If you say no, Awekn matches what it can by its own rules on your phone and asks you about the rest. Anthropic does not train its models on what we send.",
+    },
   ],
   terms: [
     {
@@ -215,16 +221,25 @@ const pages = {
       // one starts a trial or is sent a trial reminder, and no analytics event carries a trial flag property.
       "start a trial",
       "free trial",
+      // gap-legal P1: no win-back offer exists, and Zeno ships in the store builds
+      "offer to return",
+      "Not yet offered",
       "trial flag",
       "reads your steps, distance, and active calories burned",
     ],
     // 3.1 K has no CMP words: the lead's wording (DECISIONS), Anthropic on SCCs, never on a transfer impact assessment
     // (the DPIA leaves the US TIA to counsel, Q2), and the geography the Anthropic row states.
     contains: [
-      "Last updated: November 11, 2026",
-      // Zeno launches hidden: no store build shows it (awekn lib/zeno/ui/visibility.ts:49-51, LAUNCH_STORE_PACK
-      // Variant A), so 3A opens by saying it is not yet offered. Drop this pin and the paragraph with Variant B.
-      "Not yet offered. The versions of Awekn on the App Store and Google Play do not include Zeno; only test versions of the app can show it.",
+      // Zeno ships in the store builds (awekn docs/zeno/build/DECISIONS.md 2026-11-21 "Zeno ships in the store builds",
+      // lib/zeno/ui/visibility.ts RELEASE_BUILD), so the Variant A "Not yet offered" paragraph is gone (absent below).
+      "Last updated: November 26, 2026",
+      // gap-legal P1: the free JSON export, the analytics switch, the refund-usage switch, the import's AI choice and
+      // the founder's alert channel, each as the app builds it (awekn wip/gap-legal)
+      "It is free for every account, once every 30 days (with Awekn Pro, at any time), and covers everything you have logged, however old.",
+      "You can turn product analytics off at any time in Settings, Privacy",
+      "We answer only if you turned on “Share my usage if I ask for a refund” in Settings, Privacy (off unless you turn it on)",
+      "Matching exercise names with AI is optional and the app asks you first.",
+      "Telegram (internal operational alerts to the founder)",
       "Transfer Impact Assessments for the remainder (Supabase, RevenueCat), and on Standard Contractual Clauses with the UK and Swiss addenda for Anthropic (Section 6).",
       "our AI provider, Anthropic, stores data in the United States and may process it in other countries (Section 6)",
       // Health Connect reads steps and distance only: awekn cee481b80 dropped active calories and is on origin
@@ -249,13 +264,14 @@ const pages = {
       "Zeno does not read your Regimen entries, and they are never sent to our AI provider.",
     ],
     exact: [],
-    absent: ["7-day free trial", "you keep your current limits until your next renewal"],
+    absent: ["7-day free trial", "you keep your current limits until your next renewal", "unlocks the full app", "(with awekn Pro) send direct messages", "Not yet offered"],
     // CMP 3.2 A: kept only if the founder confirms it.
     unsettled: ["you keep your current limits until your next renewal"],
     contains: [
-      "Last updated: November 11, 2026",
-      // As privacy 3A: Zeno is hidden in every store build until Variant B.
-      "Not yet offered. The versions of Awekn on the App Store and Google Play do not include Zeno; only test versions of the app can show it.",
+      "Last updated: November 26, 2026",
+      // gap-legal P1 (Apple 3.1.2): Pro unlocks what the purchase screen lists; logging and the community stay free
+      "It unlocks the Pro features listed on the purchase screen at the time you buy.",
+      "Regimen is only available to users aged 18 or over",
        "Sections 3, 6, 6A, 7, 8, 12, 13, 14, and 15 survive.",
     ],
   },
