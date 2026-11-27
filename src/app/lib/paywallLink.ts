@@ -51,7 +51,7 @@ export function paywallWords(p: PaywallParams): { title: string; line: string; d
   const title = back ? "Pro is one tap away" : planName ? `Awekn Pro, ${planName}` : "Awekn Pro";
   const opens = planName ? `Awekn opens on the ${planName} plan.` : "Awekn opens on Pro.";
   const line = back
-    ? "Everything you logged is still there. Open Awekn to pick Pro back up, through your phone's store."
+    ? "Everything you logged is still there. Pick Pro back up in Awekn, through your phone's store."
     : `Pro is bought in the Awekn app, through your phone's store. ${opens}`;
   const desk = `Scan the code with your phone's camera. ${opens}`;
   return { title, line, desk };

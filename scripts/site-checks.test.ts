@@ -7,6 +7,9 @@ import { appLink, belongsOnConfirm, confirmWords, readAuthLink } from "../src/ap
 import { landingMetadata } from "../src/app/lib/landingMeta";
 import { cleanHandle, cleanId, sharedMetadata, sharedWords } from "../src/app/lib/shared";
 import { cleanPaywallParams, paywallAppPath, paywallUrl, paywallWords } from "../src/app/lib/paywallLink";
+import { emailFromE, unsubParams, unsubPostUrl } from "../src/app/lib/unsubscribeLink";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 describe("universal links", () => {
   test("the AASA claims exactly the app's paths for the team's app, in both formats", () => {
@@ -150,5 +153,39 @@ describe("the paywall door (awekn.com/paywall, gap hunt P4)", () => {
     for (const w of [paywallWords({ plan: "monthly", trigger: null }), paywallWords({ plan: null, trigger: "window:lapse" })]) {
       expect(`${w.title} ${w.line} ${w.desk}`).not.toMatch(/—|Claude|Anthropic|Supabase|RevenueCat/);
     }
+  });
+});
+
+describe("the paywall door's phone buttons (P4 review #9)", () => {
+  test("the App Store is the primary tap; awekn:// is the quiet second way", () => {
+    const src = readFileSync(join(import.meta.dir, "../src/app/paywall/page.tsx"), "utf8");
+    expect(src).toMatch(/<StoreLink className=\{s\.primary\}>/);
+    expect(src).toMatch(/<a className=\{s\.quiet\} href=\{paywallAppPath\(p\)\}>/);
+    expect(src).not.toMatch(/className=\{s\.primary\} href=\{paywallAppPath/);
+  });
+});
+
+describe("the unsubscribe page (awekn.com/unsubscribe, P4 review #2)", () => {
+  const b64 = (s: string) => Buffer.from(s).toString("base64url");
+  test("reads the address and token the mail's link carries, and nothing else", () => {
+    expect(emailFromE(b64("lifter@example.com"))).toBe("lifter@example.com");
+    expect(emailFromE(b64("not an address"))).toBe("");
+    expect(emailFromE("!!!")).toBe("");
+    expect(unsubParams(`?e=${b64("lifter@example.com")}&t=abcdefghijklmnopqrstuv`)).toEqual({ e: b64("lifter@example.com"), t: "abcdefghijklmnopqrstuv", email: "lifter@example.com" });
+    expect(unsubParams(`?e=${b64("lifter@example.com")}`)).toBe(null);
+    expect(unsubParams(`?e=${b64("lifter@example.com")}&t=<script>`)).toBe(null);
+  });
+  test("the button posts the same e and t to the function", () => {
+    const u = new URL(unsubPostUrl({ e: "abc_-", t: "tok_en-123" }));
+    expect(u.pathname).toBe("/functions/v1/email-unsubscribe");
+    expect(u.searchParams.get("e")).toBe("abc_-");
+    expect(u.searchParams.get("t")).toBe("tok_en-123");
+  });
+  test("opening the page never unsubscribes: the POST is only in the button's handler", () => {
+    const src = readFileSync(join(import.meta.dir, "../src/app/unsubscribe/page.tsx"), "utf8");
+    const effect = src.slice(src.indexOf("useEffect("), src.indexOf("async function confirm"));
+    expect(effect).not.toMatch(/fetch\(/);
+    expect(src).toMatch(/onClick=\{confirm\}/);
+    expect(src).not.toMatch(/—|Claude|Anthropic|Supabase|RevenueCat/);
   });
 });

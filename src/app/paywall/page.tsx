@@ -20,9 +20,11 @@ export async function generateMetadata({ searchParams }: P): Promise<Metadata> {
 }
 
 /**
- * Where awekn.com/paywall lands when the phone did not open the app (lib/paywallLink). On a phone: "Open Awekn"
- * first (whoever follows this link has an account, from the web app or the come-back email), the App Store after
- * it. On a laptop: a code that opens this same link on the phone.
+ * Where awekn.com/paywall lands when the phone did not open the app (lib/paywallLink). On a phone the App Store comes
+ * first: this page shows mostly because Awekn is not on this phone, where awekn:// is Safari's "address is invalid"
+ * error, and the App Store page itself says Open when Awekn is installed. "Open it" stays as the quiet second way
+ * (a mail app's own browser that skipped the universal link). On a laptop: a code that opens this same link on the
+ * phone.
  */
 export default async function PaywallDoor({ searchParams }: P) {
   const p = cleanPaywallParams(await searchParams);
@@ -34,8 +36,8 @@ export default async function PaywallDoor({ searchParams }: P) {
       <p className={`${s.line} ${s.deskText}`}>{w.desk}</p>
       <div className={s.actions}>
         <span className={s.phoneOnly}>
-          <a className={s.primary} href={paywallAppPath(p)}>Open Awekn</a>
-          <StoreLink className={s.quiet}>No Awekn on this phone? Get it on the App Store</StoreLink>
+          <StoreLink className={s.primary}>Get Awekn on the App Store</StoreLink>
+          <a className={s.quiet} href={paywallAppPath(p)}>Already have Awekn? Open it</a>
         </span>
         <DeskQr svg={qr} line="Scan with your phone to continue in Awekn" />
       </div>
