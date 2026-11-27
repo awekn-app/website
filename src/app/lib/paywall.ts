@@ -32,7 +32,7 @@ export function paywallAppLink(plan: PaywallPlan | null): string {
 export function paywallWords(plan: PaywallPlan | null): { title: string; phone: string; desk: string; qr: string } {
   const which = plan ? `the ${plan} plan` : "Pro";
   return {
-    title: "Awekn Pro is in the app",
+    title: "Get Pro in the app",
     phone: `Pro is bought inside Awekn, through the App Store. Get Awekn, sign in, and ${which} is one tap from Settings.`,
     desk: `Pro is bought inside Awekn on your phone. Scan the code: it opens ${which} in Awekn, or the App Store when Awekn is not there yet.`,
     qr: `Scan with your phone to open ${which} in Awekn`,

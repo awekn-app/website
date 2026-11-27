@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import RecoveryRedirect from "./components/RecoveryRedirect";
 import { CampaignCapture } from "./site/Campaign";
+import { BrandSprite } from "./site/brand/Brand";
 import { smartBanner } from "./lib/attribution";
 import { SITE, APP_STORE, INSTAGRAM, SUPPORT_EMAIL } from "./lib/links";
 import "./globals.css";
@@ -96,6 +97,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </head>
       <body>
+        {/* the mark and wordmark paths, once per page: every Mark and Wordmark is a <use> of them */}
+        <BrandSprite />
         {/* forwards a password-recovery link that lands on any path to /reset-password: keep global */}
         <RecoveryRedirect />
         <CampaignCapture />

@@ -198,3 +198,25 @@ describe("awekn.com/paywall, for anyone without the app", () => {
     expect(existsSync(new URL("../src/app/paywall/page.tsx", import.meta.url))).toBe(true);
   });
 });
+
+describe("a malformed shared link never 500s", () => {
+  test("paths that do not decode are caught", async () => {
+    const { malformedPath } = await import("../src/app/lib/malformedPath");
+    expect(malformedPath("/u/%E0%A4")).toBe(true);
+    expect(malformedPath("/c/%")).toBe(true);
+    expect(malformedPath("/u/areeb")).toBe(false);
+    expect(malformedPath("/u/%C3%A9")).toBe(false);
+  });
+});
+
+describe("the homepage draws the brand paths once", () => {
+  test("Mark and Wordmark use the layout's sprite, never their own copy of the paths", () => {
+    const { readFileSync } = require("node:fs") as typeof import("node:fs");
+    const brand = readFileSync(new URL("../src/app/site/brand/Brand.tsx", import.meta.url), "utf8");
+    const layout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
+    // each path appears once in the file: inside BrandSprite
+    for (const p of ["MARK_SHELL", "MARK_KEY", "WORD_A", "WORD_REST"]) expect(brand.split(`d={${p}}`).length - 1).toBe(1);
+    expect(brand.split("<use href=").length - 1).toBe(4);
+    expect(layout).toContain("<BrandSprite />");
+  });
+});

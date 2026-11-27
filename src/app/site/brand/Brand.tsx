@@ -47,6 +47,27 @@ export function ChromeDefs({ id, w, h, angle = "diag" }: { id: string; w: number
   );
 }
 
+/**
+ * The mark and the wordmark drawn once per page (the root layout renders BrandSprite at the top of <body>); every
+ * Mark and Wordmark is a <use> of these paths, so the homepage no longer repeats the A's 2 KB of path in each of its
+ * ~25 marks (and again in the page's flight data). The paths carry no fill or stroke: each use sets its own, and the
+ * chrome gradient ids stay per instance. Not display:none (a hidden sprite's paths can drop out of a <use> in Safari).
+ */
+export const SPRITE = { shell: "awk-mark-shell", key: "awk-mark-key", wordA: "awk-word-a", wordRest: "awk-word-rest" } as const;
+
+export function BrandSprite() {
+  return (
+    <svg aria-hidden focusable="false" width="0" height="0" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}>
+      <defs>
+        <path id={SPRITE.shell} d={MARK_SHELL} />
+        <path id={SPRITE.key} d={MARK_KEY} />
+        <path id={SPRITE.wordA} d={WORD_A} />
+        <path id={SPRITE.wordRest} d={WORD_REST} fillRule="evenodd" />
+      </defs>
+    </svg>
+  );
+}
+
 function a11y(title?: string) {
   return title ? { role: "img" as const, "aria-label": title } : { "aria-hidden": true as const, focusable: "false" as const };
 }
@@ -59,8 +80,8 @@ export function Mark({ tone = "chrome", className, style, title }: Props) {
   return (
     <svg viewBox={MARK_VIEW} className={className} style={style} {...a11y(title)}>
       {tone === "chrome" ? <ChromeDefs id={id} w={MARK_W} h={MARK_H} /> : null}
-      <path d={MARK_SHELL} fill={fill} {...bevel} />
-      <path d={MARK_KEY} fill={fill} {...bevel} />
+      <use href={`#${SPRITE.shell}`} fill={fill} {...bevel} />
+      <use href={`#${SPRITE.key}`} fill={fill} {...bevel} />
     </svg>
   );
 }
@@ -73,8 +94,8 @@ export function Wordmark({ tone = "chrome", className, style, title }: Props) {
   return (
     <svg viewBox={WORD_VIEW} className={className} style={style} {...a11y(title)}>
       {tone === "chrome" ? <ChromeDefs id={id} w={WORD_W} h={WORD_H} angle="down" /> : null}
-      <path d={WORD_A} fill={fill} {...bevel} />
-      <path d={WORD_REST} fill={fill} fillRule="evenodd" {...bevel} />
+      <use href={`#${SPRITE.wordA}`} fill={fill} {...bevel} />
+      <use href={`#${SPRITE.wordRest}`} fill={fill} fillRule="evenodd" {...bevel} />
     </svg>
   );
 }
