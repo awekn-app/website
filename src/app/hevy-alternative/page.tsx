@@ -19,7 +19,7 @@ export default function HevyAlternative() {
         { title: "Records that mean something", line: "An estimated max from every set, records found for you, and a typo never becomes a record. Your old bests keep their dates.", screen: "records" },
         { title: "The diet, in the same app", line: "Calories and macros against your goal, the foods you eat most, and the maintenance your scale actually shows, never a formula.", screen: "calories" },
         { title: "The bodyweight trend", line: "Weigh-ins smoothed into the trend that matters, with your goal on the line.", screen: "weight-chart" },
-        { title: "Zeno knows all of it", line: "Ask why a lift stalled or log a meal in a sentence. Zeno reads your log before it answers.", screen: "home" },
+        { title: "Zeno knows all of it", line: "With Pro, ask why a lift stalled or log a meal in a sentence. Zeno reads your log before it answers.", screen: "home" },
       ]}
       faq={[
         { q: "How do I move my Hevy data to Awekn?", a: "In Hevy, export your workout data as a CSV file. In Awekn, open Settings, Account, Bring your history, and choose the file. You see what will come across before anything is saved." },

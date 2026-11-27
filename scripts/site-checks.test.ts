@@ -6,6 +6,7 @@ import { campaignFrom, cleanCampaign, smartBanner, storeUrl } from "../src/app/l
 import { appLink, belongsOnConfirm, confirmWords, readAuthLink } from "../src/app/lib/authLink";
 import { landingMetadata } from "../src/app/lib/landingMeta";
 import { cleanHandle, cleanId, sharedMetadata, sharedWords } from "../src/app/lib/shared";
+import { paywallAppLink, paywallUrl, paywallWords, readPlan } from "../src/app/lib/paywall";
 
 describe("universal links", () => {
   test("the AASA claims exactly the app's paths for the team's app, in both formats", () => {
@@ -47,13 +48,32 @@ describe("install attribution", () => {
 
 describe("email links that land on the site", () => {
   test("each kind says what happened", () => {
-    expect(readAuthLink("?code=abc", "").kind).toBe("confirmed");
+    expect(readAuthLink("?code=abc&type=signup", "").kind).toBe("confirmed");
     expect(readAuthLink("", "#access_token=a&type=signup").kind).toBe("confirmed");
     expect(readAuthLink("", "#access_token=a&type=email_change").kind).toBe("email_changed");
     expect(readAuthLink("", "#access_token=a&type=magiclink").kind).toBe("sign_in");
     expect(readAuthLink("", "#error=access_denied&error_code=otp_expired").kind).toBe("expired");
     expect(readAuthLink("?error=server_error&error_code=unexpected_failure", "").kind).toBe("failed");
     expect(readAuthLink("", "").kind).toBe("expired");
+  });
+  test("a bare ?code is not called a confirmed email (it may be a password reset that fell back to the root)", () => {
+    const l = readAuthLink("?code=abc", "");
+    expect(l.kind).toBe("opened");
+    expect(l.code).toBe("abc");
+    expect(confirmWords("opened", false).title).not.toMatch(/confirmed/i);
+    expect(confirmWords("opened", true).desk).toContain("Scan the code");
+  });
+  test("an email change is done only after both addresses confirm", () => {
+    const first = "#message=Confirmation+link+accepted.+Please+proceed+to+confirm+link+sent+to+the+other+email";
+    expect(readAuthLink("", first).kind).toBe("email_change_half");
+    expect(readAuthLink("?message=Confirmation%20link%20accepted.%20Please%20proceed%20to%20confirm%20link%20sent%20to%20the%20other%20email", "").kind).toBe("email_change_half");
+    expect(readAuthLink("?type=email_change", "").kind).toBe("email_change_half");
+    expect(readAuthLink("", "#access_token=a&type=email_change").kind).toBe("email_changed");
+    expect(readAuthLink("?code=abc&type=email_change", "").kind).toBe("email_changed");
+    expect(belongsOnConfirm("/", "", first)).toBe(true);
+    const w = confirmWords("email_change_half", false);
+    expect(w.title).not.toMatch(/expired|changed/i);
+    expect(w.phone).toMatch(/other/);
   });
   test("the app gets the link as it came", () => {
     expect(appLink("?code=abc&type=signup", "")).toBe("awekn://auth/confirm?code=abc&type=signup");
@@ -121,8 +141,60 @@ describe("share cards, titles and the App Store banner (P7 review)", () => {
     expect(confirmWords("sign_in", false).desk).not.toContain("this phone");
     expect(confirmWords("sign_in", false).desk).toContain("on the web");
     expect(confirmWords("sign_in", true).desk).toContain("Scan the code");
-    for (const k of ["confirmed", "email_changed", "sign_in", "expired", "failed"] as const) {
+    for (const k of ["confirmed", "email_changed", "email_change_half", "opened", "sign_in", "expired", "failed"] as const) {
       expect(confirmWords(k, false).desk).not.toMatch(/this phone/);
     }
+  });
+});
+
+describe("the site never sells typing to Zeno as free", () => {
+  test("every line that promises typing to Zeno names Pro", () => {
+    const { readdirSync, readFileSync, statSync } = require("node:fs") as typeof import("node:fs");
+    const { join } = require("node:path") as typeof import("node:path");
+    const hits: string[] = [];
+    const walk = (d: string) => {
+      for (const f of readdirSync(d)) {
+        const p = join(d, f);
+        if (statSync(p).isDirectory()) walk(p);
+        else if (/\.tsx?$/.test(f)) readFileSync(p, "utf8").split("\n").forEach((l, i) => {
+          if (/in a sentence|ask why|ask in your own words|say what you ate/i.test(l) && !/\bPro\b/.test(l)) hits.push(`${p}:${i + 1}`);
+        });
+      }
+    };
+    walk(join(import.meta.dir, "../src/app"));
+    expect(hits).toEqual([]);
+  });
+});
+
+describe("a creator link never 500s", () => {
+  test("a malformed or already-decoded creator goes home", async () => {
+    const { GET } = await import("../src/app/c/[creator]/route");
+    for (const creator of ["%", "%E0%A4", "\u0000", "areeb"]) {
+      const res = await GET(new Request("https://awekn.com/c/x") as never, { params: Promise.resolve({ creator }) });
+      expect(res.status).toBe(307);
+      expect(new URL(res.headers.get("location")!).pathname).toBe("/");
+    }
+  });
+});
+
+describe("awekn.com/paywall, for anyone without the app", () => {
+  test("the plan and the campaign follow the link, anything else is dropped", () => {
+    expect(readPlan("yearly")).toBe("yearly");
+    expect(readPlan(["monthly"])).toBe("monthly");
+    expect(readPlan("lifetime")).toBeNull();
+    expect(paywallUrl("yearly", "plan=yearly&c=Areeb")).toBe("https://awekn.com/paywall?plan=yearly&c=areeb");
+    expect(paywallUrl(null, "")).toBe("https://awekn.com/paywall");
+    expect(paywallAppLink("monthly")).toBe("awekn://paywall?plan=monthly");
+  });
+  test("the words fit a phone and a laptop, and name the plan", () => {
+    const w = paywallWords("yearly");
+    expect(w.phone).toContain("yearly plan");
+    expect(w.desk).toContain("Scan the code");
+    expect(w.desk).not.toMatch(/this phone/);
+    expect(JSON.stringify(paywallWords(null))).not.toMatch(/\u2014/);
+  });
+  test("the page exists (it was a 404)", () => {
+    const { existsSync } = require("node:fs") as typeof import("node:fs");
+    expect(existsSync(new URL("../src/app/paywall/page.tsx", import.meta.url))).toBe(true);
   });
 });
