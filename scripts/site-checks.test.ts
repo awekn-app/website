@@ -6,6 +6,7 @@ import { campaignFrom, cleanCampaign, smartBanner, storeUrl } from "../src/app/l
 import { appLink, belongsOnConfirm, confirmWords, readAuthLink } from "../src/app/lib/authLink";
 import { landingMetadata } from "../src/app/lib/landingMeta";
 import { cleanHandle, cleanId, sharedMetadata, sharedWords } from "../src/app/lib/shared";
+import { cleanPaywallParams, paywallAppPath, paywallUrl, paywallWords } from "../src/app/lib/paywallLink";
 
 describe("universal links", () => {
   test("the AASA claims exactly the app's paths for the team's app, in both formats", () => {
@@ -123,6 +124,31 @@ describe("share cards, titles and the App Store banner (P7 review)", () => {
     expect(confirmWords("sign_in", true).desk).toContain("Scan the code");
     for (const k of ["confirmed", "email_changed", "sign_in", "expired", "failed"] as const) {
       expect(confirmWords(k, false).desk).not.toMatch(/this phone/);
+    }
+  });
+});
+
+describe("the paywall door (awekn.com/paywall, gap hunt P4)", () => {
+  test("the app claims /paywall, so this page is only for a laptop or a phone without the app", () => {
+    expect(APP_PATHS).toContain("/paywall*");
+  });
+  test("only plan and trigger survive, as the app reads them", () => {
+    expect(cleanPaywallParams({ plan: "yearly", trigger: "window:lapse" })).toEqual({ plan: "yearly", trigger: "window:lapse" });
+    expect(cleanPaywallParams({ plan: "weekly", trigger: "<script>" })).toEqual({ plan: null, trigger: null });
+    expect(cleanPaywallParams({ plan: ["monthly", "yearly"] })).toEqual({ plan: "monthly", trigger: null });
+  });
+  test("the app link and the site link carry the same words", () => {
+    const p = cleanPaywallParams({ plan: "monthly", trigger: "cap:splits" });
+    expect(paywallAppPath(p)).toBe("awekn://paywall?trigger=cap%3Asplits&plan=monthly");
+    expect(paywallUrl(p)).toBe("https://awekn.com/paywall?trigger=cap%3Asplits&plan=monthly");
+    expect(paywallUrl({ plan: null, trigger: null })).toBe("https://awekn.com/paywall");
+  });
+  test("the words say the plan back; the come-back email gets its own", () => {
+    expect(paywallWords({ plan: "yearly", trigger: null }).title).toBe("Awekn Pro, Yearly");
+    expect(paywallWords({ plan: null, trigger: null }).desk).toContain("Awekn opens on Pro.");
+    expect(paywallWords({ plan: null, trigger: "window:lapse" }).line).toContain("still there");
+    for (const w of [paywallWords({ plan: "monthly", trigger: null }), paywallWords({ plan: null, trigger: "window:lapse" })]) {
+      expect(`${w.title} ${w.line} ${w.desk}`).not.toMatch(/—|Claude|Anthropic|Supabase|RevenueCat/);
     }
   });
 });
