@@ -148,7 +148,7 @@ export function RoomPlates() {
         <div className={`${r.well} ${s.stage}`}>
           <svg className={s.bar} viewBox={`0 0 ${VB_W} ${VB_H}`} role="img" aria-label={`Barbell loaded to ${fmt(loaded)} kg: ${words.toLowerCase()} per side`}>
             <defs>
-              <linearGradient id="plates-sheen" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="plates-face" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#fff" stopOpacity="0.28" />
                 <stop offset="0.45" stopColor="#fff" stopOpacity="0" />
                 <stop offset="1" stopColor="#000" stopOpacity="0.32" />
@@ -174,11 +174,11 @@ export function RoomPlates() {
               return [
                 <g key={`l-${key}`} className={drop ? s.drop : undefined} style={style}>
                   <rect x={COLLAR_L - 1 - d.at - d.w} y={y} width={d.w} height={d.h} rx={3} fill={d.fill} />
-                  <rect x={COLLAR_L - 1 - d.at - d.w} y={y} width={d.w} height={d.h} rx={3} fill="url(#plates-sheen)" />
+                  <rect x={COLLAR_L - 1 - d.at - d.w} y={y} width={d.w} height={d.h} rx={3} fill="url(#plates-face)" />
                 </g>,
                 <g key={`r-${key}`} className={drop ? s.drop : undefined} style={style}>
                   <rect x={COLLAR_R + 1 + d.at} y={y} width={d.w} height={d.h} rx={3} fill={d.fill} />
-                  <rect x={COLLAR_R + 1 + d.at} y={y} width={d.w} height={d.h} rx={3} fill="url(#plates-sheen)" />
+                  <rect x={COLLAR_R + 1 + d.at} y={y} width={d.w} height={d.h} rx={3} fill="url(#plates-face)" />
                 </g>,
               ];
             })}

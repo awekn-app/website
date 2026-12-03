@@ -117,11 +117,9 @@ export function SiteFooter() {
         © {new Date().getFullYear()} Awekn · Venex Labs. Apple, the Apple logo and App Store are trademarks of Apple Inc.
         Google Play is a trademark of Google LLC.
       </p>
-      {/* the wordmark, monumental, edge to edge, sinking into the floor; a light crosses the metal as
-          it comes into view */}
+      {/* the wordmark, monumental, edge to edge, sinking into the floor */}
       <div className={s.giant} aria-hidden="true">
         <Wordmark className={s.giantWord} />
-        <span className={s.giantSheen} />
       </div>
       <p className="sr-only">Awekn</p>
     </footer>
