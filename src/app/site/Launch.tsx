@@ -9,16 +9,19 @@ import s from "./Launch.module.css";
  * and the community. Every line is something the app does today, in its own words:
  *  - Zeno is the companion inside Awekn, never "an AI coach"; the claims are the ones the launch copy was held to
  *    (reads the log, logs with Undo and waits for a tap on bigger changes, keeps a health fact only on Save, replies
- *    in the language you write in, not a doctor). No vendor names, no price, no "free" or "unlimited".
+ *    in the language you write in, not a doctor). No vendor names, no price, no "unlimited"; typing to Zeno is named as Pro (the free tier is ready questions).
  *  - Import: Hevy's and Strong's CSV exports, opened in Awekn (app/import/hevy.tsx, strong.tsx).
  *  - The community: posts, follows, comments, messages and groups, with the privacy choices the app enforces.
  */
 
 /* ── Zeno ─────────────────────────────────────────────────────────────── */
 
+/** typing to Zeno is Pro (free is a set of ready questions): the line says so quietly, before anyone installs */
+export const ZENO_LINE = "Zeno is the companion that knows your record. Start with its ready questions; with Pro, ask in your own words why a lift stalled, what to eat tonight, or log a meal in a sentence.";
+
 const ZENO_POINTS: readonly { name: string; line: string }[] = [
   { name: "Reads your log first", line: "Training, food, body and recovery, read before it answers. Plain words, your own numbers." },
-  { name: "Does the logging", line: "Say what you ate or lifted and it is logged, with Undo. Bigger changes, like a new plan, wait for your tap." },
+  { name: "Does the logging", line: "With Pro, say what you ate or lifted and it is logged, with Undo. Bigger changes, like a new plan, wait for your tap." },
   { name: "Remembers what you tell it", line: "A goal, the days you can train. It asks before keeping anything else, and you can see, change or delete every fact." },
   { name: "Speaks your language", line: "It replies in the language you write in." },
   { name: "Not a doctor", line: "Zeno is built not to diagnose, and points you to a professional." },
@@ -30,7 +33,7 @@ export function ZenoChapter() {
       <div className={s.words}>
         <p className={s.eyebrow}>Zeno, inside Awekn</p>
         <h2 className={`${s.title} chrome-type`} id="zeno-title">Ask your training anything.</h2>
-        <p className={s.line}>Zeno is the companion that knows your record. Ask why a lift stalled, what to eat tonight, or log a meal in a sentence.</p>
+        <p className={s.line}>{ZENO_LINE}</p>
         <ul className={s.points}>
           {ZENO_POINTS.map((p) => (
             <li key={p.name} className={s.point}>

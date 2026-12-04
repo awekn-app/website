@@ -8,7 +8,10 @@ import { cleanCampaign } from "../../lib/attribution";
  */
 export function GET(req: NextRequest, ctx: { params: Promise<{ creator: string }> }) {
   return ctx.params.then(({ creator }) => {
-    const c = cleanCampaign(decodeURIComponent(creator));
+    // Next hands the param over decoded already; a second decode of "%" or a broken sequence threw (500)
+    let raw = creator;
+    try { raw = decodeURIComponent(creator); } catch { /* already decoded, or malformed: use it as it came */ }
+    const c = cleanCampaign(raw);
     const to = new URL("/", req.url);
     if (c) {
       to.searchParams.set("c", c);
