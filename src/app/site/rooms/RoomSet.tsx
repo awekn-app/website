@@ -74,7 +74,7 @@ const SPARKS = Array.from({ length: 16 }, (_, i) => ({
 /**
  * Room 01, the set. Load the bar, add a rep, log it: the app's record engine decides, and a new
  * best fires the medal and the burst of heat (the one place the accent flares, as in the app). Every logged set
- * floods completion green like the app's set row.
+ * floods the done platinum like the app's set row.
  */
 export function RoomSet() {
   const live = useRoomLive("set");
@@ -173,7 +173,7 @@ export function RoomSet() {
                     </span>
                     <svg className={s.tick} width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="Completed">
                       <circle cx="13" cy="13" r="12" fill="var(--done)" />
-                      <path d="M7.8 13.6 L11.3 17 L18.4 9.6" fill="none" stroke="#0B0B0D" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M7.8 13.6 L11.3 17 L18.4 9.6" fill="none" stroke="var(--done-on)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </li>
                 );
@@ -253,7 +253,7 @@ export function RoomSet() {
             <div key={payoff.key} className={`${s.solid} ${reduced ? "" : s.rise}`}>
               <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" className={s.solidTick}>
                 <circle cx="11" cy="11" r="10" fill="var(--done)" />
-                <path d="M6.5 11.5 L9.5 14.5 L15.5 8" fill="none" stroke="#0B0B0D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M6.5 11.5 L9.5 14.5 L15.5 8" fill="none" stroke="var(--done-on)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               <span className={`${s.solidText} ${r.num}`}>{payoff.text}</span>
             </div>

@@ -37,7 +37,17 @@ const DIST: number[] = (() => {
   const total = len[len.length - 1];
   return len.map((l) => (l / total) * RUN_M);
 })();
-const PATH = "M" + PTS.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L");
+/**
+ * The drawn line takes every fourth sample: at this curvature the chord sits under 0.1 of a unit
+ * from the curve (well under a pixel), and the homepage ships a quarter of the path text, twice.
+ * The head and the splits still walk all 720 samples.
+ */
+const DRAW_STEP = 4;
+const PATH =
+  "M" +
+  PTS.filter((_, i) => i % DRAW_STEP === 0 || i === SAMPLES)
+    .map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`)
+    .join("L");
 
 function pointAt(d: number): [number, number] {
   const m = Math.min(RUN_M, Math.max(0, d));

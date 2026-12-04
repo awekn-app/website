@@ -1,4 +1,4 @@
-/* Room 01, the set: steppers, the logged rows (completion green) and the record moment (the heat, as in the app). */
+/* Room 01, the set: steppers, the logged rows (the done platinum) and the record moment (the heat, as in the app). */
 
 .stack { display: flex; flex-direction: column; gap: 14px; }
 .paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
@@ -27,7 +27,7 @@
 /* the flood: a flat completion tint that sweeps corner to corner, left to right */
 .flood {
   position: absolute; inset: 0;
-  background: rgba(48, 209, 88, 0.14);
+  background: var(--done-wash);
   transform-origin: 0 50%;
   pointer-events: none;
 }

@@ -203,7 +203,7 @@ export function RoomRest({ index = "", flip }: { index?: string; flip?: boolean 
             <div className={`${s.next} ${reduced ? "" : s.slide}`}>
               <svg className={s.tick} width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
                 <circle cx="14" cy="14" r="13" fill="var(--done)" />
-                <path d="M8.4 14.6 L12.2 18.3 L19.8 10.3" fill="none" stroke="#0B0B0D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M8.4 14.6 L12.2 18.3 L19.8 10.3" fill="none" stroke="var(--done-on)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               <div className={s.nextWords}>
                 <span className={`${s.nextTitle} ${r.num}`}>Next: {nextLine.charAt(0).toLowerCase() + nextLine.slice(1)}</span>

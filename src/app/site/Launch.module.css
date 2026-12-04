@@ -1,0 +1,91 @@
+/* The launch chapters (site/Launch.tsx): Zeno, coming from Hevy, the community. The site's own section, eyebrow and
+   chrome title; the thread is a machined plate like the rooms; no new colour (the heat only where the app shows it). */
+.room {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 96px var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+@media (min-width: 980px) { .room { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; } }
+.words { display: flex; flex-direction: column; gap: 18px; }
+.eyebrow { font-size: 14px; font-weight: 600; color: var(--text-4); }
+.title { font-family: var(--font-display); font-size: clamp(34px, 8vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.035em; max-width: 16ch; }
+.line { font-size: 18px; line-height: 1.55; color: var(--text-2); max-width: 46ch; }
+
+.points { list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--hairline); margin-top: 6px; }
+.point { display: flex; flex-direction: column; gap: 3px; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+.pointName { font-size: 16px; font-weight: 600; color: var(--text); }
+.pointLine { font-size: 15px; line-height: 1.5; color: var(--text-3); }
+
+/* the plate */
+.plate {
+  position: relative;
+  isolation: isolate;
+  border-radius: 24px;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(90% 60% at 20% -10%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 60%) padding-box,
+    linear-gradient(180deg, #18181B 0%, #111113 55%, #0D0D0F 100%) padding-box,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 26%, rgba(255, 255, 255, 0.035) 72%, rgba(255, 255, 255, 0.1) 100%) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.7), 0 34px 60px -34px rgba(0, 0, 0, 0.9);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 520px;
+  width: 100%;
+  justify-self: center;
+}
+.head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline); }
+.headMark { width: 30px; height: auto; }
+.headName { display: flex; flex-direction: column; line-height: 1.2; }
+.headTitle { font-size: 15px; font-weight: 600; }
+.headSub { font-size: 12.5px; color: var(--text-4); }
+.you {
+  align-self: flex-end; max-width: 80%;
+  padding: 10px 14px; border-radius: 18px 18px 6px 18px;
+  background: rgba(255, 255, 255, 0.1); font-size: 15px; color: var(--text);
+}
+.reply { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--text-2); max-width: 92%; }
+.n { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+.receipt {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px;
+  background: var(--well); box-shadow: inset 0 0 0 1px var(--rim);
+}
+.receiptWords { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.receiptTitle { font-size: 13px; font-weight: 600; color: var(--text-4); }
+.receiptRow { font-size: 15px; color: var(--text); }
+.receiptNums { font-size: 13.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.undo { font-size: 13px; font-weight: 600; color: var(--text); padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+.caption { font-size: 12.5px; color: var(--text-5); text-align: center; }
+
+/* coming from Hevy: one wide band */
+.band {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 56px var(--gutter);
+}
+.bandInner {
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 36px 28px; border-radius: 28px;
+  background: radial-gradient(80% 120% at 0% 0%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 60%), var(--surface);
+  box-shadow: inset 0 0 0 1px var(--rim);
+}
+@media (min-width: 900px) { .bandInner { flex-direction: row; align-items: center; justify-content: space-between; padding: 44px 48px; gap: 48px; } }
+.steps { list-style: none; display: flex; flex-direction: column; gap: 10px; counter-reset: step; min-width: 0; }
+.step { display: flex; gap: 12px; align-items: baseline; font-size: 16px; color: var(--text-2); }
+.step::before {
+  counter-increment: step; content: counter(step);
+  flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; color: var(--chrome-ink); background: var(--chrome);
+}
+.link { align-self: flex-start; font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--rim-strong); padding-bottom: 2px; }
+.link:hover { border-color: var(--text-3); }
+
+/* the community: the screens when captured, else the promises alone */
+.phones { display: flex; justify-content: center; gap: 18px; }
+.phone { width: min(44%, 250px); }
+.phone + .phone { margin-top: 48px; }

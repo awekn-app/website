@@ -1,5 +1,7 @@
 import { StoreButton } from "./StoreButton";
 import { LOGIN } from "../lib/links";
+import { qrSvg } from "../lib/qr";
+import { storeUrl } from "../lib/attribution";
 import { Forge } from "./Forge";
 import { HeroTilt } from "./HeroStage";
 import { WallBackdrop } from "./ShowcaseArt";
@@ -23,12 +25,14 @@ const HERO_COLUMNS: readonly (readonly Screen[])[] = [
  * the key. On a wide screen the wall leans toward the pointer; as the page scrolls away it sinks back into the dark (scroll-driven transform where the browser has
  * it). The words are the LCP (text, painted at once); the screens load behind them.
  */
-export function Hero() {
+export async function Hero() {
+  // a laptop visitor scans this to get the app onto the phone in their hand (ct: the site's own QR)
+  const qr = await qrSvg(storeUrl("site-qr"));
   return (
     <header className={s.hero} id="top">
       <HeroTilt className={s.room}>
         <div className={s.depth}>
-          <WallBackdrop columns={HERO_COLUMNS} className={s.wall} sizes="(min-width: 900px) 210px, 30vw" />
+          <WallBackdrop columns={HERO_COLUMNS} className={s.wall} sizes="(min-width: 900px) 210px, 30vw" eager />
         </div>
       </HeroTilt>
       <div className={s.veil} aria-hidden="true" />
@@ -63,7 +67,7 @@ export function Hero() {
           The training log that reads your work back to you: your sets, meals, weigh-ins and records, in one place.
         </p>
         <div className={s.actions}>
-          <StoreButton size="lg" />
+          <StoreButton size="lg" qr={qr} />
           <a href="#inside" className={s.peek}>
             See inside the app
             <span className={s.peekArrow} aria-hidden="true" />

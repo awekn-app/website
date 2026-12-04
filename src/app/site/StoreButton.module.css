@@ -80,3 +80,15 @@
 .alt .big { color: #fff; }
 .soon { font-size: 14px; color: var(--text-4); }
 
+/* a laptop: the code to scan beside the key (phones and touch screens never see it) */
+.qrWrap { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .qrWrap { display: inline-flex; align-items: center; gap: 12px; }
+}
+.qr {
+  display: block; width: 62px; height: 62px; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--rim-strong);
+}
+.lg ~ .qrWrap .qr { width: 68px; height: 68px; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.qrLine { font-size: 12.5px; line-height: 1.35; color: var(--text-4); text-align: left; }

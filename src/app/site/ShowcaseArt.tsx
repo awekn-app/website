@@ -70,7 +70,7 @@ const COLUMNS: readonly (readonly Screen[])[] = [
  * only while on screen (transform only; still for reduced motion). Decorative: the real screens are
  * in the tour with their words. `className` sizes and places it for its room.
  */
-export function WallBackdrop({ columns = COLUMNS, className, sizes = "(min-width: 900px) 220px, 32vw" }: { columns?: readonly (readonly Screen[])[]; className?: string; sizes?: string }) {
+export function WallBackdrop({ columns = COLUMNS, className, sizes = "(min-width: 900px) 220px, 32vw", eager = false }: { columns?: readonly (readonly Screen[])[]; className?: string; sizes?: string; eager?: boolean }) {
   const ref = useRunWhileVisible<HTMLDivElement>();
   return (
     <div className={`${s.wall} ${className ?? ""}`} ref={ref} aria-hidden="true">
@@ -79,7 +79,7 @@ export function WallBackdrop({ columns = COLUMNS, className, sizes = "(min-width
           {[0, 1].map((copy) => (
             <div key={copy} className={s.colRun}>
               {col.map((sc, i) => (
-                <Phone key={`${copy}-${sc}-${i}`} screen={sc} sizes={sizes} className={s.wallPhone} decorative lite />
+                <Phone key={`${copy}-${sc}-${i}`} screen={sc} sizes={sizes} className={s.wallPhone} decorative lite eager={eager && copy === 0 && i < 2} />
               ))}
             </div>
           ))}

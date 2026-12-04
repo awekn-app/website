@@ -2,8 +2,8 @@
    awekn.com, re-cast in the final brand 2026-09-28 (docs/BRAND_REVAMP_PLAN_2026-09-28.md).
    The A mark and the Awekn wordmark are brushed chrome on black, so the site is too: a deep void,
    graphite surfaces, chrome for the brand and the primary action, and WHITE LIGHT as the one lit
-   mark outside the app, and the app's own orange (--heat) wherever the app is shown. Completion green
-   stays (a finished set).
+   mark outside the app, and the app's own orange (--heat) wherever the app is shown. A finished set is
+   platinum, as in the app (the colour law, scripts/colour-law.mjs).
    Lexend for display (the open face closest to the wordmark's letters), Hanken Grotesk for reading
    (the app's face). Sentence case, tabular numerals, no em-dashes, no emojis.
    ══════════════════════════════════════════════════════════════════ */
@@ -38,10 +38,13 @@
   --chrome-rim: linear-gradient(160deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06) 42%, rgba(255, 255, 255, 0.16) 100%);
   --chrome-ink: #050506;
 
-  /* the one lit mark (white light), and the completion green (a completed set only) */
+  /* the one lit mark (white light), and the done platinum (a completed set; the app's constants/platinum done
+     and done-on: a pale satin disc, the tick in near-black) */
   --lit: #FFFFFF;
   --lit-glow: rgba(255, 255, 255, 0.2);
-  --done: #30D158;
+  --done: #DCDCE1;
+  --done-on: #0B0B0D;
+  --done-wash: rgba(255, 255, 255, 0.05);
   /* THE HEAT (docs/SHOWCASE_POLISH_PLAN_2026-09-28.md): the app's own orange. Chrome is the brand's
      frame; inside the app (the phones, the live rooms) the heat is orange exactly as in the app, and
      outside it only where effort happens (the forge's glow, a record, a live dot, one lit word). */

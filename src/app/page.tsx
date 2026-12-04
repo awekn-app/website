@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "./site/Hero";
 import { Problem } from "./site/Problem";
 import { Arc } from "./site/Arc";
@@ -10,6 +11,7 @@ import { Light } from "./site/Light";
 import { AppTour } from "./site/AppTour";
 import { Band } from "./site/ShowcaseArt";
 import { WebApp } from "./site/WebApp";
+import { ZenoChapter, SwitchBand, CommunityChapter } from "./site/Launch";
 
 /**
  * awekn.com, rebuilt from scratch (2026-09-27, docs/REBUILD_2026_PLAN.md). One idea per screen:
@@ -21,6 +23,18 @@ import { WebApp } from "./site/WebApp";
  * Showcase (docs/SHOWCASE_POLISH_PLAN_2026-09-28.md): real app screens in CSS iPhones (the hero, the
  * tour, the closing wall), the band, and the app's orange as the heat.
  */
+export const metadata: Metadata = {
+  alternates: { canonical: "https://awekn.com" },
+  // a page's openGraph replaces the layout's whole, so it is whole here
+  openGraph: {
+    title: "Awekn: Lifting, Gym Log & Diet",
+    description: "Every rep, on the record. The training log for people who lift: sets and records, meals and macros, the bodyweight trend, in one place.",
+    type: "website",
+    url: "https://awekn.com",
+    siteName: "Awekn",
+  },
+};
+
 export default function Home() {
   return (
     <>
@@ -34,8 +48,11 @@ export default function Home() {
         <Arc />
         <Rooms />
         <Year />
+        <ZenoChapter />
+        <SwitchBand />
         <Everything />
         <Disciplines />
+        <CommunityChapter />
         <Vows />
         <WebApp />
         <Download />

@@ -11,12 +11,14 @@ import s from "./Phone.module.css";
  */
 export type Screen =
   | "home" | "workout" | "active" | "session" | "deadlift" | "squat" | "muscles" | "weight" | "weight-chart"
-  | "calories" | "food" | "cardio" | "journal" | "supplements" | "consistency" | "records";
+  | "calories" | "food" | "cardio" | "journal" | "supplements" | "consistency" | "records"
+  // the community (captured into public/app before launch; site/Launch.tsx shows them only once they exist)
+  | "community" | "community-post";
 
 export const SCREEN_ALT: Record<Screen, string> = {
   home: "The awekn Home screen: today's Pull A session, 8,412 steps, 1,661 kcal, supplements and the last session",
   workout: "The Workout tab: the Push Pull Legs split and today's Push A, ready to start",
-  active: "Logging a bench press session: warm-ups and working sets ticked green, the rest timer running",
+  active: "Logging a bench press session: warm-ups and working sets ticked, the rest timer running",
   session: "A Pull A session read back: 6,596 kg of volume, every set against its estimated max, a deadlift record",
   deadlift: "Deadlift analytics: an estimated 1RM of 220 kg, the staircase of bests and the sessions between",
   squat: "Squat analytics: an estimated 1RM of 172.5 kg and its climb over three months",
@@ -30,6 +32,8 @@ export const SCREEN_ALT: Record<Screen, string> = {
   supplements: "The supplements tracker: creatine and whey taken, vitamin D3 next",
   consistency: "Consistency: all six habits on track, with streaks",
   records: "Personal records: a new deadlift estimated 1RM and records by month",
+  community: "The community feed: sessions shared by people who lift, with their sets and records",
+  "community-post": "A shared session in the community: the lifts, the sets and the comments under it",
 };
 
 type Props = {
@@ -49,9 +53,11 @@ type Props = {
   decorative?: boolean;
   /** the cheap variant for walls of many phones */
   lite?: boolean;
+  /** in the first viewport but not the LCP (the hero wall): load now, at low priority (lazy left the wall blank) */
+  eager?: boolean;
 };
 
-export function Phone({ screen, screens, active = 0, sizes, priority, glow = "none", className, style, decorative, lite }: Props) {
+export function Phone({ screen, screens, active = 0, sizes, priority, glow = "none", className, style, decorative, lite, eager }: Props) {
   return (
     <figure
       className={`${s.phone} ${glow !== "none" ? s[glow] : ""} ${lite ? s.lite : ""} ${className ?? ""}`}
@@ -83,6 +89,7 @@ export function Phone({ screen, screens, active = 0, sizes, priority, glow = "no
                 height={2622}
                 sizes={sizes}
                 priority={priority}
+                {...(eager && !priority ? { loading: "eager" as const, fetchPriority: "low" as const } : {})}
                 quality={90}
                 className={s.img}
               />

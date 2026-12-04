@@ -76,10 +76,14 @@ export function Year() {
                     ))}
                   </div>
                   <svg className={s.heat} viewBox={`0 0 ${h.width} ${VB_H}`} aria-hidden="true">
+                    {/* One square defined once per half and placed by reference: half the markup of 365 rects. */}
+                    <defs>
+                      <rect id={`yd-${h.key}`} width={CELL} height={CELL} rx={2.4} />
+                    </defs>
                     {h.byLevel.map((days, lv) => (
                       <g key={lv} fill="#fff" fillOpacity={LIGHT[lv]}>
                         {days.map((d: YearDay) => (
-                          <rect key={d.i} x={(d.week - h.from) * PITCH} y={d.dow * PITCH} width={CELL} height={CELL} rx={2.4} />
+                          <use key={d.i} href={`#yd-${h.key}`} x={(d.week - h.from) * PITCH} y={d.dow * PITCH} />
                         ))}
                       </g>
                     ))}

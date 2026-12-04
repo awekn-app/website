@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { APP_STORE, LOGIN } from "../lib/links";
+import { LOGIN } from "../lib/links";
+import { useStoreHref } from "./Campaign";
 import { Mark } from "./brand/Brand";
 import s from "./StickyBar.module.css";
 
@@ -11,6 +12,7 @@ import s from "./StickyBar.module.css";
  */
 export function StickyBar() {
   const [show, setShow] = useState(false);
+  const href = useStoreHref();
   useEffect(() => {
     const hero = document.getElementById("top");
     const end = document.getElementById("download");
@@ -35,7 +37,7 @@ export function StickyBar() {
       <Mark className={s.mark} />
       <span className={s.line}>Free to start</span>
       <a className={s.login} href={LOGIN} tabIndex={show ? 0 : -1}>Log in</a>
-      <a className={s.cta} href={APP_STORE} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1}>
+      <a className={s.cta} href={href} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1}>
         Get the app
       </a>
     </div>
