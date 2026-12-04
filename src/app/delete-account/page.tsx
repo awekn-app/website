@@ -19,7 +19,7 @@ export default function DeleteAccount() {
       <div className="legal-container">
         <a href="/" className="legal-back">&larr; Back to home</a>
         <h1 className="legal-title">Delete Your Account</h1>
-        <p className="legal-updated">Last updated: April 15, 2026</p>
+        <p className="legal-updated">Last updated: November 26, 2026</p>
 
         <div className="legal-content">
           <h2>How to Delete Your awekn Account</h2>
@@ -58,15 +58,28 @@ export default function DeleteAccount() {
             <li>All notes you have written</li>
             <li>All calorie and food tracking logs</li>
             <li>All powerlifting data (maxes, meets, attempts, readiness logs, lift setup profiles)</li>
+            <li>All cardio routes and GPS tracks, and any planned routes</li>
+            <li>All Regimen entries (compounds, doses, schedules and injection sites) and supplement logs</li>
+            <li>Everything in the community: your posts and their photos, comments, reactions, follows in both directions, direct messages and group messages you sent, group memberships, blocks, mutes and notifications</li>
+            <li>All of Zeno, the AI coach: your chats, their summaries, what Zeno remembers, replies you reported, and your Zeno settings</li>
+            <li>Your help and feedback requests, our replies and any screenshots you attached</li>
+            <li>Your consent records and your app settings</li>
             <li>Your authentication credentials</li>
           </ul>
 
           <h2>What Data Is Kept</h2>
+          <p>A few records are kept after deletion, each for a stated reason and time:</p>
+          <ul>
+            <li><strong>Reports you filed</strong> about other users&rsquo; content are kept without your identity or the words you wrote (only the reported item and the reason) as a moderation record, and are deleted two years after they were filed.</li>
+            <li><strong>Routines other people copied</strong> from your public profile before you deleted your account stay in their accounts as their own data.</li>
+            <li><strong>Subscription records</strong>: a minimal record of each subscription event (event id, product, timestamps), which does not identify you, for up to 7 years where tax and audit law requires it.</li>
+            <li><strong>Your username</strong> is reserved so no one else can take it and impersonate you. Email us if you return and want it back.</li>
+            <li><strong>Encrypted backups</strong>: deleted data can remain in our encrypted database backups for up to 30 days until they are replaced. It is never used from there, and if we ever restore a backup we delete it again before the service reopens.</li>
+            <li><strong>Anonymous, aggregated statistics</strong> (for example, how many people installed the app) that cannot be linked back to you.</li>
+          </ul>
           <p>
-            We may retain anonymous, aggregated analytics data (for example, total app installs, crash reports) that cannot be linked back to you. We may also retain transaction records for a limited period where required by law (for example, subscription receipt history for tax compliance).
-          </p>
-          <p>
-            No personally identifiable information is retained after account deletion.
+            Everything else that identifies you is removed. Our{" "}
+            <a href="/privacy">Privacy Policy</a> (Section 7) explains each retention period.
           </p>
 
           <h2>Canceling Your Subscription</h2>
