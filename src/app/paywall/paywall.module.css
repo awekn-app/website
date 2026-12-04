@@ -1,0 +1,61 @@
+/* awekn.com/paywall on a laptop: one quiet card on the void, the brand's chrome on the mark and the title, the App
+   Store as the one solid key (white on black, the site's primary action) and Google Play as the second, outlined.
+   No glint, no glow, no green. */
+.page { position: relative; }
+.main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 140px var(--gutter) 72px;
+}
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 40px 36px 32px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--rim);
+  text-align: center;
+}
+.mark { width: 44px; height: auto; margin: 0 auto 22px; }
+.kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-4);
+}
+.title { margin-top: 10px; font-size: clamp(30px, 6vw, 40px); line-height: 1.08; }
+.line { margin: 16px auto 0; max-width: 400px; font-size: 16px; line-height: 1.55; color: var(--text-3); text-wrap: balance; }
+.actions { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.primary, .secondary {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 168px;
+  min-height: 56px;
+  padding: 8px 22px;
+  border-radius: 14px;
+  text-decoration: none;
+  line-height: 1.1;
+  transition: transform 0.12s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.primary { background: var(--white); color: #050506; }
+.primary:hover { background: #E9EAF0; }
+.secondary { background: transparent; color: var(--text); border: 1px solid var(--rim-strong); }
+.secondary:hover { border-color: rgba(255, 255, 255, 0.32); background: var(--glass); }
+.primary:active, .secondary:active { transform: translateY(1px); }
+.small { font-size: 11px; font-weight: 600; letter-spacing: 0.01em; opacity: 0.72; }
+.big { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
+.note { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--hairline); font-size: 14px; line-height: 1.55; color: var(--text-4); text-wrap: balance; }
+.note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.3); }
+.note a:hover { text-decoration-color: var(--white); }
+
+@media (max-width: 560px) {
+  .main { padding: 112px 16px 48px; }
+  .card { padding: 32px 20px 26px; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .primary, .secondary { align-items: center; }
+}
