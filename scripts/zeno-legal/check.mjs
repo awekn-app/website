@@ -119,6 +119,10 @@ const unsettledLeft = [];
 const PLACEHOLDER = /\[\d+\]/;
 // The pack's note on 3.2 A: the renewal line is kept "only if the founder confirms it".
 const packWaits = /only if the founder confirms/.test(vendored.replace(/\s+/g, " "));
+const IMPORT_ASKS_FIRST = "Matching exercise names with AI is optional and the app asks you first.";
+const importChoiceLive = /const IMPORT_AI_CHOICE_LIVE = true;/.test(
+  readFileSync(join(root, "src", "app", "privacy", "page.tsx"), "utf8"),
+);
 const read = (page) =>
   htmlDir ? readFileSync(join(htmlDir, `${page}.html`), "utf8") : readFileSync(join(root, "src", "app", page, "page.tsx"), "utf8");
 
@@ -335,7 +339,12 @@ for (const [page, spec] of Object.entries(pages)) {
   }
   // Case-insensitive: a table cell capitalises its first letter.
   for (const a of spec.absent) if (all.toLowerCase().includes(a.toLowerCase())) fail(`${page}: must be absent: ${a}`);
-  for (const c of spec.contains) if (!all.includes(c)) fail(`${page}: must contain: ${c}`);
+  for (const c of spec.contains) {
+    // The import's "asks you first" sentence sits in the IMPORT_AI_CHOICE_LIVE branch of the privacy source; while that
+    // flag is false the built page rightly leaves it out, so the built-html check skips it (the source check still pins it).
+    if (htmlDir && c === IMPORT_ASKS_FIRST && !importChoiceLive) continue;
+    if (!all.includes(c)) fail(`${page}: must contain: ${c}`);
+  }
   // Settled, a kept line is proved by the paragraph check against the re-vendored pack; unsettled, it blocks the push.
   if (!founderSettled) {
     for (const u of spec.unsettled ?? []) if (all.toLowerCase().includes(u.toLowerCase())) unsettledLeft.push(`${page}: ${u}`);
