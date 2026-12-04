@@ -1,5 +1,5 @@
 import { StoreButton } from "./StoreButton";
-import { SUPPORT_EMAIL, INSTAGRAM, LOGIN } from "../lib/links";
+import { HELLO_EMAIL, INSTAGRAM, LOGIN } from "../lib/links";
 import { Mark, Wordmark } from "./brand/Brand";
 import { Wall } from "./ShowcaseArt";
 import { Phone } from "./Phone";
@@ -111,7 +111,7 @@ export function SiteFooter() {
         <a href="/terms">Terms</a>
         <a href="/child-safety">Child safety</a>
         <a href="/delete-account">Delete account</a>
-        <a href={`mailto:${SUPPORT_EMAIL}`}>Contact</a>
+        <a href={`mailto:${HELLO_EMAIL}`}>Contact</a>
         <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>
       </nav>
       <p className={s.legal}>

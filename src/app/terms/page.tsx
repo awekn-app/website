@@ -30,7 +30,7 @@ export default function TermsOfService() {
           <p>You must be at least 13 years old to use awekn, and at least 18 (or the age of majority in your jurisdiction) to purchase a subscription. If you are between 13 and 18, you may use awekn only with the involvement of a parent or guardian. The store age rating is set by Apple and Google based on the features awekn offers (including the optional community, where users can share content and message each other). The age gate here is about legal capacity to enter a contract, not content suitability. Zeno, the AI coach in Section 6A, is only for users aged 18 or over.</p>
 
           <h2>2. Your Account</h2>
-          <p>You need an account to use awekn. You are responsible for the accuracy of the information you provide, for keeping your password and sign-in credentials confidential, and for any activity under your account. Notify us at <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> if you suspect unauthorized use.</p>
+          <p>You need an account to use awekn. You are responsible for the accuracy of the information you provide, for keeping your password and sign-in credentials confidential, and for any activity under your account. Notify us at <a href="mailto:support@awekn.com">support@awekn.com</a> if you suspect unauthorized use.</p>
           <p><strong>Username policy.</strong> Your chosen username is unique across awekn. When you delete your account, we retain a reserved record of the lowercased username so another user cannot claim it and impersonate you. If you later return and would like your old username back, email us and we will release it where possible.</p>
 
           <h2>3. Your Content, Your Data</h2>
@@ -66,7 +66,7 @@ export default function TermsOfService() {
               </ul>
               If a refund is issued, we are notified server-side and revoke Pro access immediately.
               <br /><br />
-              <strong>Exception: Service wind-down in your market.</strong> If we ever withdraw awekn from the App Store or Google Play in your country, and the store declines to refund the unused portion of your current paid period, we will process a pro-rated refund outside the store on request for subscribers located in the European Economic Area, the United Kingdom, and Switzerland. To claim, email <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> within 60 days of the wind-down notice with your store receipt. We commit to this outside any obligation imposed by the App Store, Google Play, or applicable law, because we recognise that App Store removal does not normally trigger a refund and we do not want users in those jurisdictions to lose paid time through circumstances outside their control.
+              <strong>Exception: Service wind-down in your market.</strong> If we ever withdraw awekn from the App Store or Google Play in your country, and the store declines to refund the unused portion of your current paid period, we will process a pro-rated refund outside the store on request for subscribers located in the European Economic Area, the United Kingdom, and Switzerland. To claim, email <a href="mailto:support@awekn.com">support@awekn.com</a> within 60 days of the wind-down notice with your store receipt. We commit to this outside any obligation imposed by the App Store, Google Play, or applicable law, because we recognise that App Store removal does not normally trigger a refund and we do not want users in those jurisdictions to lose paid time through circumstances outside their control.
             </li>
           </ul>
 
@@ -100,7 +100,7 @@ export default function TermsOfService() {
           <p><strong>If we ever wind down the Service in your market</strong>, whether globally or only in a specific country, the following commitments apply:</p>
           <ul>
             <li><strong>30-day notice</strong> via in-app banner and email before the planned shutdown date.</li>
-            <li><strong>Data export remains available</strong> for the full notice window and for at least 90 days after the Service ends. If the app itself is no longer reachable, email <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> and we will send you a JSON archive of your account. Section 4 lists the supplementary EU/UK/Swiss pro-rated refund commitment.</li>
+            <li><strong>Data export remains available</strong> for the full notice window and for at least 90 days after the Service ends. If the app itself is no longer reachable, email <a href="mailto:support@awekn.com">support@awekn.com</a> and we will send you a JSON archive of your account. Section 4 lists the supplementary EU/UK/Swiss pro-rated refund commitment.</li>
             <li><strong>No silent transfer.</strong> If awekn is acquired or merged, we will tell you before any user data moves, and you will have at least 30 days to delete your account first. Any successor will be required to honour the protections described in our Privacy Policy or stronger ones.</li>
             <li><strong>Final deletion.</strong> 12 months after a permanent shutdown, all remaining user data is deleted from our systems and from our subprocessors, subject only to anonymized subscription records required by tax law.</li>
           </ul>
@@ -125,7 +125,7 @@ export default function TermsOfService() {
           <p>If you access awekn through the <strong>Google Play Store</strong>, the Google Play Terms of Service (<a href="https://play.google.com/intl/en_us/about/play-terms/" target="_blank" rel="noopener noreferrer">available here</a>) and Google&rsquo;s Billing policies additionally apply to your purchases. In case of conflict, Google&rsquo;s terms govern only the store-facing aspects of your purchase. These Terms govern the rest of the Service.</p>
 
           <h2>17. Contact</h2>
-          <p>For any question about these Terms, contact us at <a href="mailto:areeb@awekn.com">areeb@awekn.com</a>. The operator of the Service is Venex Labs.</p>
+          <p>For any question about these Terms, contact us at <a href="mailto:hello@awekn.com">hello@awekn.com</a>. The operator of the Service is Venex Labs.</p>
         </div>
       </div>
 

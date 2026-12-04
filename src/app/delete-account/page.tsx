@@ -42,7 +42,7 @@ export default function DeleteAccount() {
           <h2>Option 2: Request Deletion by Email</h2>
           <p>
             If you cannot access the app, send an email to{" "}
-            <a href="mailto:areeb@awekn.com?subject=Account%20Deletion%20Request">areeb@awekn.com</a>{" "}
+            <a href="mailto:support@awekn.com?subject=Account%20Deletion%20Request">support@awekn.com</a>{" "}
             with the subject line &quot;Account Deletion Request&quot; and include the email address associated with your awekn account. We will process your request within 7 business days.
           </p>
 
@@ -102,7 +102,7 @@ export default function DeleteAccount() {
           <h2>Questions</h2>
           <p>
             For questions about account deletion or data privacy, contact us at{" "}
-            <a href="mailto:areeb@awekn.com">areeb@awekn.com</a>.
+            <a href="mailto:support@awekn.com">support@awekn.com</a>.
           </p>
         </div>
       </div>

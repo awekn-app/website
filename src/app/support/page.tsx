@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SUPPORT_EMAIL } from "../lib/links";
+import { FOUNDER_EMAIL, HELLO_EMAIL, SUPPORT_EMAIL } from "../lib/links";
 
 export const metadata: Metadata = {
   title: "Support · Awekn",
@@ -29,6 +29,14 @@ export default function Support() {
           <p>
             Email <a href={`mailto:${SUPPORT_EMAIL}?subject=Awekn%20support`}>{SUPPORT_EMAIL}</a>. Tell us your
             phone, the app version (Settings, at the bottom) and what happened. A screenshot helps.
+          </p>
+          <p>
+            In the app, Settings, Help and feedback sends a problem or an idea straight to the team, with your
+            screenshots, and the reply comes back there.
+          </p>
+          <p>
+            Anything else: <a href={`mailto:${HELLO_EMAIL}`}>{HELLO_EMAIL}</a>. Or write to Areeb, the founder,
+            directly at <a href={`mailto:${FOUNDER_EMAIL}`}>{FOUNDER_EMAIL}</a>. He reads every message.
           </p>
 
           <h2>My subscription</h2>
