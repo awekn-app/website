@@ -12,6 +12,8 @@
 }
 .sub { margin-top: 24px; max-width: 600px; }
 @media (min-width: 1200px) { .sub { margin-top: 32px; } }
+/* what the app does, one read, quieter than the companion line it follows */
+.does { margin: 8px 0 0; max-width: 500px; color: var(--text-3); }
 .actions { margin-top: 40px; }
 @media (min-width: 1200px) { .actions { margin-top: 48px; } }
 .caption { margin-top: 16px; }
@@ -122,16 +124,18 @@
   .side {
     display: block;
     position: absolute;
-    top: 120px;
+    top: 24px;
     width: 300px;
     opacity: 0.5;
     z-index: 1;
+    /* cut under the status bar, like the centre: the fold shows each side screen's content */
+    transform: translateY(-9%);
   }
   .left { right: calc(50% + 170px + 40px); }
   .right { left: calc(50% + 170px + 40px); }
 }
 @media (min-width: 1200px) {
-  .side { width: 390px; top: 136px; }
+  .side { width: 390px; top: 24px; }
   .left { right: calc(50% + 195px + 48px); }
   .right { left: calc(50% + 195px + 48px); }
 }

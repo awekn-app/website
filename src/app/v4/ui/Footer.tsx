@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "./brand/Brand";
 import { FOOTER_GROUPS } from "./nav.data";
-import { HEADLINE } from "./copy";
+import { COMPANION, HEADLINE } from "./copy";
 import { PlateDrop } from "./PlateDrop";
 import styles from "./Footer.module.css";
 
@@ -21,7 +21,7 @@ export function Footer() {
               <Link href="/" className={styles.brand} aria-label="Awekn, home">
                 <Wordmark tone="current" />
               </Link>
-              <p className={styles.tagline}>{HEADLINE}</p>
+              <p className={styles.tagline}>{HEADLINE}. {COMPANION}</p>
             </div>
             <nav aria-label="Footer" className={styles.cols}>
               {FOOTER_GROUPS.map((g) => (

@@ -10,7 +10,8 @@
 .column { composes: reading from "../../patterns/type.module.css"; }
 
 .section { composes: section from "../../patterns/type.module.css"; }
-.sectionTight { padding: calc(var(--section-y) / 2) 0 var(--section-y); }
+/* a short text block: half the top space, none below, so the next section's own top space is the only gap (no band of black) */
+.sectionTight { padding: calc(var(--section-y) / 2) 0 0; }
 .hairTop { border-top: 1px solid var(--hairline); }
 
 .close { composes: close from "../../patterns/type.module.css"; }

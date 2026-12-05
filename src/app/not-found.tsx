@@ -8,7 +8,7 @@ import s from "./not-found.module.css";
 // The branded 404: the nav, a way back and the footer, never the stock page. Next sets its own noindex here.
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "This page does not exist. The World's Smartest Gym and Fitness App is one tap away.",
+  description: "This page does not exist. The World's Smartest Gym and Fitness App, smart enough to cite its sources, is one tap away.",
 };
 
 export default function NotFound() {

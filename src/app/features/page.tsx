@@ -9,7 +9,7 @@ import s from "../v4/pages/Hub.module.css";
 export const metadata = pageMeta({
   title: "Features",
   description:
-    "Everything in Awekn, the World's Smartest Gym and Fitness App: the workout tracker, Zeno, 28 cited plans, analytics, food, runs, steps, body, powerlifting, community, import and the web app.",
+    "Everything in Awekn, the World's Smartest Gym and Fitness App, smart enough to cite its sources: the workout tracker, Zeno, 28 cited plans, analytics, food, runs, steps, body, powerlifting, community, import and the web app.",
   path: "/features",
 });
 
@@ -66,8 +66,8 @@ export default function FeaturesHub() {
                     </div>
                     <div className={s.cardMedia}>
                       {f.slug === "web" ? (
-                        // no web recording yet (V24): the address, set large, rather than an old screen
-                        <p className={s.cardWord} aria-hidden="true">app.awekn.com</p>
+                        // the web app's real Splits page (clips.ts STILLS.V24), a desktop screen standing in the card
+                        <div className={s.cardDesk}><ScreenVideo id={f.hubClip} pauseKey={false} /></div>
                       ) : (
                         <div className={s.cardScreen}><ScreenVideo id={f.hubClip} pauseKey={false} /></div>
                       )}

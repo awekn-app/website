@@ -1,27 +1,38 @@
 /* Open loop (4.1 step 4): one white 20/26 line that only the app can close. */
+/* the link sits under its line, on the same left edge: never floated alone at the far side of the column */
 .loop { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-@media (min-width: 900px) { .loop { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; } }
+@media (min-width: 900px) { .loop { gap: 20px; } }
 .loopText { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; margin: 0; max-width: 720px; }
 @media (min-width: 1200px) { .loopText { font-size: 32px; line-height: 36px; letter-spacing: -0.015em; } }
 .loopText em { font-style: normal; color: var(--text-3); }
 
 /* The science line: a quiet statement with its footnote and a link to the sources. */
-.science { display: grid; gap: 16px; }
-@media (min-width: 900px) { .science { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; align-items: end; } }
+.science { display: grid; gap: 16px; justify-items: start; }
+@media (min-width: 900px) { .science { gap: 20px; } }
+.scienceText { max-width: 820px; }
 .scienceText { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); margin: 0; text-wrap: balance; }
 @media (min-width: 1200px) { .scienceText { font-size: 32px; line-height: 36px; letter-spacing: -0.015em; } }
 .scienceText span { color: var(--text-3); }
 
-/* More in Awekn (4.1 step 6): one row of four linked one-word tiles. */
+/* More in Awekn (4.1 step 6): one row of four linked cards, each with its feature's real screen bleeding off the bottom. */
 .more { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
 @media (min-width: 900px) { .more { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
 .tile {
-  position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px;
-  padding: 20px; border-radius: 24px; background: var(--tray); box-shadow: 0 0 0 1px var(--hairline);
+  position: relative; display: flex; flex-direction: column; overflow: hidden; aspect-ratio: 245 / 320;
+  border-radius: 24px; background: var(--tray); box-shadow: inset 0 0 0 1px var(--hairline);
   transition: background-color 300ms var(--ease-micro);
 }
-@media (min-width: 900px) { .tile { min-height: 180px; padding: 24px; } }
+@media (max-width: 899px) { .tile { aspect-ratio: 170 / 250; border-radius: 20px; } }
 @media (hover: hover) and (pointer: fine) { .tile:hover { background: #111113; } }
+.tileCopy { display: flex; flex-direction: column; gap: 4px; padding: 20px 20px 0; }
+@media (min-width: 900px) { .tileCopy { padding: 24px 24px 0; } }
 .tileTitle { font-size: 20px; line-height: 26px; font-weight: 600; color: var(--text); }
-.tileLine { font-size: 14px; line-height: 20px; color: var(--text-3); margin-top: 24px; }
-.tileGo { width: 16px; height: 16px; color: var(--text-3); align-self: flex-end; }
+@media (max-width: 899px) { .tileTitle { font-size: 17px; line-height: 22px; } }
+.tileLine { font-size: 14px; line-height: 20px; color: var(--text-3); }
+@media (max-width: 899px) { .tileLine { font-size: 13px; line-height: 18px; } }
+/* the shot starts at the same height on every card, whether its line runs to one row or two */
+.tileShot { position: absolute; left: 0; right: 0; top: 108px; bottom: 0; overflow: hidden; }
+@media (min-width: 900px) { .tileShot { top: 124px; } }
+.tileShot > figure { position: absolute; left: 50%; top: 0; width: 64%; transform: translateX(-50%); }
+/* the web app: a desktop screen, anchored left and bleeding off the right */
+.tileShotDesk > figure { left: 20px; width: 220%; transform: none; }

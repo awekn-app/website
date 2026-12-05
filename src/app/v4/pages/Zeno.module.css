@@ -9,3 +9,7 @@
 p.after { margin-top: 24px; }
 .memory { display: grid; gap: 16px; }
 @media (min-width: 900px) { .memory { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 20px; align-items: start; } }
+
+/* a deep page's statements, said one after another in one section (no band of black between them) */
+.statements { display: flex; flex-direction: column; gap: 48px; }
+@media (max-width: 767px) { .statements { gap: 32px; } }

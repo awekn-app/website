@@ -2,7 +2,7 @@
 
 /**
  * THE VIDEO DIRECTOR (PLAN 6.2 and 6.3): one IntersectionObserver for the whole page. It plays the
- * most visible clips, up to a budget set by the screen (maxPlaying), starts a clip when 35% of it is in view, pauses it
+ * most visible clips, two at most (maxPlaying), starts a clip when 35% of it is in view, pauses it
  * below 10%, and pauses everything while the tab is hidden. Under reduced motion, Save-Data or a 2g
  * connection nothing plays by itself: the visitor can still press a tray's play key.
  *
@@ -22,14 +22,11 @@ export type DirectedPlayer = {
 };
 
 /**
- * How many clips may play at once. A phone gets two (battery, one decoder's worth of heat); a tablet three;
- * a desktop six, so a grid of living cards (Mobbin's six, our "Everything else") is alive end to end instead
- * of four frozen posters. Every clip is a short 720 px loop under 1.5 MB that loads only when it is chosen.
+ * How many clips may play at once: two, on every screen (PLAN 6.2). Mobbin moves one thing at a time; a grid of
+ * six living cards all moving at once reads as noise, so the two most visible play and the rest hold their poster,
+ * which is always the clip's payoff frame.
  */
 function maxPlaying(): number {
-  const w = window.innerWidth;
-  if (w >= 1024) return 6;
-  if (w >= 768) return 3;
   return 2;
 }
 const START = 0.35;

@@ -12,13 +12,15 @@ import styles from "./Nav.module.css";
 /**
  * The nav (PLAN section 2 and 3.0). Desktop: the wordmark, Features, Zeno, Plans, Pricing, Log in
  * and the heat pill "Get Awekn". Mobile: the wordmark, the heat pill "Get the app" and the menu key.
- * The pill shows only while no other heat key is on screen (law 2): every in-page StoreCTA carries
- * data-heat, and one IntersectionObserver watches them.
+ * On desktop the pill shows only while no other heat key is on screen (law 2): every in-page StoreCTA carries
+ * data-heat, and one IntersectionObserver watches them. Under 900 px it shows always (PLAN 2, the Hevy lesson: the
+ * mobile header key is the install).
  */
 export function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [heatInView, setHeatInView] = useState(true);
+  const [narrow, setNarrow] = useState(false);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
@@ -58,7 +60,17 @@ export function Nav() {
     };
   }, []);
 
-  // one heat per viewport: watch every in-page heat key
+  // a phone keeps the pill at all times
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 899px)");
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const showPill = narrow || !heatInView;
+
+  // one heat per viewport (desktop): watch every in-page heat key
   useEffect(() => {
     const visible = new Set<Element>();
     const io = new IntersectionObserver(
@@ -136,11 +148,11 @@ export function Nav() {
               </Link>
             ))}
           </nav>
-          <div ref={rightRef} className={styles.right} data-pill={heatInView ? "false" : "true"}>
+          <div ref={rightRef} className={styles.right} data-pill={showPill ? "true" : "false"}>
             <a href={LOGIN} className={`${styles.link} ${styles.login}`}>
               Log in
             </a>
-            <div ref={pillRef} className={styles.pill} data-show={heatInView ? "false" : "true"} inert={heatInView}>
+            <div ref={pillRef} className={styles.pill} data-show={showPill ? "true" : "false"} inert={!showPill}>
               <div className={styles.pillInner}>
                 <StoreCTA
                   placement="nav"

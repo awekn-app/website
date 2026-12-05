@@ -32,7 +32,7 @@
 .refs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
 .ref {
   display: grid;
-  grid-template-columns: 28px 1fr;
+  grid-template-columns: 52px 1fr;
   gap: 4px;
   padding: 16px 0;
   border-bottom: 1px solid var(--hairline);
@@ -42,8 +42,8 @@
   letter-spacing: .01em;
   color: var(--text-2);
 }
-.ref::before { content: attr(data-n); color: var(--text-4); font-variant-numeric: tabular-nums; }
-/* the number is the source's own number on /science, the same one every footnote uses */
+.ref::before { content: attr(data-year); color: var(--text-4); font-variant-numeric: tabular-nums; }
+/* each source is set with its year (newest first); the link goes to the source's own entry on /science */
 .refLink { color: inherit; text-decoration: none; border-radius: 4px; transition: color 150ms var(--ease-micro); }
 .refLink:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .refLink:hover { color: var(--text); } }
@@ -51,41 +51,40 @@
 .refsMore { margin-top: 24px; }
 
 /* ── 3.7 Library ────────────────────────────────────────────────────── */
+/* two across: each card's screen is big enough to read and bleeds off the card's bottom edge (Mobbin's card media) */
 .library {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-@media (max-width: 1199px) { .library { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .library { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .library { grid-template-columns: 1fr; gap: 12px; } }
 .card {
   position: relative;
   display: block;
-  aspect-ratio: 335 / 330;
+  aspect-ratio: 512 / 520;
   border-radius: 32px;
   overflow: hidden;
   background: var(--tray);
+  box-shadow: inset 0 0 0 1px var(--hairline);
   color: var(--text);
   text-decoration: none;
   transition: background-color 300ms var(--ease-micro);
 }
+@media (max-width: 767px) { .card { aspect-ratio: 350 / 400; border-radius: 24px; } }
 @media (hover: hover) and (pointer: fine) { .card:hover { background: #101012; } }
 .card:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.cardTitle {
-  position: absolute;
-  top: 32px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-size: 20px;
-  line-height: 26px;
-  font-weight: 600;
-}
-.card > figure { position: absolute; left: 50%; top: 27%; width: 46%; transform: translateX(-50%); }
-@media (max-width: 767px) { .card > figure { width: 44%; } }
+.cardCopy { position: absolute; top: 32px; left: 32px; right: 32px; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 767px) { .cardCopy { top: 24px; left: 24px; right: 24px; } }
+.cardTitle { font-size: 20px; line-height: 26px; font-weight: 600; }
+.cardLine { font-size: 14px; line-height: 20px; font-weight: 460; letter-spacing: .01em; color: var(--text-3); max-width: 340px; }
+/* the shot: a window from under the copy to the card's bottom edge; the screen inside is cut at --focus */
+.cardShot { position: absolute; left: 0; right: 0; top: 124px; bottom: 0; overflow: hidden; }
+@media (max-width: 767px) { .cardShot { top: 104px; } }
+.cardShot > figure { position: absolute; left: 50%; top: 0; width: 66%; transform: translate(-50%, calc(-100% * var(--focus, 0))); }
+@media (max-width: 767px) { .cardShot > figure { width: 72%; } }
 
 /* ── 3.8 Analytics ──────────────────────────────────────────────────── */
 .openLoop {
@@ -110,21 +109,26 @@
 @media (max-width: 1199px) { .runCopy { padding-left: 24px; } }
 @media (max-width: 767px) { .runSplit { align-items: stretch; } .runCopy { padding: 0; order: -1; } }
 
-/* sections that end on a line of text (Zeno's plan line, the analytics open loop) leave the gap to the next section's own top space, so
-   the next heading does not float after a band of empty black */
+/* sections that end on a line of text (Zeno's plan line, the analytics open loop) or on the tracker scroller's last
+   tray leave the gap to the next section's own top space, so the next heading does not float after a band of
+   empty black */
 section.endsOnText { padding-bottom: 0; }
 
 /* ── 3.10 Switch ────────────────────────────────────────────────────── */
-/* text-led: the import has no recorded clip yet, and a different screen would show the wrong thing */
+/* the two steps stacked on the left, the import playing on the right; on a phone the copy leads */
+.switchGrid { align-items: center; row-gap: 40px; }
+.switchCopy { grid-column: 1 / span 6; padding-right: 40px; }
+.switchMedia { grid-column: 7 / span 6; }
+@media (max-width: 1199px) { .switchCopy { padding-right: 24px; } }
+@media (max-width: 767px) { .switchGrid { align-items: stretch; } .switchCopy { padding: 0; } }
 .steps {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
-@media (max-width: 767px) { .steps { grid-template-columns: 1fr; gap: 12px; } }
 .step {
   display: flex;
   flex-direction: column;

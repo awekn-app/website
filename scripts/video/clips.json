@@ -36,8 +36,8 @@
     "priority": "P0",
     "w": 720,
     "h": 1566,
-    "alt": "Zeno is asked why the barbell row is stuck and answers from the last four weeks of logged sets, then gives the fix.",
-    "source": "raw2/z06-row.mp4 (re-recorded 2026-12-06), the loop cut from 0.9 s so the question and the answer fill the top of the screen in every frame while the last paragraph finishes, then a 1.8 s hold",
+    "alt": "Zeno is asked why the upper back lags behind the chest and arms, answers as it streams from four weeks of workouts, the split, calories and weight, lists those sources and offers to make the change.",
+    "source": "docs/v4/raw-video loops-v2 V06b: raw2/z10-backlag.mp4 3.95 to 7.54 s plus a 3 s hold, disclosure line and quota chip masked",
     "mask": "quota chip painted out at record time"
   },
   "V07": {
@@ -154,7 +154,8 @@
     "priority": "P1",
     "w": 720,
     "h": 1566,
-    "alt": "A workout history file is imported, exercise names are matched and the import finishes."
+    "alt": "Import from Hevy: the finished screen reads \"Your history is here\", 42 workouts and 672 sets, then the export file is chosen, read, all 15 exercise names are matched and 42 workouts import.",
+    "source": "docs/v4/raw-video loops-v2 V23: raw2/V23-import.mp4, static waits cut, starts on the done screen"
   },
   "V24": {
     "priority": "P1",
@@ -174,5 +175,19 @@
     "h": 960,
     "alt": "Close on the bench press rows: last time's 40 kg for 10, 60 kg for 5 and 110 kg for 5 sit beside each set, the warm-ups are ticked, and the first work set's weight opens with last time shown above the keypad.",
     "source": "raw/01-workout-sets-full.mp4 0.3 to 6.6 s, square crop y 560 (scripts/video/closeup.sh), so the tracker never repeats the hero's full screen"
+  },
+  "V28": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "The home screen on a Sunday morning: \"Good morning, Ravi\", Zeno's note that the barbell row has sat at 80 kg for 5 weeks, the week so far, Legs A next up, a soreness check-in and the training cards below.",
+    "source": "docs/v4/raw-video loops-v2 HOME: raw2/HOME-morning.mp4 2.0 to 19.6 s"
+  },
+  "V29": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "Zeno is told a session was skipped because work ran late, answers that one missed session costs little and the real gap is 3.5 sessions a week against 6, then is asked when to train and replies from the times the sessions have actually run.",
+    "source": "docs/v4/raw-video loops-v2 V08c: raw2/z13-schedule.mp4 4.2 to 7.2 s, then 7.6 to 9.37 s plus a 3 s hold"
   }
 }

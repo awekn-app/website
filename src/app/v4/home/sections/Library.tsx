@@ -1,17 +1,20 @@
-// 3.7 Everything else, in the same record: six living trays, one word each, each a different real screen.
+// 3.7 Everything else, in the same record: six trays, two across, each a different real screen at a size its numbers
+// read at, cut to the part of the screen the card is about (--focus: where the shot's top edge cuts the screen, as a
+// share of its height). The page's director plays the two most visible; the rest hold their payoff poster.
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Head } from "./Head";
 import { ScreenVideo, type MediaId } from "../../ui";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 
-const CARDS: { title: string; id: MediaId; href: string }[] = [
-  { title: "Food", id: "V15", href: "/features/nutrition" },
-  { title: "Runs", id: "V16", href: "/features/runs" },
-  { title: "Steps", id: "V19", href: "/features/steps" },
-  { title: "Body", id: "V20", href: "/features/body" },
-  { title: "Supplements", id: "V21", href: "/features/body" },
-  { title: "Powerlifting", id: "V22", href: "/features/powerlifting" },
+const CARDS: { title: string; line: string; id: MediaId; href: string; focus: number }[] = [
+  { title: "Food", line: "15,052 foods, searched offline, in the portions people eat.", id: "V15", href: "/features/nutrition", focus: 0.17 },
+  { title: "Runs", line: "Runs, walks and rides on GPS, next to your lifts.", id: "V16", href: "/features/runs", focus: 0.3 },
+  { title: "Steps", line: "Every day against your goal, read from Apple Health.", id: "V19", href: "/features/steps", focus: 0.1 },
+  { title: "Body", line: "Your weight as a trend, read back to you plainly.", id: "V20", href: "/features/body", focus: 0.1 },
+  { title: "Supplements", line: "Your stack as a capsule tray. Tap a dose to log it.", id: "V21", href: "/features/body", focus: 0.12 },
+  { title: "Powerlifting", line: "Today's squat, bench and deadlift, with plates per side.", id: "V22", href: "/features/powerlifting", focus: 0.13 },
 ];
 
 export function Library() {
@@ -23,9 +26,14 @@ export function Library() {
           <ul className={s.library}>
             {CARDS.map((c) => (
               <li key={c.title}>
-                <Link className={s.card} href={c.href} aria-label={c.title}>
-                  <span className={s.cardTitle}>{c.title}</span>
-                  <ScreenVideo id={c.id} pauseKey={false} />
+                <Link className={s.card} href={c.href} aria-label={`${c.title}. ${c.line}`}>
+                  <span className={s.cardCopy}>
+                    <span className={s.cardTitle}>{c.title}</span>
+                    <span className={s.cardLine}>{c.line}</span>
+                  </span>
+                  <span className={s.cardShot} style={{ "--focus": c.focus } as CSSProperties}>
+                    <ScreenVideo id={c.id} pauseKey={false} />
+                  </span>
                 </Link>
               </li>
             ))}

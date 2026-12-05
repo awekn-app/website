@@ -24,6 +24,7 @@ export default function WebPage() {
         line="Plan splits, edit meals and review your progress at app.awekn.com. Changes reach your phone."
         placement="/web"
         extra={<Button href={WEB_APP}>Open the web app</Button>}
+        clip="V24"
       />
 
       <section className={k.section}>

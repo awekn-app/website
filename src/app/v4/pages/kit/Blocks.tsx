@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ScreenVideo } from "../../ui";
 import { FEATURES, type FeatureSlug } from "../features";
 import k from "./kit.module.css";
 import s from "./Blocks.module.css";
@@ -31,7 +32,7 @@ export function ScienceLine({ children, aside }: { children: ReactNode; aside?: 
   );
 }
 
-/** More in Awekn: the next four features in priority order after this one. */
+/** More in Awekn: the next four features in priority order after this one, each with its own real screen. */
 export function MoreInAwekn({ after }: { after: FeatureSlug | "zeno" | "plans" | "pricing" | "web" }) {
   const order = FEATURES.map((f) => f.slug);
   const start = Math.max(0, order.indexOf(after as FeatureSlug) + 1);
@@ -45,8 +46,14 @@ export function MoreInAwekn({ after }: { after: FeatureSlug | "zeno" | "plans" |
             {next.map((f) => (
               <li key={f.slug}>
                 <a href={f.href} className={s.tile}>
-                  <span className={s.tileTitle}>{f.word}</span>
-                  <span className={s.tileLine}>{f.tile}</span>
+                  <span className={s.tileCopy}>
+                    <span className={s.tileTitle}>{f.word}</span>
+                    <span className={s.tileLine}>{f.tile}</span>
+                  </span>
+                  {/* the feature's own screen as a still (no more playing clips on a page that already has two) */}
+                  <span className={`${s.tileShot} ${f.slug === "web" ? s.tileShotDesk : ""}`}>
+                    <ScreenVideo id={f.hubClip} still smallPoster={f.slug !== "web"} />
+                  </span>
                 </a>
               </li>
             ))}

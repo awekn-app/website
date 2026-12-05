@@ -7,7 +7,7 @@ import s from "./sections.module.css";
 
 const SLIDES: Slide[] = [
   // cropped to the number and its chart, under the header and above the in-app key
-  { id: "V10", caption: "Every lift's estimated max, week by week.", focus: 0.18 },
+  { id: "V10", caption: "Your deadlift's estimated max, week by week. Every lift has one.", focus: 0.18 },
   { id: "V11", caption: "Sets per muscle this week, front and back.", focus: 0.12 },
   { id: "V13", caption: "Your month, told back to you.", focus: 0.22 },
   { id: "V12", caption: "A streak that respects rest days.", focus: 0.06 },

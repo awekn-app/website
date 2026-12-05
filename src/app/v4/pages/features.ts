@@ -19,7 +19,8 @@ export type FeaturePage = {
   h1: string;
   line: string;
   clip: MediaId;
-  rows: Array<{ title: string; line: string; clip: MediaId }>;
+  /** a row without a clip of its own (no recording shows exactly it) is said as a statement, never shown with a borrowed screen */
+  rows: Array<{ title: string; line: string; clip?: MediaId }>;
   /** the scroller's heading on wide screens */
   rowsTitle: string;
   /** a footnoted science line, when true (section 11 lists the footnote-eligible claims) */
@@ -146,7 +147,7 @@ export const FEATURES: Feature[] = [
       h1: "Your runs, next to your lifts.",
       line: "Record runs, walks and rides with GPS for free, in the same record as your training, and replay any route. Pro adds splits, grade-adjusted pace and route planning.",
       clip: "V18",
-      rowsTitle: "Run too? It is all here.",
+      rowsTitle: "Every run, on the record.",
       rows: [
         { title: "Record with GPS.", line: "Runs, walks and rides, with your two chosen stats on the lock screen.", clip: "V16" },
         { title: "Splits, pace and best efforts.", line: "Your records: longest, fastest and most climb. On Pro, every split and pace adjusted for hills.", clip: "V17" },
@@ -229,7 +230,7 @@ export const FEATURES: Feature[] = [
       rowsTitle: "Steps, next to everything else.",
       rows: [
         { title: "A goal, and a year of it.", line: "Each day against your goal, and the whole year on one calendar.", clip: "V19" },
-        { title: "Walks recorded like runs.", line: "Take a walk with GPS and it lands in the same record as your lifting.", clip: "V16" },
+        { title: "Walks recorded like runs.", line: "Take a walk with GPS and it lands in the same record as your lifting." },
       ],
       ask: { lead: "Ask Zeno how your steps changed on the weeks you trained less.", grey: "" },
       faq: [
@@ -283,7 +284,7 @@ export const FEATURES: Feature[] = [
       rowsTitle: "A mode made for the three lifts.",
       rows: [
         { title: "Attempts, chosen calmly.", line: "An attempt board for your openers, seconds and thirds.", clip: "V22" },
-        { title: "Every lift's estimated max.", line: "Read from the RPE chart, the one your coach uses.", clip: "V10" },
+        { title: "Every lift's estimated max.", line: "Read from the RPE chart, the one your coach uses." },
       ],
       science: {
         text: "Loads and estimated maxes run on the RPE chart.",

@@ -23,7 +23,7 @@ export function Zeno() {
               />
             </div>
             <Reveal kind="tray" className={s.splitMedia}>
-              <ZenoSequence ids={["V06", "V07", "V08"]} />
+              <ZenoSequence ids={["V07", "V06", "V08"]} />
             </Reveal>
           </div>
           <div className={s.promptBlock}>

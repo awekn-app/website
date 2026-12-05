@@ -16,7 +16,7 @@ const ITEMS: ScrollerItem[] = [
 
 export function Tracker() {
   return (
-    <section className={t.section} id="tracker" aria-labelledby="tracker-h">
+    <section className={`${t.section} ${s.endsOnText}`} id="tracker" aria-labelledby="tracker-h">
       <div className={t.frame}>
         <div className={t.content}>
           <StickyScroller

@@ -29,9 +29,9 @@ export function Plans() {
             <div className={s.plansRefs}>
               <ol className={s.refs} aria-label="Five of the sources behind the plans">
                 {HOME_REFS.map((r) => (
-                  <li key={r.key} className={s.ref} data-n={r.n}>
+                  <li key={r.key} className={s.ref} data-year={r.year}>
                     <a className={s.refLink} href={`/science#ref-${r.n}`}>
-                      <span className={s.refAuthors}>{end(r.authors)}</span> {end(r.title)} {r.journal}, {r.year}.
+                      <span className={s.refAuthors}>{end(r.authors)}</span> {end(r.title)} {r.journal}.
                     </a>
                   </li>
                 ))}

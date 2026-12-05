@@ -23,7 +23,7 @@ export const FOOTER_GROUPS = [
       { href: "/features/body", label: "Body" },
       { href: "/features/powerlifting", label: "Powerlifting" },
       { href: "/features/community", label: "Community" },
-      { href: "/features/import", label: "Import from Hevy" },
+      { href: "/features/import", label: "Import from Hevy and Strong" },
     ],
   },
   {

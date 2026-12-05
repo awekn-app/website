@@ -8,7 +8,7 @@ import s from "../v4/pages/Download.module.css";
 
 export const metadata = pageMeta({
   title: "Download",
-  description: "Get Awekn, the World's Smartest Gym and Fitness App. Free on iPhone. Android is coming.",
+  description: "Get Awekn, the World's Smartest Gym and Fitness App. Smart enough to cite its sources. Free on iPhone. Android is coming.",
   path: "/download",
 });
 
