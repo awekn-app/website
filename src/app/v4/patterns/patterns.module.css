@@ -91,6 +91,9 @@
   .phoneTray { aspect-ratio: 350 / 400; }
   .phoneTray > figure { width: 62%; top: 9%; }
 }
+/* a close-up: the square detail centred in the tray, with room round it */
+.detailTray > figure { width: 84%; top: 50%; transform: translate(-50%, -50%); }
+@media (max-width: 767px) { .detailTray > figure { width: 86%; top: 50%; } }
 
 /* ── Carousel ───────────────────────────────────────────────────────── */
 .carousel { position: relative; }
@@ -123,7 +126,9 @@
   margin: 0;
 }
 .carouselSlide .phoneTray { aspect-ratio: 420 / 520; }
-.carouselSlide .phoneTray > figure { width: 62%; top: 9%; }
+/* each slide is cropped to the part of the screen its caption talks about (--focus: where the tray's top edge cuts
+   the screen, as a share of its height), at a size the numbers can be read */
+.carouselSlide .phoneTray > figure { width: 80%; top: 0; transform: translate(-50%, calc(-100% * var(--focus, 0))); }
 .carouselCaption {
   margin: 20px 0 0;
   font-size: 16px;

@@ -31,4 +31,8 @@
 .cardCopy p { margin-top: 6px; }
 .cardMedia { flex: 1; display: flex; justify-content: center; padding-top: 24px; overflow: hidden; }
 .cardScreen { width: 180px; flex: none; }
-.cardDesk { width: 120%; flex: none; margin-left: 30%; }
+/* the web app's card: its address, large, on the card's own ground */
+.cardWord {
+  margin: 0; align-self: center; padding: 0 24px 48px;
+  font-size: 28px; line-height: 32px; font-weight: 620; letter-spacing: -0.015em; color: var(--text-3);
+}

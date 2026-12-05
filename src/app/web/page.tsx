@@ -22,7 +22,6 @@ export default function WebPage() {
       <PageHero
         title="Awekn on a big screen."
         line="Plan splits, edit meals and review your progress at app.awekn.com. Changes reach your phone."
-        clip="V24"
         placement="/web"
         extra={<Button href={WEB_APP}>Open the web app</Button>}
       />

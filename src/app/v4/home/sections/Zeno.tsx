@@ -10,7 +10,7 @@ import s from "./sections.module.css";
 
 export function Zeno() {
   return (
-    <section className={t.section} id="zeno" aria-labelledby="zeno-h">
+    <section className={`${t.section} ${s.endsOnText}`} id="zeno" aria-labelledby="zeno-h">
       <div className={t.frame}>
         <div className={t.content}>
           <div className={`${t.grid12} ${s.split}`}>

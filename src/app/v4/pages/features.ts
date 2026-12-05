@@ -63,11 +63,11 @@ export const FEATURES: Feature[] = [
       clip: "V01",
       rowsTitle: "Built for the minute between sets.",
       rows: [
-        { title: "Last time, already filled in.", line: "Your previous weights and reps wait in every row. Change one number and tap done.", clip: "V01" },
+        { title: "Last time, already filled in.", line: "Your previous weights and reps wait in every row. Change one number and tap done.", clip: "V27" },
         { title: "Rest that rings on time.", line: "The timer rings with the phone locked, and the set sits on your lock screen.", clip: "V03" },
         { title: "Records, caught live.", line: "Beat your best and the gold mark lands on that set.", clip: "V02" },
         { title: "Plates, worked out.", line: "Type the weight. See what goes on each side.", clip: "V04" },
-        { title: "A finish worth reading.", line: "Every session ends with what moved since last time.", clip: "V05" },
+        { title: "A finish worth reading.", line: "Every session ends on what you trained, what you lifted and how it held against last time.", clip: "V05" },
       ],
       science: {
         text: "Estimated maxes read your effort on the RPE chart coaches use.",
@@ -138,19 +138,18 @@ export const FEATURES: Feature[] = [
     tile: "Your runs, next to your lifts.",
     hubTitle: "Runs",
     hubLine: "Free GPS recording for runs, walks and rides, next to your lifts, so Zeno sees both. Pro adds splits, grade-adjusted pace and route planning.",
-    hubClip: "V16",
+    hubClip: "V18",
     page: {
       metaTitle: "Running tracker for lifters",
       description:
         "Your runs, next to your lifts: free GPS recording for runs, walks and rides, best efforts, route replay and GPX export in the same app as your training. Pro adds splits, grade-adjusted pace and route planning.",
       h1: "Your runs, next to your lifts.",
-      line: "Record runs, walks and rides with GPS for free, in the same record as your training. Pro adds splits, grade-adjusted pace and route planning.",
-      clip: "V16",
+      line: "Record runs, walks and rides with GPS for free, in the same record as your training, and replay any route. Pro adds splits, grade-adjusted pace and route planning.",
+      clip: "V18",
       rowsTitle: "Run too? It is all here.",
       rows: [
         { title: "Record with GPS.", line: "Runs, walks and rides, with your two chosen stats on the lock screen.", clip: "V16" },
         { title: "Splits, pace and best efforts.", line: "Your records: longest, fastest and most climb. On Pro, every split and pace adjusted for hills.", clip: "V17" },
-        { title: "Replay the route.", line: "Your run drawn again as a video, ready to share.", clip: "V18" },
       ],
       science: {
         text: "Your week is measured against the World Health Organization's 150 active minutes.",

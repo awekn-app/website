@@ -103,16 +103,18 @@
 }
 @media (min-width: 768px) { .tray { height: 600px; } }
 @media (min-width: 1200px) { .tray { height: 640px; } }
+/* the live workout rises out of the tray's top edge, cut just under the in-app header: the screen starts on the
+   session's running totals and the set rows, and the app's own orange Finish key never sits under the heat key */
 .centre {
   position: absolute;
   left: 50%;
-  top: 32px;
+  top: 0;
   width: min(260px, 72%);
-  transform: translateX(-50%);
+  transform: translate(-50%, -14%);
   z-index: 2;
 }
-@media (min-width: 768px) { .centre { top: 48px; width: 340px; } }
-@media (min-width: 1200px) { .centre { top: 56px; width: 390px; } }
+@media (min-width: 768px) { .centre { width: 340px; } }
+@media (min-width: 1200px) { .centre { width: 390px; } }
 .side {
   display: none;
 }

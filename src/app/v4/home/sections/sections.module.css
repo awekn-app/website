@@ -103,45 +103,16 @@
 @media (max-width: 767px) { .openLoop { margin-top: 48px; } }
 
 /* ── 3.9 Runners ────────────────────────────────────────────────────── */
-.runners {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 560px) 1fr;
-  align-items: center;
-  gap: 20px;
-}
-.runnersCopy { grid-column: 2; }
+/* the Zeno split, mirrored: the playing run on the left, the copy on the right; on a phone the copy leads */
+.runMedia { grid-column: 1 / span 7; }
+.runCopy { grid-column: 8 / span 5; padding-left: 40px; }
 .runnersPro { max-width: 460px; }
-@media (max-width: 1199px) {
-  .runners { grid-template-columns: 1fr; gap: 56px; }
-  .runnersCopy { grid-column: 1; grid-row: 2; max-width: 560px; margin: 0 auto; }
-  .stackLeft { grid-row: 1; }
-  .stackRight { grid-row: 3; }
-}
-.stack { position: relative; height: 360px; will-change: transform; }
-@media (max-width: 1199px) { .stack { height: 300px; } }
-.stackCard {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 148px;
-  aspect-ratio: 720 / 1566;
-  margin: 0;
-  border-radius: 12.22% / 5.65%;
-  overflow: hidden;
-  background: var(--card);
-  box-shadow: 0 0 0 1px var(--hairline-strong);
-}
-@media (max-width: 1199px) { .stackCard { width: 116px; } }
-@media (max-width: 767px) { .stack { height: 230px; } .stackCard { width: 92px; } }
-.stackCard img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.stackCard:nth-child(1) { transform: translate(calc(-50% - 62%), -50%) rotate(-6deg); }
-.stackCard:nth-child(2) { transform: translate(-50%, calc(-50% - 4%)) rotate(-2deg); z-index: 1; }
-.stackCard:nth-child(3) { transform: translate(calc(-50% + 62%), -50%) rotate(3deg); z-index: 2; }
-@media (min-width: 1200px) {
-  .stackCard:nth-child(1) { transform: translate(calc(-50% - 52%), calc(-50% + 6%)) rotate(-6deg); }
-  .stackCard:nth-child(2) { transform: translate(-50%, calc(-50% - 3%)) rotate(-2deg); }
-  .stackCard:nth-child(3) { transform: translate(calc(-50% + 52%), calc(-50% + 5%)) rotate(3deg); }
-}
+@media (max-width: 1199px) { .runCopy { padding-left: 24px; } }
+@media (max-width: 767px) { .runSplit { align-items: stretch; } .runCopy { padding: 0; order: -1; } }
+
+/* sections that end on a line of text (Zeno's plan line, the analytics open loop) leave the gap to the next section's own top space, so
+   the next heading does not float after a band of empty black */
+section.endsOnText { padding-bottom: 0; }
 
 /* ── 3.10 Switch ────────────────────────────────────────────────────── */
 /* text-led: the import has no recorded clip yet, and a different screen would show the wrong thing */

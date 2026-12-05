@@ -11,7 +11,8 @@ import type { MediaId } from "../media.generated";
 import s from "./patterns.module.css";
 import t from "./type.module.css";
 
-export type Slide = { id: MediaId; caption: string };
+/** focus: the share of the screen's height cut off above the tray (0 shows the top of the screen) */
+export type Slide = { id: MediaId; caption: string; focus?: number };
 
 export function Carousel({ slides, label }: { slides: Slide[]; label: string }) {
   const track = useRef<HTMLDivElement>(null);
@@ -69,7 +70,7 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
             aria-label={`${i + 1} of ${slides.length}: ${sl.caption}`}
             data-active={i === index}
           >
-            <div className={s.phoneTray}>
+            <div className={s.phoneTray} style={{ "--focus": sl.focus ?? 0 } as React.CSSProperties}>
               <ScreenVideo id={sl.id} still={i !== index} />
             </div>
             <p className={s.carouselCaption} aria-hidden="true">{sl.caption}</p>

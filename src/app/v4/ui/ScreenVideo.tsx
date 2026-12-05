@@ -13,7 +13,7 @@ import styles from "./ScreenVideo.module.css";
  *   <ScreenVideo id="V01" priority />        a hero: poster preloaded at high priority, plays from first paint
  *   <ScreenVideo id="V10" />                 any other clip: preload none, started by the director
  *   <ScreenVideo ids={["V06","V07","V08"]} />  a sequence: each clip ends into the next (300 ms fade)
- *   <ScreenVideo id="V05" still />           the poster only (side stills, fanned stacks)
+ *   <ScreenVideo id="V05" still />           the poster only (side stills, carousel slides)
  *
  * Muted, inline, never autoplay by attribute: the page's VideoDirector starts a clip at 35% visible
  * and pauses it below 10%, two at most. Under reduced motion or Save-Data only the poster shows, with
@@ -44,7 +44,7 @@ export function ScreenVideo({
   frame?: ScreenFrame;
   priority?: boolean;
   still?: boolean;
-  /** use the 360 px poster (marquees, fanned stacks) */
+  /** use the 360 px poster (marquees, small cards) */
   smallPoster?: boolean;
   /** overrides the manifest alt for the hidden caption */
   label?: string;

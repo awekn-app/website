@@ -7,23 +7,14 @@ import { MEDIA, type MediaId } from "../media.generated";
  * with no code change. The clip's own alt text always describes what is actually on screen.
  */
 const NEAREST: Partial<Record<MediaId, MediaId[]>> = {
-  V18: ["V17", "V16"], // route replay -> the finished run on its map
   V23: ["V12"], // the import -> the history it brings across
 };
 
 /**
- * A real still for a clip with no recorded stand-in yet (the desktop web app). Same 16:10 shape as
- * the clip it stands for.
+ * A real still for a clip with no recorded stand-in yet, same shape as the clip it stands for. Empty today: the old
+ * web app still (dated October, a "Log workout" key the web app no longer has) was retired, and /web waits for V24.
  */
-export const STILLS: Partial<Record<MediaId, { src: string; small: string; w: number; h: number; alt: string }>> = {
-  V24: {
-    src: "/app/web-home.webp",
-    small: "/app/web-home-880.webp",
-    w: 1440,
-    h: 900,
-    alt: "The web app's home at app.awekn.com in a desktop browser.",
-  },
-};
+export const STILLS: Partial<Record<MediaId, { src: string; small: string; w: number; h: number; alt: string }>> = {};
 
 /** The recorded clip to play for `id`: itself when ready, else its nearest ready clip, else null. */
 export function shown(id: MediaId): MediaId | null {

@@ -65,7 +65,12 @@ export default function FeaturesHub() {
                       <p className={k.caption}>{f.tile}</p>
                     </div>
                     <div className={s.cardMedia}>
-                      <div className={f.hubClip === "V24" ? s.cardDesk : s.cardScreen}><ScreenVideo id={f.hubClip} pauseKey={false} /></div>
+                      {f.slug === "web" ? (
+                        // no web recording yet (V24): the address, set large, rather than an old screen
+                        <p className={s.cardWord} aria-hidden="true">app.awekn.com</p>
+                      ) : (
+                        <div className={s.cardScreen}><ScreenVideo id={f.hubClip} pauseKey={false} /></div>
+                      )}
                     </div>
                   </a>
                 </li>

@@ -26,19 +26,19 @@
   },
   "V05": {
     "priority": "P0",
-    "w": 720,
-    "h": 1566,
-    "alt": "The workout finishes into the session report: total lifted, every lift held against last time, the share card and each lift's best set.",
-    "posterAt": 3.2
+    "w": 960,
+    "h": 1000,
+    "alt": "A leg session finishes past the unticked-sets check into its report: \"Held the line, Ravi.\", the muscles it trained on the body map, 7 quad, 5 hamstring and 3.5 glute sets, and 12,540 kg lifted in total.",
+    "source": "raw/12-finish-report.mp4, the sheet 1.0 to 2.15 s then the settled report 3.3 s on, a close crop of the report's head (y 415, 1256 tall) so the demo session's one-minute length is not in shot",
+    "posterAt": 3.0
   },
   "V06": {
     "priority": "P0",
     "w": 720,
     "h": 1566,
     "alt": "Zeno is asked why the barbell row is stuck and answers from the last four weeks of logged sets, then gives the fix.",
-    "rotatedAt": 4.6,
-    "mask": "450:128:158:62 (quota chip)",
-    "hold": 3
+    "source": "raw2/z06-row.mp4 (re-recorded 2026-12-06), the loop cut from 0.9 s so the question and the answer fill the top of the screen in every frame while the last paragraph finishes, then a 1.8 s hold",
+    "mask": "quota chip painted out at record time"
   },
   "V07": {
     "priority": "P0",
@@ -116,13 +116,15 @@
     "priority": "P0",
     "w": 720,
     "h": 1566,
-    "alt": "A 19.6 km run opens on its route map, then its stats and kilometre splits with the fastest marked."
+    "alt": "An 8.11 km run opens on its route map with its records marked, then the kilometre splits with the fastest marked, the pace and elevation charts and the best efforts.",
+    "source": "raw2/V17-activity.mp4 3.3 to 16.5 s"
   },
   "V18": {
     "priority": "P1",
     "w": 720,
     "h": 1566,
-    "alt": "A run's route replays as a short video along the map."
+    "alt": "A run's route replays along the map while distance and time count up, above the run's stats: 8.11 km at 5:12 per km, its best 5 km yet.",
+    "source": "raw2/V18-replay.mp4 3.12 to 17.4 s"
   },
   "V19": {
     "priority": "P1",
@@ -166,11 +168,11 @@
     "h": 1566,
     "alt": "The community feed scrolls through training posts with records, top sets and a discussion."
   },
-  "V26": {
+  "V27": {
     "priority": "P0",
-    "w": 720,
-    "h": 1566,
-    "alt": "Bench press warm-ups are ticked with last time's numbers beside every row, the rest timer starts, and the first work set's weight opens on the keypad.",
-    "source": "raw/01-workout-sets-full.mp4 0.3 to 6.6 s (a second take, so the tracker never repeats the hero's clip)"
+    "w": 960,
+    "h": 960,
+    "alt": "Close on the bench press rows: last time's 40 kg for 10, 60 kg for 5 and 110 kg for 5 sit beside each set, the warm-ups are ticked, and the first work set's weight opens with last time shown above the keypad.",
+    "source": "raw/01-workout-sets-full.mp4 0.3 to 6.6 s, square crop y 560 (scripts/video/closeup.sh), so the tracker never repeats the hero's full screen"
   }
 }
