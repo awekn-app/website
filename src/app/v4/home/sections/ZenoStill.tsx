@@ -1,6 +1,6 @@
-// A still of a real Zeno reply, cropped to the reply card (the marquee). Until lane 4 delivers the poster it is
-// an empty graphite card of the same size, never an invented reply.
-import { MEDIA, type MediaId } from "./ui";
+// A still of a real Zeno reply (a clip poster) for the marquee. A clip the manifest has not marked ready is an
+// empty graphite card of the same size, never an invented reply.
+import { MEDIA, type MediaId } from "../../ui";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 

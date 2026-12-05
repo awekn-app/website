@@ -1,8 +1,8 @@
-import { ScreenVideo } from "../v4/ui";
 import Shell from "../v4/pages/kit/Shell";
 import { PageHero } from "../v4/pages/kit/Hero";
-import Scroller from "../v4/pages/kit/Scroller";
-import PromptGrid from "../v4/pages/kit/PromptGrid";
+import { StickyScroller } from "../v4/patterns/StickyScroller";
+import { PhoneTray } from "../v4/patterns/PhoneTray";
+import { PromptGrid } from "../v4/patterns/PromptGrid";
 import { Faq } from "../v4/pages/kit/Faq";
 import { MoreInAwekn } from "../v4/pages/kit/Blocks";
 import { Breadcrumbs } from "../v4/pages/kit/JsonLd";
@@ -50,11 +50,9 @@ export default function ZenoPage() {
       <section className={k.section} style={{ paddingTop: 0 }} aria-label="What Zeno does">
         <div className={k.frame}>
           <div className={k.content}>
-            <Scroller
-              id="zeno"
-              intro={<h2 className={k.h2}>Watch it coach.</h2>}
-              rows={ROWS.map((r) => ({ title: r.title, line: r.line }))}
-              trays={ROWS.map((r) => <ScreenVideo key={r.clip} id={r.clip} />)}
+            <StickyScroller
+              title={<h2 className={k.h2} data-reveal="heading">Watch it coach.</h2>}
+              items={ROWS.map((r) => ({ id: `zeno-${r.clip}`, heading: r.title, line: r.line, media: <PhoneTray id={r.clip} /> }))}
             />
           </div>
         </div>

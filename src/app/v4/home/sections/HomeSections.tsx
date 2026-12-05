@@ -1,7 +1,6 @@
 // The home page below the hero and the fact row (PLAN.md 3.3 to 3.13, and the dormant 3.15), in priority
 // order: Zeno's hook, the tracker, Zeno, the plans, the other trackers, analytics, runners, switching, trust,
-// pricing, questions. Lane 1's page.tsx renders <HomeSections /> between FactRow and Closing.
-import { TOKENS_SCOPE } from "./ui";
+// pricing, questions. page.tsx renders <HomeSections /> between FactRow and Closing.
 import { Statement } from "./Statement";
 import { Tracker } from "./Tracker";
 import { Zeno } from "./Zeno";
@@ -18,7 +17,7 @@ import s from "./sections.module.css";
 
 export function HomeSections() {
   return (
-    <div className={[TOKENS_SCOPE, s.root].filter(Boolean).join(" ")}>
+    <div className={s.root}>
       <Statement />
       <Tracker />
       <Zeno />

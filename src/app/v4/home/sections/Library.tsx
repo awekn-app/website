@@ -1,7 +1,7 @@
 // 3.7 Everything else, in the same record: six living trays, one word each, each a different real screen.
 import Link from "next/link";
 import { Head } from "./Head";
-import { ScreenVideo, type MediaId } from "./ui";
+import { ScreenVideo, type MediaId } from "../../ui";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 

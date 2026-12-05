@@ -1,26 +1,23 @@
-/* Type and frame for the home sections and the patterns (PLAN.md 5.1, 5.3). Lane 3 may reuse these classes.
+/* THE type and frame classes for every v4 page (PLAN.md 5.1, 5.3): the home sections, the patterns and, through
+   `composes`, the secondary pages' kit (pages/kit/kit.module.css). Rhythm comes from the tokens in ui/tokens.css
+   (--pad, --section-y, --head-gap), so one change there moves the whole site.
    Breakpoints: sm < 768, md 768 to 1199, lg >= 1200. */
 
 /* ── frame ──────────────────────────────────────────────────────────── */
-.section { padding: 160px 0; }
-@media (max-width: 1199px) { .section { padding: 120px 0; } }
-@media (max-width: 767px) { .section { padding: 80px 0; } }
+.section { padding: var(--section-y) 0; }
 
-.frame { max-width: 1728px; margin: 0 auto; padding: 0 20px; }
-@media (min-width: 768px) and (max-width: 1199px) { .frame { padding: 0 32px; } }
+.frame { width: 100%; max-width: var(--frame); margin: 0 auto; padding: 0 var(--pad); }
 
 /* 12 of 16 columns at lg (1045 px at 1440), the full frame below */
 .content { width: 100%; margin: 0 auto; }
-@media (min-width: 1200px) { .content { width: calc((100% - 300px) / 16 * 12 + 220px); } }
+@media (min-width: 1200px) { .content { width: calc((100% - 15 * var(--gutter)) / 16 * 12 + 11 * var(--gutter)); } }
 
 /* a 12-column grid inside .content */
-.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; }
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 
-.reading { width: 100%; max-width: 690px; margin: 0 auto; }
+.reading { width: 100%; max-width: var(--reading); margin: 0 auto; }
 
-.headGap { margin-bottom: 80px; }
-@media (max-width: 1199px) { .headGap { margin-bottom: 64px; } }
-@media (max-width: 767px) { .headGap { margin-bottom: 40px; } }
+.headGap { margin-bottom: var(--head-gap); }
 
 .center { text-align: center; }
 

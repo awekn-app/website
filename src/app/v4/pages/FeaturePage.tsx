@@ -1,7 +1,8 @@
-import { Footnote, ScreenVideo } from "../ui";
+import { Footnote } from "../ui";
+import { StickyScroller } from "../patterns/StickyScroller";
+import { PhoneTray } from "../patterns/PhoneTray";
 import Shell from "./kit/Shell";
 import { PageHero } from "./kit/Hero";
-import Scroller from "./kit/Scroller";
 import { Faq } from "./kit/Faq";
 import { AskZeno, ScienceLine, MoreInAwekn } from "./kit/Blocks";
 import { Breadcrumbs } from "./kit/JsonLd";
@@ -22,11 +23,9 @@ export default function FeaturePage({ feature }: { feature: Feature & { page: Pa
       <section className={k.section} aria-label={p.rowsTitle}>
         <div className={k.frame}>
           <div className={k.content}>
-            <Scroller
-              id={feature.slug}
-              intro={<h2 className={k.h2}>{p.rowsTitle}</h2>}
-              rows={p.rows.map((r) => ({ title: r.title, line: r.line }))}
-              trays={p.rows.map((r) => <ScreenVideo key={r.title} id={r.clip} />)}
+            <StickyScroller
+              title={<h2 className={k.h2} data-reveal="heading">{p.rowsTitle}</h2>}
+              items={p.rows.map((r, i) => ({ id: `${feature.slug}-${i}`, heading: r.title, line: r.line, media: <PhoneTray id={r.clip} /> }))}
             />
           </div>
         </div>

@@ -3,7 +3,7 @@ import { TwoTone } from "../../patterns/TwoTone";
 import { Marquee } from "../../patterns/Marquee";
 import { ZenoTyping } from "./ZenoTyping";
 import { ZenoStill } from "./ZenoStill";
-import type { MediaId } from "./ui";
+import type { MediaId } from "../../ui";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 
@@ -14,7 +14,7 @@ const PROMPTS = [
   "What did you notice about my last 4 weeks?",
 ];
 
-// V06 to V09 posters; lane 4 adds four more reply stills to this list when they exist
+// the posters of the four Zeno reply clips (V06 to V09)
 const STILLS: MediaId[] = ["V06", "V07", "V08", "V09"];
 
 export function Statement() {

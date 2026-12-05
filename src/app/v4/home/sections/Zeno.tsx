@@ -2,7 +2,7 @@
 import { PromptGrid } from "../../patterns/PromptGrid";
 import { Head } from "./Head";
 import { ZenoSequence } from "./ZenoSequence";
-import { Button, Reveal } from "./ui";
+import { Button, Reveal } from "../../ui";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 

@@ -65,7 +65,7 @@ export default function FeaturesHub() {
                       <p className={k.caption}>{f.tile}</p>
                     </div>
                     <div className={s.cardMedia}>
-                      <div className={f.hubClip === "V24" ? s.cardDesk : s.cardScreen}><ScreenVideo id={f.hubClip} /></div>
+                      <div className={f.hubClip === "V24" ? s.cardDesk : s.cardScreen}><ScreenVideo id={f.hubClip} pauseKey={false} /></div>
                     </div>
                   </a>
                 </li>

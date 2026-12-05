@@ -4,7 +4,7 @@
 // and never moves when motion is calm (then it is a plain swipeable row).
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { observeLive, useCalm } from "../home/sections/ui";
+import { observeLive, useCalm } from "../ui/motion";
 import s from "./patterns.module.css";
 
 export function Marquee({ children, label, seconds = 48 }: { children: ReactNode; label: string; seconds?: number }) {

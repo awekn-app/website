@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MEDIA, type MediaId } from "../media.generated";
+import { STILLS, shownList } from "./clips";
 import { autoplayAllowed, redirect, registerPlayer, type DirectedPlayer } from "./VideoDirector";
 import styles from "./ScreenVideo.module.css";
 
@@ -17,7 +18,8 @@ import styles from "./ScreenVideo.module.css";
  * and pauses it below 10%, two at most. Under reduced motion or Save-Data only the poster shows, with
  * a play key. Each tray has a pause key (WCAG 2.2.2). The video is aria-hidden; the clip's alt text
  * from the manifest is the figure's hidden caption. A clip the manifest has not marked ready renders
- * an empty --card box of the right proportion.
+ * its nearest recorded clip, or its real still (clips.ts); with neither, an empty --card box of the right
+ * proportion.
  *
  * Size it with `className` (width); the height follows the clip's aspect ratio.
  */
@@ -31,6 +33,7 @@ export function ScreenVideo({
   still = false,
   smallPoster = false,
   label,
+  pauseKey = true,
   className,
   style,
 }: {
@@ -44,15 +47,20 @@ export function ScreenVideo({
   smallPoster?: boolean;
   /** overrides the manifest alt for the hidden caption */
   label?: string;
+  /** false inside a link or button (no nested interactive); the clip still pauses off screen */
+  pauseKey?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }) {
-  const list = ids && ids.length ? ids : id ? [id] : [];
-  const media = list.map((m) => MEDIA[m]);
+  const wanted = ids && ids.length ? ids : id ? [id] : [];
+  // a clip that is not recorded yet plays its nearest recorded one (clips.ts), or shows its real still
+  const media = shownList(wanted).map((m) => MEDIA[m]);
   const first = media[0];
   const sequence = media.length > 1;
-  const ready = media.length > 0 && media.every((m) => m.ready);
-  const shape: ScreenFrame = frame ?? (first && first.w > first.h ? "desktop" : "phone");
+  const ready = media.length > 0;
+  const fallback = !ready && wanted[0] ? STILLS[wanted[0]] : undefined;
+  const box = first ?? fallback ?? (wanted[0] ? MEDIA[wanted[0]] : undefined);
+  const shape: ScreenFrame = frame ?? (box && box.w > box.h ? "desktop" : "phone");
 
   const rootRef = useRef<HTMLElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -128,8 +136,8 @@ export function ScreenVideo({
     redirect();
   };
 
-  const alt = label ?? (first ? first.alt : "");
-  const ratio = first ? `${first.w} / ${first.h}` : "720 / 1566";
+  const alt = label ?? (first ? first.alt : fallback ? fallback.alt : "");
+  const ratio = box ? `${box.w} / ${box.h}` : "720 / 1566";
   const poster = (m: (typeof media)[number]) => (smallPoster ? m.poster360 : m.poster);
 
   return (
@@ -184,10 +192,25 @@ export function ScreenVideo({
                 <source src={`${m.mp4}#t=0.05`} type="video/mp4" />
               </video>
             ))
-          : null}
+          : fallback
+            ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className={styles.media}
+                src={smallPoster ? fallback.small : fallback.src}
+                width={fallback.w}
+                height={fallback.h}
+                alt=""
+                aria-hidden="true"
+                loading={priority ? "eager" : "lazy"}
+                decoding="async"
+                fetchPriority={priority ? "high" : undefined}
+              />
+            )
+            : null}
       </div>
       {alt ? <figcaption className="sr-only">{alt}</figcaption> : null}
-      {ready && !still ? (
+      {ready && !still && pauseKey ? (
         <button type="button" className={styles.key} onClick={toggle} aria-label={playing ? "Pause video" : "Play video"}>
           {playing ? (
             <svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">

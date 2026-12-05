@@ -1,6 +1,6 @@
 // 3.13 The FAQ, with its FAQPage JSON-LD.
 import { FaqList, type Faq as FaqItem } from "../../patterns/FaqList";
-import { Reveal } from "./ui";
+import { Reveal } from "../../ui";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 

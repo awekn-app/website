@@ -1,7 +1,7 @@
 // 3.4 The workout tracker: the sticky scroller, five clips, one footnoted line.
 import { StickyScroller, type ScrollerItem } from "../../patterns/StickyScroller";
 import { PhoneTray } from "../../patterns/PhoneTray";
-import { Footnote, Reveal } from "./ui";
+import { Footnote, Reveal } from "../../ui";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 

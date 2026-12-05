@@ -1,10 +1,10 @@
 // 3.6 Plans, the science section: the library clip, and five of its references set like a page of footnotes.
-// The counts and the reference strings come from the app's plan catalog (generated, never typed).
+// The counts, numbers and years come from the synced plan catalog (planRefs.ts); each links to its source on /science.
 import Link from "next/link";
 import { PhoneTray } from "../../patterns/PhoneTray";
 import { Head } from "./Head";
-import { Button, Reveal } from "./ui";
-import { HOME_REFS, PLAN_COUNT, SOURCE_COUNT } from "./standins/planRefs.generated";
+import { Button, Reveal } from "../../ui";
+import { HOME_REFS, PLAN_COUNT, SOURCE_COUNT } from "./planRefs";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 
@@ -29,10 +29,10 @@ export function Plans() {
             <div className={s.plansRefs}>
               <ol className={s.refs} aria-label="Five of the sources behind the plans">
                 {HOME_REFS.map((r) => (
-                  <li key={r.key} className={s.ref}>
-                    <span>
-                      <span className={s.refAuthors}>{end(r.authors)}</span> {end(r.title)} {r.source}, {r.year}.
-                    </span>
+                  <li key={r.key} className={s.ref} data-n={r.n}>
+                    <a className={s.refLink} href={`/science#ref-${r.n}`}>
+                      <span className={s.refAuthors}>{end(r.authors)}</span> {end(r.title)} {r.journal}, {r.year}.
+                    </a>
                   </li>
                 ))}
               </ol>

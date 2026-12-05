@@ -1,6 +1,6 @@
 // Two tones at the h2 size (PLAN.md 3.3, 3.9, 3.11): a white claim and a grey second voice. Server component.
 import type { ElementType } from "react";
-import { Reveal } from "../home/sections/ui";
+import { Reveal } from "../ui";
 import t from "./type.module.css";
 import s from "./patterns.module.css";
 

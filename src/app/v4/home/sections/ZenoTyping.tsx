@@ -4,7 +4,7 @@
 // Screen readers get the four prompts as a list; calm motion shows that list instead of the typing.
 
 import { useEffect, useRef, useState } from "react";
-import { observeLive, useCalm } from "./ui";
+import { observeLive, useCalm } from "../../ui/motion";
 import { ZenoMark } from "./ZenoMark";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";

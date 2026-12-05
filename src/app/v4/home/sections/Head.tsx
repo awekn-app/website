@@ -1,6 +1,6 @@
 // A section head: the heading comes into focus, its one line follows 120 ms later, then up to two keys.
 import type { ReactNode } from "react";
-import { Reveal } from "./ui";
+import { Reveal } from "../../ui";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 

@@ -1,8 +1,12 @@
 // 3.15 Proof, dormant: real store reviews only. Renders nothing while there are none.
 import { Head } from "./Head";
-import { REVIEWS } from "./standins/reviews";
+import reviews from "../../../../content/reviews.json";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
+
+type Review = { stars: number; quote: string; source: string; date: string };
+/** src/content/reviews.json: real store reviews only, never invented. Empty today. */
+const REVIEWS = reviews as Review[];
 
 export function Proof() {
   if (REVIEWS.length === 0) return null;

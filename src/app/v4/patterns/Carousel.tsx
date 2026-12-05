@@ -3,7 +3,9 @@
 // plays its clip; the others hold their posters. Keyboard: the track is focusable and takes Left / Right.
 
 import { useEffect, useRef, useState } from "react";
-import { ScreenVideo, isCalm, type MediaId } from "../home/sections/ui";
+import { ScreenVideo } from "../ui/ScreenVideo";
+import { isCalm } from "../ui/motion";
+import type { MediaId } from "../media.generated";
 import s from "./patterns.module.css";
 
 export type Slide = { id: MediaId; caption: string };
@@ -65,7 +67,7 @@ export function Carousel({ slides, label }: { slides: Slide[]; label: string }) 
             data-active={i === index}
           >
             <div className={s.phoneTray}>
-              <ScreenVideo id={sl.id} play={i === index} />
+              <ScreenVideo id={sl.id} still={i !== index} />
             </div>
             <figcaption className={s.carouselCaption}>{sl.caption}</figcaption>
           </figure>

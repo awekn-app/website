@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { PhoneTray } from "../../patterns/PhoneTray";
 import { Head } from "./Head";
-import { Reveal } from "./ui";
+import { Reveal } from "../../ui";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 

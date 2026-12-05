@@ -1,9 +1,11 @@
 "use client";
-// A fanned stack of three run stills (PLAN.md 3.9) that drifts up to 24 px against the scroll: transform only,
+// A fanned stack of three run stills (the first three recorded of the ids asked for) (PLAN.md 3.9) that drifts up to 24 px against the scroll: transform only,
 // one rAF per frame at most, passive listener, and nothing at all when motion is calm.
 
 import { useEffect, useRef } from "react";
-import { MEDIA, useCalm, type MediaId } from "./ui";
+import { MEDIA, type MediaId } from "../../media.generated";
+import { shownList } from "../../ui/clips";
+import { useCalm } from "../../ui/motion";
 import s from "./sections.module.css";
 
 const DRIFT = 24;
@@ -40,11 +42,11 @@ export function FannedStack({ ids, direction, className }: { ids: MediaId[]; dir
 
   return (
     <div ref={ref} className={[s.stack, className].filter(Boolean).join(" ")} aria-hidden="true">
-      {ids.map((id) => {
+      {shownList(ids, 3).map((id) => {
         const m = MEDIA[id];
         return (
           <figure key={id} className={s.stackCard}>
-            {m.ready ? <img src={m.poster360} alt="" loading="lazy" decoding="async" width={360} height={Math.round((360 * m.h) / m.w)} /> : null}
+            <img src={m.poster360} alt="" loading="lazy" decoding="async" width={360} height={Math.round((360 * m.h) / m.w)} />
           </figure>
         );
       })}

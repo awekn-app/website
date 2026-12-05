@@ -1,6 +1,6 @@
 // 3.12 The pricing teaser: the one heat key on this stretch of the page.
 import { Head } from "./Head";
-import { Button, StoreCTA } from "./ui";
+import { Button, StoreCTA } from "../../ui";
 import t from "../../patterns/type.module.css";
 
 export function PricingTeaser() {

@@ -1,18 +1,16 @@
 "use client";
-// STAND-IN for lane 1's motion helpers. "Calm" = reduced motion, Save-Data or a 2g connection
-// (PLAN.md 6.4): no video plays by itself, no reveals, no marquee, no typing, no parallax.
 
 import { useSyncExternalStore } from "react";
+import { autoplayAllowed } from "./VideoDirector";
 
-type NetInfo = { saveData?: boolean; effectiveType?: string };
-
-function readCalm(): boolean {
+/**
+ * "Calm" (PLAN 6.4): reduced motion, Save-Data or a 2g connection. Then nothing moves by itself: no
+ * video autoplay, no reveals, no marquee, no typing, no parallax. One definition for the whole site,
+ * the same one the VideoDirector uses.
+ */
+export function isCalm(): boolean {
   if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
-  const c = (navigator as Navigator & { connection?: NetInfo }).connection;
-  if (c?.saveData) return true;
-  if (c?.effectiveType === "2g" || c?.effectiveType === "slow-2g") return true;
-  return false;
+  return !autoplayAllowed();
 }
 
 function subscribe(cb: () => void) {
@@ -21,13 +19,9 @@ function subscribe(cb: () => void) {
   return () => mq.removeEventListener("change", cb);
 }
 
-export function isCalm(): boolean {
-  return readCalm();
-}
-
 /** Server and first client render say "not calm"; the real value follows on hydration. */
 export function useCalm(): boolean {
-  return useSyncExternalStore(subscribe, readCalm, () => false);
+  return useSyncExternalStore(subscribe, isCalm, () => false);
 }
 
 /** Calls back with true while the element is at least `threshold` in view and the tab is visible. */

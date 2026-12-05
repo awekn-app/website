@@ -1,16 +1,16 @@
 "use client";
-// The Mobbin sticky scroller (PLAN.md 3.4, reused by lane 3's deep pages). Copy on the left stays put at
+// The Mobbin sticky scroller (PLAN.md 3.4): the home tracker, every deep feature page and /zeno. Copy on the left stays put at
 // top 120 px; the trays scroll on the right. The heading whose tray is most in view is the active one (one
 // IntersectionObserver, no scroll handlers) and opens its line. Each heading is a button that scrolls to its
 // tray. Under 768 px the copy follows each tray instead (tray, heading, line); one copy is in the
 // accessibility tree at a time because the other is display: none.
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { isCalm } from "../home/sections/ui";
+import { isCalm } from "../ui/motion";
 import s from "./patterns.module.css";
 import t from "./type.module.css";
 
-export type ScrollerItem = { id: string; heading: string; line: string; media: ReactNode };
+export type ScrollerItem = { id: string; heading: string; line: ReactNode; media: ReactNode };
 
 const STEPS = Array.from({ length: 21 }, (_, i) => i / 20);
 
