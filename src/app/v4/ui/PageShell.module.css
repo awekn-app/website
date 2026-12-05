@@ -1,0 +1,11 @@
+/* The page as a black sheet with a rounded bottom that lifts off the sticky footer (Mobbin's curtain). */
+.sheet {
+  position: relative;
+  z-index: 2;
+  background: var(--ground);
+  border-bottom-left-radius: var(--r-tray);
+  border-bottom-right-radius: var(--r-tray);
+  box-shadow: 0 1px 0 0 var(--hairline);
+  min-height: 100vh;
+}
+.main { display: block; }

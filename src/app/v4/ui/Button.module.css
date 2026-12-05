@@ -1,0 +1,43 @@
+/* Buttons (PLAN 5.4): 44 px pills (48 on touch), colour-only hover, a 0.97 press. Two styles only. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 150ms var(--ease-micro),
+    color 150ms var(--ease-micro),
+    transform 160ms var(--ease-out);
+}
+.button:active { transform: scale(0.97); transition-duration: 150ms, 150ms, 100ms; }
+@media (pointer: coarse) { .button { height: 48px; } }
+
+.primary { background: var(--heat); color: var(--on-heat); }
+.secondary { background: var(--tray-2); color: var(--text); }
+.primary:active { background: var(--heat-press); }
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover { background: var(--heat-hover); }
+  .secondary:hover { background: var(--tray-2-hover); }
+}
+
+.small { height: 36px; padding: 0 14px; font-size: 15px; }
+@media (pointer: coarse) { .small { height: 40px; } }
+.block { width: 100%; }
+
+.glyph { width: 14px; height: auto; flex: none; margin-left: -2px; }
+
+/* a row of at most two */
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.center { justify-content: center; }

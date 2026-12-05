@@ -1,16 +1,16 @@
 import { ImageResponse } from "next/og";
-import { chromeMarkSvg, dataUri } from "./site/brand/svgString";
+import { flatMarkSvg, dataUri } from "./v4/ui/brand/svgString";
 
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-/** The tab icon: the chrome A mark on a rounded black tile (reads on light and dark tab strips). */
+/** The tab icon: the white A mark on a rounded black tile (reads on light and dark tab strips). */
 export default function Icon() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#050506", borderRadius: 14 }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#000000", borderRadius: 14 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={dataUri(chromeMarkSvg())} alt="" width={50} height={39} />
+        <img src={dataUri(flatMarkSvg())} alt="" width={46} height={36} />
       </div>
     ),
     { ...size },

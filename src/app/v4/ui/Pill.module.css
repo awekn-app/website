@@ -1,0 +1,17 @@
+/* The outlined step chip (PLAN 3.10): radius 8, 1 px strong hairline. Not a button. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-chip);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.filled { background: var(--tray-2); box-shadow: none; color: var(--text); }

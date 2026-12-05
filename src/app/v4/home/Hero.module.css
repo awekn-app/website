@@ -1,0 +1,122 @@
+/* The home hero (PLAN 3.1): the headline with two living slots, the companion line, two keys, the
+   caption, then the real app in a graphite tray. */
+.hero { padding-top: var(--hero-top); padding-bottom: 40px; }
+@media (min-width: 768px) { .hero { padding-bottom: 64px; } }
+.copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.title { max-width: none; }
+/* on tablet and up the line breaks after the first slot: "The World's Smartest [] / Gym and Fitness [] App" */
+.break { display: none; }
+@media (min-width: 768px) {
+  .title { max-width: none; }
+  .break { display: inline; }
+}
+.sub { margin-top: 24px; max-width: 32ch; }
+@media (min-width: 1200px) { .sub { margin-top: 32px; } }
+.actions { margin-top: 40px; }
+@media (min-width: 1200px) { .actions { margin-top: 48px; } }
+.caption { margin-top: 16px; }
+
+/* the slots: they open between words after the title settles (desktop and tablet only) */
+.slot {
+  display: none;
+}
+@media (min-width: 768px) {
+  .slot {
+    display: inline-block;
+    position: relative;
+    width: 0;
+    height: 0.85em;
+    vertical-align: -0.1em;
+    margin: 0 0.06em;
+    transition: width 260ms var(--ease-slot), margin 260ms var(--ease-slot);
+  }
+  .slot[data-open="true"] { width: 0.85em; margin: 0 0.16em; }
+}
+.tileKey {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 30%;
+  cursor: pointer;
+}
+.tileKey:focus-visible { outline-offset: 3px; }
+.tile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 30%;
+  background: var(--tray-2);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  color: var(--text);
+  opacity: 0;
+  transform: scale(0.72);
+}
+.slot[data-open="true"] .tile { opacity: 1; transform: none; }
+.tile svg { width: 50%; height: 50%; }
+.tile[data-feature="zeno"] svg { width: 52%; height: auto; }
+.tile[data-feature="records"] svg { width: 58%; height: 58%; }
+@media (prefers-reduced-motion: no-preference) {
+  .slot[data-open="true"] .tile { animation: pop 440ms linear both; }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.72); filter: blur(7px); }
+  45% { opacity: 1; transform: scale(1.02); filter: blur(0); animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
+  70% { transform: scale(0.995); }
+  85% { transform: scale(1.001); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .tileKey:hover .tile { background: var(--tray-2-hover); transition: background-color 150ms var(--ease-micro); }
+}
+
+/* mobile: the tiles sit as one static row under the companion line */
+.row { display: flex; gap: 10px; margin-top: 28px; }
+.row .tile { position: relative; inset: auto; width: 48px; height: 48px; opacity: 1; transform: none; }
+@media (min-width: 768px) { .row { display: none; } }
+
+/* the tray: the real app, the centre screen playing, two stills at the sides */
+.stage { padding-top: 64px; }
+@media (min-width: 768px) { .stage { padding-top: 80px; } }
+@media (min-width: 1200px) { .stage { padding-top: 96px; } }
+.tray {
+  position: relative;
+  height: 520px;
+  border-radius: var(--r-tray);
+  background: var(--tray);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  overflow: hidden;
+  isolation: isolate;
+}
+@media (min-width: 768px) { .tray { height: 600px; } }
+@media (min-width: 1200px) { .tray { height: 640px; } }
+.centre {
+  position: absolute;
+  left: 50%;
+  top: 32px;
+  width: min(260px, 72%);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+@media (min-width: 768px) { .centre { top: 48px; width: 340px; } }
+@media (min-width: 1200px) { .centre { top: 56px; width: 390px; } }
+.side {
+  display: none;
+}
+@media (min-width: 768px) {
+  .side {
+    display: block;
+    position: absolute;
+    top: 120px;
+    width: 300px;
+    opacity: 0.5;
+    z-index: 1;
+  }
+  .left { right: calc(50% + 170px + 40px); }
+  .right { left: calc(50% + 170px + 40px); }
+}
+@media (min-width: 1200px) {
+  .side { width: 390px; top: 136px; }
+  .left { right: calc(50% + 195px + 48px); }
+  .right { left: calc(50% + 195px + 48px); }
+}

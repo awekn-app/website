@@ -1,0 +1,163 @@
+/* The nav (PLAN 3.0): transparent on black before scroll; after 8 px a floating layer (the one place
+   blur is allowed) with a 1 px hairline. The heat pill appears only when no other heat is on screen. */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-h);
+  background: transparent;
+  box-shadow: 0 1px 0 0 transparent;
+  transition: background-color 200ms var(--ease-micro), box-shadow 200ms var(--ease-micro);
+}
+.header[data-scrolled="true"] {
+  background: rgba(0, 0, 0, 0.82);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 0 var(--hairline);
+}
+.bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  margin-left: -6px;
+  padding: 0 6px;
+  border-radius: 10px;
+  color: var(--text);
+  flex: none;
+}
+.word { height: 21px; width: auto; }
+@media (min-width: 768px) { .word { height: 23px; } }
+
+.links { display: none; }
+@media (min-width: 900px) {
+  .links { display: flex; align-items: center; gap: 4px; margin-left: 28px; }
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  transition: color 150ms var(--ease-micro);
+}
+.link[aria-current="page"] { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .link:hover { color: var(--text); } }
+
+.right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.login { display: none; }
+@media (min-width: 900px) { .login { display: inline-flex; } }
+
+/* the heat pill: its room opens and it slides in from the right, coming into focus (Mobbin's nav CTA) */
+.pill {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-left: 4px;
+  transition:
+    grid-template-columns 260ms var(--ease-slot),
+    margin 260ms var(--ease-slot),
+    opacity 260ms var(--ease-slot),
+    transform 260ms var(--ease-slot),
+    filter 260ms var(--ease-slot),
+    visibility 0s linear 0s;
+}
+.pill > * { min-width: 0; }
+.pillInner { overflow: hidden; padding: 4px; margin: -4px; display: flex; }
+.pill[data-show="false"] {
+  grid-template-columns: 0fr;
+  margin-left: -8px;
+  opacity: 0;
+  transform: translateX(10px);
+  filter: blur(4px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-columns 200ms var(--ease-micro),
+    margin 200ms var(--ease-micro),
+    opacity 160ms var(--ease-micro),
+    transform 160ms var(--ease-micro),
+    filter 160ms var(--ease-micro),
+    visibility 0s linear 200ms;
+}
+.long { display: none; }
+/* mobile: a compact pill beside the menu key; desktop: the full 44 px key */
+@media (max-width: 899px) { .pillKey { height: 36px; padding: 0 14px; font-size: 15px; } }
+@media (min-width: 900px) {
+  .long { display: inline; }
+  .short { display: none; }
+}
+
+.menuKey {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border-radius: 12px;
+  color: var(--text);
+}
+.menuKey svg { width: 22px; height: 22px; }
+@media (min-width: 900px) { .menuKey { display: none; } }
+
+/* ---- the mobile menu: a modal sheet, solid black (nothing bleeds through), links come into focus together ---- */
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ground);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+.sheet::backdrop { background: transparent; }
+.sheetInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 var(--pad) max(20px, env(safe-area-inset-bottom));
+}
+.sheetBar { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; flex: none; }
+.groups { flex: 1; overflow-y: auto; padding-top: 24px; display: grid; gap: 32px; align-content: start; }
+.groupTitle { font-size: 14px; line-height: 20px; color: var(--text-3); margin-bottom: 8px; }
+.menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.menuLink[aria-current="page"] { color: var(--text-2); }
+.sheetFoot { display: grid; gap: 10px; padding-top: 16px; flex: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] { animation: sheetIn 420ms cubic-bezier(.25, 1, .5, 1); }
+  .sheet[open] .groups,
+  .sheet[open] .sheetFoot { animation: focusIn 420ms cubic-bezier(.25, 1, .5, 1) 60ms both; }
+  .sheet[data-closing="true"] { animation: sheetOut 100ms cubic-bezier(.4, 0, 1, 1) forwards; }
+}
+@keyframes sheetIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes focusIn {
+  from { opacity: 0; filter: blur(8px); transform: translateY(12px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+:global(html:has(dialog[data-v4-menu][open])) { overflow: hidden; }

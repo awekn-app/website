@@ -1,0 +1,206 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { MEDIA, type MediaId } from "../media.generated";
+import { autoplayAllowed, redirect, registerPlayer, type DirectedPlayer } from "./VideoDirector";
+import styles from "./ScreenVideo.module.css";
+
+/**
+ * A real app screen, playing (PLAN 3.1, 6.3, 8).
+ *
+ *   <ScreenVideo id="V01" priority />        the hero: preload auto, poster at high priority
+ *   <ScreenVideo id="V10" />                 any other clip: preload none, started by the director
+ *   <ScreenVideo ids={["V06","V07","V08"]} />  a sequence: each clip ends into the next (300 ms fade)
+ *   <ScreenVideo id="V05" still />           the poster only (side stills, fanned stacks)
+ *
+ * Muted, inline, never autoplay by attribute: the page's VideoDirector starts a clip at 35% visible
+ * and pauses it below 10%, two at most. Under reduced motion or Save-Data only the poster shows, with
+ * a play key. Each tray has a pause key (WCAG 2.2.2). The video is aria-hidden; the clip's alt text
+ * from the manifest is the figure's hidden caption. A clip the manifest has not marked ready renders
+ * an empty --card box of the right proportion.
+ *
+ * Size it with `className` (width); the height follows the clip's aspect ratio.
+ */
+export type ScreenFrame = "phone" | "desktop" | "none";
+
+export function ScreenVideo({
+  id,
+  ids,
+  frame,
+  priority = false,
+  still = false,
+  smallPoster = false,
+  label,
+  className,
+  style,
+}: {
+  id?: MediaId;
+  ids?: MediaId[];
+  /** phone: the iPhone screen's own corner radius (default for phone clips); desktop: 12 px; none */
+  frame?: ScreenFrame;
+  priority?: boolean;
+  still?: boolean;
+  /** use the 360 px poster (marquees, fanned stacks) */
+  smallPoster?: boolean;
+  /** overrides the manifest alt for the hidden caption */
+  label?: string;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  const list = ids && ids.length ? ids : id ? [id] : [];
+  const media = list.map((m) => MEDIA[m]);
+  const first = media[0];
+  const sequence = media.length > 1;
+  const ready = media.length > 0 && media.every((m) => m.ready);
+  const shape: ScreenFrame = frame ?? (first && first.w > first.h ? "desktop" : "phone");
+
+  const rootRef = useRef<HTMLElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const playerRef = useRef<DirectedPlayer | null>(null);
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  const [playing, setPlaying] = useState(false);
+  const [manual, setManual] = useState(false);
+
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !ready || still) return;
+    setManual(!autoplayAllowed());
+    const current = () => videoRefs.current[activeRef.current];
+    const player: DirectedPlayer = {
+      el: root,
+      play: () => {
+        const v = current();
+        if (!v) return;
+        if (v.preload !== "auto") v.preload = "auto";
+        v.play().catch(() => undefined);
+      },
+      pause: () => current()?.pause(),
+      isPlaying: () => {
+        const v = current();
+        return !!v && !v.paused && !v.ended;
+      },
+      userPaused: false,
+      userPlayed: false,
+      priority,
+    };
+    playerRef.current = player;
+    const off = registerPlayer(player);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMq = () => setManual(!autoplayAllowed());
+    mq.addEventListener("change", onMq);
+    return () => {
+      off();
+      mq.removeEventListener("change", onMq);
+      playerRef.current = null;
+    };
+  }, [ready, still, priority]);
+
+  const onEnded = (i: number) => {
+    if (!sequence || i !== activeRef.current) return;
+    const next = (i + 1) % media.length;
+    const v = videoRefs.current[next];
+    activeRef.current = next;
+    setActive(next);
+    if (v) {
+      v.currentTime = 0.05;
+      if (v.preload !== "auto") v.preload = "auto";
+      v.play().catch(() => undefined);
+    }
+  };
+
+  const toggle = () => {
+    const p = playerRef.current;
+    if (!p) return;
+    if (p.isPlaying()) {
+      p.userPaused = true;
+      p.userPlayed = false;
+      p.pause();
+    } else {
+      p.userPaused = false;
+      p.userPlayed = true;
+      p.play();
+    }
+    redirect();
+  };
+
+  const alt = label ?? (first ? first.alt : "");
+  const ratio = first ? `${first.w} / ${first.h}` : "720 / 1566";
+  const poster = (m: (typeof media)[number]) => (smallPoster ? m.poster360 : m.poster);
+
+  return (
+    <figure
+      ref={rootRef}
+      className={[styles.root, className ?? ""].filter(Boolean).join(" ")}
+      style={{ aspectRatio: ratio, ...style }}
+      data-playing={playing ? "true" : "false"}
+      data-manual={manual ? "true" : "false"}
+    >
+      <div className={`${styles.screen} ${styles[shape]}`}>
+        {ready && first
+          ? still
+            ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className={styles.media}
+                src={poster(first)}
+                width={first.w}
+                height={first.h}
+                alt=""
+                aria-hidden="true"
+                loading={priority ? "eager" : "lazy"}
+                decoding="async"
+                fetchPriority={priority ? "high" : undefined}
+              />
+            )
+            : media.map((m, i) => (
+              <video
+                key={m.id}
+                ref={(el) => {
+                  videoRefs.current[i] = el;
+                }}
+                className={`${styles.media} ${sequence ? styles.clip : ""}`}
+                data-active={sequence ? String(i === active) : undefined}
+                width={m.w}
+                height={m.h}
+                poster={poster(m)}
+                muted
+                playsInline
+                loop={!sequence}
+                preload={priority && i === 0 ? "auto" : "none"}
+                disablePictureInPicture
+                disableRemotePlayback
+                aria-hidden="true"
+                tabIndex={-1}
+                onPlay={() => i === activeRef.current && setPlaying(true)}
+                onPause={() => i === activeRef.current && setPlaying(false)}
+                onEnded={() => onEnded(i)}
+              >
+                <source src={`${m.webm}#t=0.05`} type='video/webm; codecs="vp9"' />
+                <source src={`${m.mp4}#t=0.05`} type="video/mp4" />
+              </video>
+            ))
+          : null}
+      </div>
+      {alt ? <figcaption className="sr-only">{alt}</figcaption> : null}
+      {ready && !still ? (
+        <button type="button" className={styles.key} onClick={toggle} aria-label={playing ? "Pause video" : "Play video"}>
+          {playing ? (
+            <svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">
+              <rect x="2" y="1.5" width="2.75" height="9" rx="0.75" />
+              <rect x="7.25" y="1.5" width="2.75" height="9" rx="0.75" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">
+              <path d="M3 1.9v8.2c0 .6.65.95 1.15.62l6.2-4.1a.75.75 0 0 0 0-1.24l-6.2-4.1C3.65.95 3 1.3 3 1.9Z" />
+            </svg>
+          )}
+        </button>
+      ) : null}
+    </figure>
+  );
+}

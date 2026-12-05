@@ -1,46 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Lexend } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import RecoveryRedirect from "./components/RecoveryRedirect";
-import { SITE, APP_STORE, APP_STORE_ID } from "./lib/links";
+import { RevealObserver } from "./v4/ui/RevealObserver";
+import { HEADLINE, META_DESCRIPTION, COMPANION } from "./v4/ui/copy";
+import { SITE, APP_STORE, APP_STORE_ID, INSTAGRAM } from "./lib/links";
 import "./globals.css";
 
-// The app's typeface (the whole iOS app is set in Hanken Grotesk), self-hosted via next/font:
-// no render-blocking request, no layout shift.
+// The app's typeface (the whole iOS app is set in Hanken Grotesk), self-hosted, the full weight axis,
+// with a metric-matched fallback so the swap moves nothing (PLAN 5.1).
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-hanken",
   display: "swap",
+  adjustFontFallback: true,
 });
 
-// The display face (docs/BRAND_REVAMP_PLAN_2026-09-28.md): the open face closest to the wordmark's own
-// letters (wide, flat-cut w, a level e). Headlines only; the reading text stays Hanken like the app.
-const lexend = Lexend({
-  subsets: ["latin"],
-  variable: "--font-lexend",
-  display: "swap",
-});
-
-const TITLE = "Awekn: Lifting, Gym Log & Diet";
-const DESCRIPTION =
-  "Every rep, on the record. Awekn is the training log for people who lift: every set and record, every meal and macro, the bodyweight trend, cardio and steps, supplements and your journal, in one place. Bodybuilding and powerlifting.";
+const TITLE = `Awekn: ${HEADLINE}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: TITLE,
-  description: DESCRIPTION,
+  title: { default: TITLE, template: "%s | Awekn" },
+  description: META_DESCRIPTION,
   keywords: [
-    "workout tracker", "gym log", "bodybuilding app", "powerlifting app", "lifting tracker",
-    "workout log", "macro tracker", "calorie counter", "strength tracker", "e1RM", "DOTS",
-    "bodyweight trend",
+    "workout tracker", "gym log", "workout plans", "push pull legs", "upper lower split", "full body workout",
+    "glute workout plan", "e1RM", "calorie and macro tracker", "running tracker for lifters", "Hevy import",
+    "strength training app",
   ],
   applicationName: "Awekn",
   authors: [{ name: "Awekn" }],
   alternates: { canonical: SITE },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: SITE, siteName: "Awekn" },
-  twitter: { card: "summary_large_image", title: TITLE, description: "Every rep, on the record. The training log for people who lift." },
+  openGraph: { title: TITLE, description: META_DESCRIPTION, type: "website", url: SITE, siteName: "Awekn" },
+  twitter: { card: "summary_large_image", title: TITLE, description: `${HEADLINE}. ${COMPANION}` },
   // Safari's own "Open in the App Store" banner on iPhone (the one Apple allows; no JS)
   itunes: { appId: APP_STORE_ID },
   appleWebApp: { capable: true, title: "Awekn", statusBarStyle: "black-translucent" },
@@ -48,39 +40,62 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050506",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
-// JSON-LD: a SoftwareApplication so the listing can rich-snippet in search.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Awekn",
-  applicationCategory: "HealthApplication",
-  operatingSystem: "iOS",
-  description: DESCRIPTION,
-  url: SITE,
-  downloadUrl: APP_STORE,
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-    description: "Free to download.",
+// JSON-LD (PLAN 9.2): the app, the organisation and the site. No rating until real ratings exist.
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Awekn",
+    applicationCategory: "HealthApplication",
+    operatingSystem: "iOS",
+    description: META_DESCRIPTION,
+    url: SITE,
+    downloadUrl: APP_STORE,
+    offers: [
+      { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free to download and log." },
+      { "@type": "Offer", price: "7.99", priceCurrency: "USD", description: "Awekn Pro, monthly." },
+      { "@type": "Offer", price: "39.99", priceCurrency: "USD", description: "Awekn Pro, yearly." },
+    ],
+    publisher: { "@type": "Organization", name: "Awekn", url: SITE },
   },
-  publisher: { "@type": "Organization", name: "Awekn", url: SITE },
-};
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Awekn",
+    url: SITE,
+    logo: `${SITE}/brand/awekn-mark.svg`,
+    sameAs: [INSTAGRAM],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Awekn",
+    url: SITE,
+  },
+];
+
+// marks the page as scripted before first paint, so headings can start out of focus (never without JS)
+const JS_FLAG = "document.documentElement.classList.add('js')";
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${hanken.variable} ${lexend.variable}`}>
+    <html lang="en" className={hanken.variable} suppressHydrationWarning>
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body>
         {/* forwards a password-recovery link that lands on any path to /reset-password: keep global */}
         <RecoveryRedirect />
         {children}
+        <RevealObserver />
         <Analytics />
         <SpeedInsights />
       </body>

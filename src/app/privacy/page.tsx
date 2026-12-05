@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
+import { PageShell } from "../v4/ui/PageShell";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy . awekn",
+  title: "Privacy Policy",
   description: "Privacy Policy for awekn. How we collect, use, store, and protect your data.",
 };
 
 export default function PrivacyPolicy() {
   return (
-    <div className="legal-page">
-      <nav className="nav">
-        <a href="/" className="nav-logo">awekn</a>
-        <div className="nav-links">
-          <a href="/">Home</a>
-          <a href="https://app.awekn.com/sign-in">Log in</a>
-        </div>
-      </nav>
+    <PageShell closing={false}>
 
       <div className="legal-container">
         <a href="/" className="legal-back">&larr; Back to home</a>
@@ -161,9 +155,6 @@ export default function PrivacyPolicy() {
         </div>
       </div>
 
-      <footer className="legal-footer">
-        <p>&copy; {new Date().getFullYear()} awekn by Venex Labs. All rights reserved.</p>
-      </footer>
-    </div>
+    </PageShell>
   );
 }
