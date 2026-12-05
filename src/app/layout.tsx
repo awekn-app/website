@@ -3,6 +3,7 @@ import { Hanken_Grotesk, Lexend } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import RecoveryRedirect from "./components/RecoveryRedirect";
+import ProductAnalytics from "./components/ProductAnalytics";
 import { SITE, APP_STORE, APP_STORE_ID } from "./lib/links";
 import "./globals.css";
 
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <RecoveryRedirect />
         {children}
         <Analytics />
+        <ProductAnalytics />
         <SpeedInsights />
       </body>
     </html>
