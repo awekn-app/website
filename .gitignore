@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# v4 raw app recordings (local only)
+/docs/v4/raw-video/

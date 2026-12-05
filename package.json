@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "arc:precompute": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/arc-precompute.mjs",
-    "arc:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/arc-precompute.mjs --check"
+    "arc:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/arc-precompute.mjs --check",
+    "media:check": "node scripts/video/check.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
