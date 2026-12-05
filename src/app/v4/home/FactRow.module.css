@@ -1,0 +1,36 @@
+/* The fact row (PLAN 3.2): Mobbin's logo wall with facts instead of logos. Each slot holds both
+   groups in one grid cell (no layout shift); the visible one blurs out, the next comes into focus,
+   left to right, 60 ms apart. */
+.wrap { padding-block: 48px 24px; }
+@media (min-width: 768px) { .wrap { padding-block: 72px 40px; } }
+.row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+@media (min-width: 900px) {
+  .row { flex-direction: row; justify-content: center; gap: 56px; }
+}
+.slot { display: grid; }
+.fact {
+  grid-area: 1 / 1;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+  transition:
+    opacity 400ms var(--ease-reveal) var(--in-delay, 0ms),
+    filter 400ms var(--ease-reveal) var(--in-delay, 0ms);
+}
+.fact[data-on="false"] {
+  opacity: 0;
+  filter: blur(6px);
+  transition:
+    opacity 200ms var(--ease-micro) var(--out-delay, 0ms),
+    filter 200ms var(--ease-micro) var(--out-delay, 0ms);
+}

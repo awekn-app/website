@@ -1,225 +1,151 @@
-/* ══════════════════════════════════════════════════════════════════
-   awekn.com, re-cast in the final brand 2026-09-28 (docs/BRAND_REVAMP_PLAN_2026-09-28.md).
-   The A mark and the Awekn wordmark are brushed chrome on black, so the site is too: a deep void,
-   graphite surfaces, chrome for the brand and the primary action, and WHITE LIGHT as the one lit
-   mark outside the app, and the app's own orange (--heat) wherever the app is shown. Completion green
-   stays (a finished set).
-   Lexend for display (the open face closest to the wordmark's letters), Hanken Grotesk for reading
-   (the app's face). Sentence case, tabular numerals, no em-dashes, no emojis.
-   ══════════════════════════════════════════════════════════════════ */
+/* ==================================================================
+   awekn.com v4 (docs/v4/PLAN.md). Tokens and the type scale live in v4/ui/tokens.css; this file is
+   the reset, the browser surfaces and the legal pages' reading styles.
+   No em dashes, no emoji, no green, no sheen.
+   ================================================================== */
+@import "./v4/ui/tokens.css";
 
-:root {
-  /* ground */
-  --void: #050506;
-  --bg: #050506;
-  --surface: #101012;
-  --surface-top: #18181B;
-  --well: #0A0A0B;
-  --rim: rgba(255, 255, 255, 0.08);
-  --rim-strong: rgba(255, 255, 255, 0.15);
-  --glass: rgba(255, 255, 255, 0.06);
-  --hairline: rgba(255, 255, 255, 0.07);
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* ink */
-  --text: #F5F5F7;
-  --text-2: #C7C8CD;
-  --text-3: #A1A2A8;
-  --text-4: #8E8F96;
-  --text-5: #6E6F76;
-  --silver: #E9EAF0;
-  --white: #FFFFFF;
-
-  /* chrome: the brand's metal. A polished face (bright top left, a cool dark band, a bright return)
-     for the mark, the wordmark and the primary action; a softer one for type; a rim for edges. */
-  --chrome: linear-gradient(158deg, #FFFFFF 0%, #E4E6EA 18%, #F7F8FA 34%, #B4B7BF 54%, #DADCE1 70%, #9DA0A8 86%, #D5D7DC 100%);
-  /* periodic per line (it tiles every 1lh): starts where it ends, so a descender that spills into the
-     next band is never a bright cut */
-  --chrome-type: linear-gradient(180deg, #B4B7BF 0%, #FFFFFF 14%, #F3F4F6 42%, #D2D4DA 76%, #B4B7BF 100%);
-  --chrome-rim: linear-gradient(160deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06) 42%, rgba(255, 255, 255, 0.16) 100%);
-  --chrome-ink: #050506;
-
-  /* the one lit mark (white light), and the completion green (a completed set only) */
-  --lit: #FFFFFF;
-  --lit-glow: rgba(255, 255, 255, 0.2);
-  --done: #30D158;
-  /* THE HEAT (docs/SHOWCASE_POLISH_PLAN_2026-09-28.md): the app's own orange. Chrome is the brand's
-     frame; inside the app (the phones, the live rooms) the heat is orange exactly as in the app, and
-     outside it only where effort happens (the forge's glow, a record, a live dot, one lit word). */
-  --heat: #FF5712;
-  --heat-hot: #FF7A3D;
-  --heat-glow: rgba(255, 87, 18, 0.24);
-  --ember: var(--heat);
-  --ember-glow: var(--heat-glow);
-
-  /* legacy names the legal pages read */
-  --text-dim: var(--text-4);
-  --text-faint: var(--text-5);
-  --champagne: var(--silver);
-  --max-reading: 760px;
-
-  --max-wide: 1240px;
-  --gutter: 20px;
-  --radius-card: 24px;
-  --radius-pill: 999px;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-emphatic: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-lexend), "Lexend", var(--font-sans);
+html {
+  background: var(--ground);
+  color: var(--text);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  scroll-padding-top: calc(var(--nav-h) + 24px);
 }
-
-@media (min-width: 900px) { :root { --gutter: 48px; } }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-*::selection { background: rgba(255, 255, 255, 0.24); color: #fff; }
-
-html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
 body {
-  /* transparent: html paints the void, so the travelling light (site/Light) can sit under the content */
-  background: transparent;
+  background: var(--ground);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 450;
+  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
   overflow-x: clip;
+  caret-color: #fff;
+  -webkit-tap-highlight-color: transparent;
 }
-html { overflow-x: hidden; overflow-x: clip; }
-a { color: inherit; }
-img, svg, video, canvas { display: block; max-width: 100%; }
+::selection { background: rgba(255, 255, 255, 0.24); color: #fff; }
+a { color: inherit; text-decoration: none; }
+img, svg, video, canvas, picture { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
-.num { font-variant-numeric: tabular-nums; }
-:focus-visible { outline: 2px solid var(--lit); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; line-height: inherit; }
+ul, ol { list-style: none; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
 
-/* display type: Lexend, set tight, lit from above like the wordmark's metal */
-.display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; }
-.chrome-type {
-  background: var(--chrome-type);
-  /* one band of light per line (not one across the block), so a three-line title is lit evenly */
-  background-size: 100% 1lh;
-  background-repeat: repeat-y;
-  /* background-clip:text only paints inside the box: give Lexend's deep descenders (0.23em) room,
-     and take the room back so the layout does not move */
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+/* the skip link: hidden until focused */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  color: var(--ground);
+  font-weight: 600;
+  transform: translateY(-200%);
 }
-
-/* visually hidden, still read aloud */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link:focus-visible { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   Legal pages (privacy, terms, delete account, support): kept from the previous site
-   ══════════════════════════════════════════════════════════════════ */
-/* ══════════════════════════════════════════════════════════════════
-   Nav . floating glass pill with bloom
-   ══════════════════════════════════════════════════════════════════ */
-.nav {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
+/* ==================================================================
+   Legal pages (privacy, terms, support, delete account): content untouched, the shell is v4.
+   The reading styles match v4/ui/Prose.module.css (the article tokens the blog will use).
+   ================================================================== */
+.legal-page {
+  position: relative;
+  z-index: 2;
+  background: var(--ground);
+  border-bottom-left-radius: var(--r-tray);
+  border-bottom-right-radius: var(--r-tray);
+  box-shadow: 0 1px 0 0 var(--hairline);
+}
+.legal-container {
+  max-width: calc(var(--reading) + 2 * var(--pad));
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 72px) var(--pad) var(--section-y);
+}
+.legal-back {
+  display: inline-flex;
   align-items: center;
-  gap: 40px;
-  padding: 10px 10px 10px 22px;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 100px;
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-3);
+  margin-bottom: 24px;
+  transition: color 150ms var(--ease-micro);
 }
-.nav-logo {
-  font-weight: 300;
-  font-size: 16px;
-  letter-spacing: 5px;
-  text-transform: lowercase;
-  color: var(--champagne);
-  text-decoration: none;
-  text-shadow:
-    0 0 24px rgba(233, 234, 240, 0.18),
-    0 0 10px rgba(233, 234, 240, 0.24),
-    0 0 4px rgba(233, 234, 240, 0.36);
-}
-.nav-links { display: flex; gap: 26px; align-items: center; }
-.nav-links a {
-  color: var(--text-dim);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.2px;
-  transition: color 0.22s;
-}
-.nav-links a:hover { color: var(--white); }
-.nav-cta {
-  background: var(--white);
-  color: #000;
-  padding: 8px 18px;
-  border-radius: 100px;
-  font-weight: 500;
-  font-size: 13px;
-  letter-spacing: 0.2px;
-  text-decoration: none;
-  transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
-  box-shadow: 0 0 24px rgba(255, 255, 255, 0.16);
-}
-.nav-cta:hover {
-  transform: scale(1.04);
-  box-shadow: 0 0 32px rgba(255, 255, 255, 0.30);
-}
-
-.legal-page { min-height: 100vh; display: flex; flex-direction: column; }
-.legal-container { max-width: var(--max-reading); margin: 0 auto; padding: 140px 24px 60px; flex: 1; position: relative; z-index: 1; }
-.legal-back { display: inline-block; font-size: 13px; color: var(--text-dim); text-decoration: none; margin-bottom: 32px; transition: color 0.2s; }
-.legal-back:hover { color: var(--white); }
+@media (hover: hover) and (pointer: fine) { .legal-back:hover { color: var(--text); } }
 .legal-title {
-  font-weight: 200;
-  font-size: 42px;
-  letter-spacing: -0.5px;
-  color: var(--white);
-  margin-bottom: 10px;
-  text-shadow:
-    0 0 32px rgba(255, 255, 255, 0.06),
-    0 0 12px rgba(255, 255, 255, 0.12);
+  font-size: 36px;
+  line-height: 38px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-wrap: balance;
+  margin-bottom: 16px;
 }
+@media (min-width: 768px) { .legal-title { font-size: 48px; line-height: 50px; } }
 .legal-updated {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  margin-bottom: 40px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-3);
+  margin-bottom: 56px;
 }
-.legal-content h2 { font-size: 17px; font-weight: 500; color: var(--white); margin-top: 36px; margin-bottom: 12px; }
+.legal-content { font-size: 17px; line-height: 28px; color: var(--text-2); }
+.legal-content h2 {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-top: 56px;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
 .legal-content h2:first-child { margin-top: 0; }
-.legal-content p { font-size: 14.5px; color: var(--text-dim); line-height: 1.78; }
-.legal-content a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.3); }
-.legal-content a:hover { text-decoration-color: var(--white); }
-.legal-footer { padding: 24px; border-top: 1px solid var(--hairline); text-align: center; }
-.legal-footer p { font-size: 11px; color: var(--text-faint); letter-spacing: 0.15px; }
-
-
-/* ══════════════════════════════════════════════════════════════════
-   Legacy nav (legal pages) - mobile
-   ══════════════════════════════════════════════════════════════════ */
-@media (max-width: 640px) {
-  .nav { top: 12px; padding: 8px 8px 8px 18px; gap: 12px; max-width: calc(100vw - 24px); }
-  .nav-links { gap: 14px; }
-  .nav-logo { font-size: 14px; letter-spacing: 4px; }
+.legal-content h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--text); margin: 32px 0 8px; }
+.legal-content p { font-size: 17px; line-height: 28px; color: var(--text-2); text-wrap: pretty; }
+.legal-content p + p { margin-top: 16px; }
+.legal-content ul, .legal-content ol { margin: 16px 0; padding-left: 20px; list-style: disc; }
+.legal-content ol { list-style: decimal; }
+.legal-content li { margin: 8px 0; padding-left: 4px; }
+.legal-content li::marker { color: var(--text-4); }
+.legal-content strong, .legal-content b { color: var(--text); font-weight: 600; }
+.legal-content code { font-size: 0.9em; background: var(--tray-2); padding: 1px 6px; border-radius: 6px; }
+.legal-content a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  transition: text-decoration-color 150ms var(--ease-micro);
 }
-@media (max-width: 560px) {
-  .legal-container { padding: 120px 20px 56px; }
-}
+@media (hover: hover) and (pointer: fine) { .legal-content a:hover { text-decoration-color: var(--text); } }
+.legal-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; line-height: 22px; }
+.legal-content th, .legal-content td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.legal-content th { color: var(--text); font-weight: 600; }

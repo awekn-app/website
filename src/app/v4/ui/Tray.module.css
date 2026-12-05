@@ -1,0 +1,13 @@
+/* Trays (PLAN 5.3): the flat graphite surfaces that hold the footage. Solid, so video edges stay clean. */
+.tray {
+  position: relative;
+  background: var(--tray);
+  border-radius: var(--r-tray);
+  overflow: hidden;
+  isolation: isolate;
+}
+.card { border-radius: var(--r-card); }
+.raised { background: var(--card); }
+.outline { background: transparent; box-shadow: inset 0 0 0 1px var(--hairline); }
+.hairline { box-shadow: inset 0 0 0 1px var(--hairline); }
+.padded { padding: var(--card-pad); }

@@ -1,0 +1,15 @@
+/* The closing sheet (PLAN 3.14): the end of the black page, centred, before the curtain lifts. */
+.closing {
+  min-height: clamp(560px, 80vh, 800px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: var(--section-y);
+}
+@media (min-width: 768px) { .closing { min-height: clamp(640px, 80vh, 800px); } }
+.inner { display: flex; flex-direction: column; align-items: center; }
+.title { max-width: 14ch; }
+@media (min-width: 768px) { .title { max-width: 16ch; } }
+.line { margin-top: 20px; }
+.actions { margin-top: 40px; }

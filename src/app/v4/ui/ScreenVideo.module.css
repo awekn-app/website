@@ -1,0 +1,78 @@
+/* ScreenVideo (PLAN 3.1, 6.3, 8): a true-proportion screen (no hardware frame) that plays a muted
+   loop from the real app. The box always has its aspect ratio (CLS 0). */
+.root {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--card);
+  isolation: isolate;
+}
+.phone { border-radius: 12.22% / 5.65%; }
+.desktop { border-radius: 12px; }
+.none { border-radius: 0; }
+/* the screen's own hairline, drawn over the picture so it reads on black */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  pointer-events: none;
+  z-index: 2;
+}
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.clip { transition: opacity 300ms var(--ease-micro); }
+.clip[data-active="false"] { opacity: 0; }
+
+/* the pause / play key (WCAG 2.2.2): 32 px, bottom right; on hover, focus, always on touch */
+.key {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  opacity: 0;
+  transition: opacity 150ms var(--ease-micro), background-color 150ms var(--ease-micro), transform 160ms var(--ease-out);
+}
+.key::before {
+  /* a 44 px hit area on touch without a bigger key */
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.key:active { transform: scale(0.94); }
+.key svg { width: 12px; height: 12px; }
+.root:hover .key,
+.key:focus-visible,
+.root[data-manual="true"] .key { opacity: 1; }
+@media (hover: none) { .key { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) { .key:hover { background: rgba(28, 28, 31, 0.9); } }
+/* larger, centred play key when nothing plays by itself (reduced motion) and the clip is still */
+.root[data-manual="true"][data-playing="false"] .key {
+  right: 50%;
+  bottom: 50%;
+  transform: translate(50%, 50%);
+  width: 48px;
+  height: 48px;
+}
+.root[data-manual="true"][data-playing="false"] .key svg { width: 16px; height: 16px; }
