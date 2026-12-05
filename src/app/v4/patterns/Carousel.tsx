@@ -1,0 +1,88 @@
+"use client";
+// A calm carousel (PLAN.md 3.8): native scroll-snap, two round arrow keys, no autoplay. The centred slide
+// plays its clip; the others hold their posters. Keyboard: the track is focusable and takes Left / Right.
+
+import { useEffect, useRef, useState } from "react";
+import { ScreenVideo, isCalm, type MediaId } from "../home/sections/ui";
+import s from "./patterns.module.css";
+
+export type Slide = { id: MediaId; caption: string };
+
+export function Carousel({ slides, label }: { slides: Slide[]; label: string }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const mid = el.scrollLeft + el.clientWidth / 2;
+      let best = 0;
+      let bestD = Infinity;
+      Array.from(el.children).forEach((c, i) => {
+        const n = c as HTMLElement;
+        const d = Math.abs(n.offsetLeft + n.offsetWidth / 2 - mid);
+        if (d < bestD) {
+          bestD = d;
+          best = i;
+        }
+      });
+      setIndex(best);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(read); };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const go = (i: number) => {
+    const el = track.current;
+    const n = el?.children[i] as HTMLElement | undefined;
+    if (!el || !n) return;
+    const left = n.offsetLeft + n.offsetWidth / 2 - el.clientWidth / 2;
+    el.scrollTo({ left, behavior: isCalm() ? "auto" : "smooth" });
+  };
+
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(Math.min(index + 1, slides.length - 1)); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(Math.max(index - 1, 0)); }
+  };
+
+  return (
+    <div className={s.carousel} role="region" aria-roledescription="carousel" aria-label={label}>
+      <div ref={track} className={s.carouselTrack} tabIndex={0} onKeyDown={onKey}>
+        {slides.map((sl, i) => (
+          <figure
+            key={sl.id}
+            className={s.carouselSlide}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${slides.length}`}
+            data-active={i === index}
+          >
+            <div className={s.phoneTray}>
+              <ScreenVideo id={sl.id} play={i === index} />
+            </div>
+            <figcaption className={s.carouselCaption}>{sl.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className={s.carouselKeys}>
+        <button type="button" className={s.carouselKey} onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <button type="button" className={s.carouselKey} onClick={() => go(index + 1)} disabled={index === slides.length - 1} aria-label="Next">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+}
