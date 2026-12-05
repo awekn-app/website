@@ -2,6 +2,9 @@ import { Hero } from "./v4/home/Hero";
 import { FactRow } from "./v4/home/FactRow";
 import { HomeSections } from "./v4/home/sections";
 import { PageShell } from "./v4/ui/PageShell";
+import { SITE } from "./lib/links";
+
+export const metadata = { alternates: { canonical: SITE } };
 
 /**
  * awekn.com v4 (docs/v4/PLAN.md): Mobbin's page translated to Awekn's black, Hevy's message order,

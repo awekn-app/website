@@ -7,7 +7,8 @@
 export function Footnote({ n, label }: { n: number; label?: string }) {
   return (
     <sup className="v4-fn">
-      <a href={`/science#ref-${n}`} aria-label={label ?? `Source ${n}`}>
+      {/* the name starts with the visible numeral (label in name): "Source 1, the RTS RPE chart" */}
+      <a href={`/science#ref-${n}`} aria-label={label ? `Source ${n}, ${label}` : `Source ${n}`}>
         {n}
       </a>
     </sup>

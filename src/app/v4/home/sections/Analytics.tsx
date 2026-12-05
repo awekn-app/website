@@ -1,4 +1,4 @@
-// 3.8 Analytics: a calm carousel of four clips, then an open loop only the app can close.
+// 3.8 Analytics: a calm carousel of four clips on the content edge, then an open loop only the app can close.
 import { Carousel, type Slide } from "../../patterns/Carousel";
 import { Head } from "./Head";
 import { ZenoMark } from "./ZenoMark";
@@ -17,15 +17,17 @@ export function Analytics() {
     <section className={t.section} id="analytics" aria-labelledby="analytics-h">
       <div className={t.frame}>
         <div className={t.content}>
-          <Head id="analytics-h" align="center" className={t.headGap} title="What your logging turns into." />
+          <Head id="analytics-h" className={t.headGap} title="What your logging turns into." />
         </div>
       </div>
       <Carousel slides={SLIDES} label="Analytics in the app" />
       <div className={t.frame}>
-        <p className={s.openLoop}>
-          <ZenoMark size={20} />
-          <span>Ask Zeno what it noticed about your last 4 weeks.</span>
-        </p>
+        <div className={t.content}>
+          <p className={s.openLoop}>
+            <ZenoMark size={20} />
+            <span>Ask Zeno what it noticed about your last 4 weeks.</span>
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -1,16 +1,17 @@
 "use client";
-// A fanned stack of three run stills (the first three recorded of the ids asked for) (PLAN.md 3.9) that drifts up to 24 px against the scroll: transform only,
-// one rAF per frame at most, passive listener, and nothing at all when motion is calm.
+// A fanned stack of three real run stills (PLAN.md 3.9) that drifts up to 24 px against the scroll: transform only,
+// one rAF per frame at most, passive listener, and nothing at all when motion is calm. The stills are cut from the
+// raw captures by scripts/video/still.sh, so the two stacks show six different run screens.
 
 import { useEffect, useRef } from "react";
-import { MEDIA, type MediaId } from "../../media.generated";
-import { shownList } from "../../ui/clips";
 import { useCalm } from "../../ui/motion";
 import s from "./sections.module.css";
 
 const DRIFT = 24;
 
-export function FannedStack({ ids, direction, className }: { ids: MediaId[]; direction: 1 | -1; className?: string }) {
+export type RunStill = { src: string; label: string };
+
+export function FannedStack({ stills, direction, className }: { stills: RunStill[]; direction: 1 | -1; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const calm = useCalm();
 
@@ -42,14 +43,12 @@ export function FannedStack({ ids, direction, className }: { ids: MediaId[]; dir
 
   return (
     <div ref={ref} className={[s.stack, className].filter(Boolean).join(" ")} aria-hidden="true">
-      {shownList(ids, 3).map((id) => {
-        const m = MEDIA[id];
-        return (
-          <figure key={id} className={s.stackCard}>
-            <img src={m.poster360} alt="" loading="lazy" decoding="async" width={360} height={Math.round((360 * m.h) / m.w)} />
-          </figure>
-        );
-      })}
+      {stills.slice(0, 3).map((st) => (
+        <figure key={st.src} className={s.stackCard}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={st.src} alt="" loading="lazy" decoding="async" width={360} height={783} />
+        </figure>
+      ))}
     </div>
   );
 }

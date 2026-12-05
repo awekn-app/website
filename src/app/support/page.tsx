@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { SUPPORT_EMAIL } from "../lib/links";
 import { PageShell } from "../v4/ui/PageShell";
+import { pageMeta } from "../v4/pages/kit/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Support",
-  description: "Help with Awekn: your account, subscription, syncing, Apple Health, and how to reach the founder.",
-  alternates: { canonical: "https://awekn.com/support" },
-};
+  description: "Help with Awekn: your account, subscription, syncing, Apple Health, and how to reach us.",
+  path: "/support",
+});
 
 // Apple asks every app for a Support URL: this is it. Answers first, then a real person.
 export default function Support() {

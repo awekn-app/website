@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * THE VIDEO DIRECTOR (PLAN 6.2 and 6.3): one IntersectionObserver for the whole page. It plays at
- * most two videos at once, the most visible ones, starts a clip when 35% of it is in view, pauses it
+ * THE VIDEO DIRECTOR (PLAN 6.2 and 6.3): one IntersectionObserver for the whole page. It plays the
+ * most visible clips, up to a budget set by the screen (maxPlaying), starts a clip when 35% of it is in view, pauses it
  * below 10%, and pauses everything while the tab is hidden. Under reduced motion, Save-Data or a 2g
  * connection nothing plays by itself: the visitor can still press a tray's play key.
  *
@@ -21,7 +21,17 @@ export type DirectedPlayer = {
   priority: boolean;
 };
 
-const MAX_PLAYING = 2;
+/**
+ * How many clips may play at once. A phone gets two (battery, one decoder's worth of heat); a tablet three;
+ * a desktop six, so a grid of living cards (Mobbin's six, our "Everything else") is alive end to end instead
+ * of four frozen posters. Every clip is a short 720 px loop under 1.5 MB that loads only when it is chosen.
+ */
+function maxPlaying(): number {
+  const w = window.innerWidth;
+  if (w >= 1024) return 6;
+  if (w >= 768) return 3;
+  return 2;
+}
 const START = 0.35;
 const STOP = 0.1;
 
@@ -55,7 +65,7 @@ function decide() {
   });
   // a clip the visitor asked for comes first, then the most visible
   eligible.sort((a, b) => Number(b.userPlayed) - Number(a.userPlayed) || (ratios.get(b.el) ?? 0) - (ratios.get(a.el) ?? 0));
-  const chosen = new Set(eligible.slice(0, MAX_PLAYING));
+  const chosen = new Set(eligible.slice(0, maxPlaying()));
   players.forEach((p) => {
     if (chosen.has(p)) {
       if (!p.isPlaying()) p.play();

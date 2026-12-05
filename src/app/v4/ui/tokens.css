@@ -159,8 +159,9 @@
    Hidden only when JS runs (html.js), and never under reduced motion.
    ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
+  /* from 0, not a faint .15: a half-visible heading is text with no contrast to a checker or a reader */
   html.js [data-reveal="heading"]:not([data-in]) {
-    opacity: 0.15;
+    opacity: 0;
     filter: blur(8px);
     transform: translateY(0.25em);
   }
@@ -202,11 +203,18 @@
   letter-spacing: 0;
   font-variant-numeric: lining-nums;
 }
+/* a 24 px target (WCAG 2.5.8) around a 0.6em numeral; the negative margins keep the line box as it was */
 .v4-fn a {
+  display: inline-block;
+  min-width: 24px;
+  min-height: 24px;
+  line-height: 24px;
+  margin: -9px -7px;
+  text-align: center;
+  vertical-align: middle;
   color: var(--text-3);
   text-decoration: none;
-  padding: 0 0.15em;
-  border-radius: 4px;
+  border-radius: 6px;
   transition: color 150ms var(--ease-micro);
 }
 @media (hover: hover) and (pointer: fine) { .v4-fn a:hover { color: var(--text); } }

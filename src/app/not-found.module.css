@@ -1,0 +1,4 @@
+.wrap { padding: calc(var(--hero-top) + 40px) 0 var(--section-y); min-height: 70vh; }
+.copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.copy > p { max-width: 560px; }
+.code { font-variant-numeric: tabular-nums; }

@@ -1,5 +1,6 @@
-/* The nav (PLAN 3.0): transparent on black before scroll; after 8 px a floating layer (the one place
-   blur is allowed) with a 1 px hairline. The heat pill appears only when no other heat is on screen. */
+/* The nav (PLAN 3.0): transparent on black before scroll; after 8 px solid black with a 1 px hairline. No glass:
+   a blurred layer smeared the orange key and the orange in the footage into a glow as they scrolled under it
+   (the glow law). The heat pill appears only when no other heat is on screen. */
 .header {
   position: fixed;
   inset: 0 0 auto 0;
@@ -10,9 +11,7 @@
   transition: background-color 200ms var(--ease-micro), box-shadow 200ms var(--ease-micro);
 }
 .header[data-scrolled="true"] {
-  background: rgba(0, 0, 0, 0.82);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  background: var(--ground);
   box-shadow: 0 1px 0 0 var(--hairline);
 }
 .bar {
@@ -58,36 +57,29 @@
 .login { display: none; }
 @media (min-width: 900px) { .login { display: inline-flex; } }
 
-/* the heat pill: its room opens and it slides in from the right, coming into focus (Mobbin's nav CTA) */
+/* the heat pill keeps its room at all times (nothing reflows, no layout shift): it fades and slides in with
+   transform and opacity only, and on desktop "Log in" stands in the pill's place while it is hidden, moved
+   across by transform (--pill-shift, measured in Nav.tsx). */
 .pill {
-  display: grid;
-  grid-template-columns: 1fr;
   margin-left: 4px;
-  transition:
-    grid-template-columns 260ms var(--ease-slot),
-    margin 260ms var(--ease-slot),
-    opacity 260ms var(--ease-slot),
-    transform 260ms var(--ease-slot),
-    filter 260ms var(--ease-slot),
-    visibility 0s linear 0s;
+  display: flex;
+  transition: opacity 260ms var(--ease-slot), transform 260ms var(--ease-slot), visibility 0s linear 0s;
 }
-.pill > * { min-width: 0; }
-.pillInner { overflow: hidden; padding: 4px; margin: -4px; display: flex; }
+.pillInner { display: flex; }
 .pill[data-show="false"] {
-  grid-template-columns: 0fr;
-  margin-left: -8px;
   opacity: 0;
   transform: translateX(10px);
-  filter: blur(4px);
   visibility: hidden;
   pointer-events: none;
-  transition:
-    grid-template-columns 200ms var(--ease-micro),
-    margin 200ms var(--ease-micro),
-    opacity 160ms var(--ease-micro),
-    transform 160ms var(--ease-micro),
-    filter 160ms var(--ease-micro),
-    visibility 0s linear 200ms;
+  transition: opacity 160ms var(--ease-micro), transform 160ms var(--ease-micro), visibility 0s linear 160ms;
+}
+.login { transition: color 150ms var(--ease-micro), transform 260ms var(--ease-slot); }
+@media (min-width: 900px) {
+  .right[data-pill="false"] .login { transform: translateX(var(--pill-shift, 0px)); transition-duration: 200ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill, .pill[data-show="false"], .login { transition: none; }
+  .pill[data-show="false"] { transform: none; }
 }
 .long { display: none; }
 /* mobile: a compact pill beside the menu key; desktop: the full 44 px key */

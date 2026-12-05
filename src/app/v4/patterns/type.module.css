@@ -6,23 +6,33 @@
 /* ── frame ──────────────────────────────────────────────────────────── */
 .section { padding: var(--section-y) 0; }
 
-.frame { width: 100%; max-width: var(--frame); margin: 0 auto; padding: 0 var(--pad); }
+.frame { width: 100%; max-width: var(--frame); margin-inline: auto; padding-inline: var(--pad); }
 
 /* 12 of 16 columns at lg (1045 px at 1440), the full frame below */
-.content { width: 100%; margin: 0 auto; }
+/* margin-inline only: a module pairing .content with its own margin-top (a tray, a row of keys) keeps it */
+.content { width: 100%; margin-inline: auto; }
 @media (min-width: 1200px) { .content { width: calc((100% - 15 * var(--gutter)) / 16 * 12 + 11 * var(--gutter)); } }
 
-/* a 12-column grid inside .content */
+/* a 12-column grid inside .content. Below 768 px it is one column, a stack, for every user of it: a module that
+   composes .grid12 with its own `display: flex` loses to this file (same specificity, loaded later), so the
+   phone layout is decided here, once, and the 2-column split can never survive onto a phone. */
 .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+@media (max-width: 767px) {
+  .grid12 { display: flex; flex-direction: column; align-items: stretch; }
+}
 
-.reading { width: 100%; max-width: var(--reading); margin: 0 auto; }
+.reading { width: 100%; max-width: var(--reading); margin-inline: auto; }
 
 .headGap { margin-bottom: var(--head-gap); }
 
 .center { text-align: center; }
 
 /* ── type ───────────────────────────────────────────────────────────── */
-.h2, .h3, .close, .title { margin: 0; text-wrap: balance; color: var(--text); }
+/* margins are reset at zero specificity, so a module that pairs a type class with its own spacing class
+   (`${t.caption} ${s.promptCaption}`) always gets its margin, whichever stylesheet loads last */
+:where(.h2, .h3, .close, .title, .lead, .body, .caption, .fine) { margin: 0; }
+
+.h2, .h3, .close, .title { text-wrap: balance; color: var(--text); }
 
 .close { font-size: 60px; line-height: 60px; font-weight: 650; letter-spacing: -.025em; }
 @media (max-width: 1199px) { .close { font-size: 48px; line-height: 50px; } }
@@ -39,7 +49,6 @@
 .title { font-size: 20px; line-height: 26px; font-weight: 600; }
 
 .lead {
-  margin: 0;
   font-size: 20px;
   line-height: 28px;
   font-weight: 440;
@@ -48,9 +57,9 @@
 }
 @media (max-width: 767px) { .lead { font-size: 18px; line-height: 26px; } }
 
-.body { margin: 0; font-size: 16px; line-height: 24px; font-weight: 450; letter-spacing: .01em; color: var(--text-2); text-wrap: pretty; }
-.caption { margin: 0; font-size: 14px; line-height: 20px; font-weight: 460; letter-spacing: .01em; color: var(--text-3); text-wrap: pretty; }
-.fine { margin: 0; font-size: 12px; line-height: 16px; font-weight: 460; letter-spacing: .015em; color: var(--text-3); }
+.body { font-size: 16px; line-height: 24px; font-weight: 450; letter-spacing: .01em; color: var(--text-2); text-wrap: pretty; }
+.caption { font-size: 14px; line-height: 20px; font-weight: 460; letter-spacing: .01em; color: var(--text-3); text-wrap: pretty; }
+.fine { font-size: 12px; line-height: 16px; font-weight: 460; letter-spacing: .015em; color: var(--text-3); }
 
 .second { color: var(--text-3); }
 
@@ -62,6 +71,8 @@
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .link {
+  /* 4 px above and below: an inline link's box reaches 24 px+ (WCAG 2.5.8) without moving the line */
+  padding-block: 4px;
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: var(--hairline-strong);

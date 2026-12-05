@@ -1,13 +1,13 @@
-// The home page below the hero and the fact row (PLAN.md 3.3 to 3.13, and the dormant 3.15), in priority
-// order: Zeno's hook, the tracker, Zeno, the plans, the other trackers, analytics, runners, switching, trust,
-// pricing, questions. page.tsx renders <HomeSections /> between FactRow and Closing.
-import { Statement } from "./Statement";
+// The home page below the hero and the fact row (PLAN.md 3.4 to 3.13), in the order a lifter wants it: the
+// tracker, Zeno (one section), what the logging turns into, runs (the Strava crowd, second audience), the plans,
+// the other trackers, switching, trust, pricing, questions. page.tsx renders <HomeSections /> between FactRow
+// and Closing.
 import { Tracker } from "./Tracker";
 import { Zeno } from "./Zeno";
-import { Plans } from "./Plans";
-import { Library } from "./Library";
 import { Analytics } from "./Analytics";
 import { Runners } from "./Runners";
+import { Plans } from "./Plans";
+import { Library } from "./Library";
 import { Switch } from "./Switch";
 import { Trust } from "./Trust";
 import { Proof } from "./Proof";
@@ -18,13 +18,12 @@ import s from "./sections.module.css";
 export function HomeSections() {
   return (
     <div className={s.root}>
-      <Statement />
       <Tracker />
       <Zeno />
-      <Plans />
-      <Library />
       <Analytics />
       <Runners />
+      <Plans />
+      <Library />
       <Switch />
       <Trust />
       <Proof />

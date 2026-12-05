@@ -21,6 +21,24 @@ export function Nav() {
   const [heatInView, setHeatInView] = useState(true);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const rightRef = useRef<HTMLDivElement>(null);
+
+  // how far "Log in" moves right to stand in the hidden pill's place (its width plus the gap), kept current
+  useEffect(() => {
+    const pill = pillRef.current;
+    const right = rightRef.current;
+    if (!pill || !right) return;
+    const measure = () => {
+      const gap = parseFloat(getComputedStyle(right).columnGap) || 0;
+      const ml = parseFloat(getComputedStyle(pill).marginLeft) || 0;
+      right.style.setProperty("--pill-shift", `${pill.offsetWidth + gap + ml}px`);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(pill);
+    return () => ro.disconnect();
+  }, []);
 
   // the scrolled state: a hairline and the floating layer after 8 px
   useEffect(() => {
@@ -118,11 +136,11 @@ export function Nav() {
               </Link>
             ))}
           </nav>
-          <div className={styles.right}>
+          <div ref={rightRef} className={styles.right} data-pill={heatInView ? "false" : "true"}>
             <a href={LOGIN} className={`${styles.link} ${styles.login}`}>
               Log in
             </a>
-            <div className={styles.pill} data-show={heatInView ? "false" : "true"} inert={heatInView}>
+            <div ref={pillRef} className={styles.pill} data-show={heatInView ? "false" : "true"} inert={heatInView}>
               <div className={styles.pillInner}>
                 <StoreCTA
                   placement="nav"

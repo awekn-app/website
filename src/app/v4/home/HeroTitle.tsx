@@ -8,8 +8,9 @@ import styles from "./Hero.module.css";
  * The headline with its two living slots (PLAN 3.1, Mobbin's inline icons). After the title settles
  * the slots open between the words (260 ms) and a graphite tile pops into each (440 ms overshoot).
  * Every 3.2 s one slot shows the next feature (tracker, Zeno, runs, food, records), alternating; each
- * tile is a key that shows the next one now. The cycle pauses on hover and focus, off screen and in a
- * hidden tab. Under reduced motion the tiles are simply there and never cycle. Below 768 px the
+ * tile is a key that shows the next one now, and pressing it stops the cycle for good (the visitor has
+ * taken over: WCAG 2.2.2). The cycle also pauses on hover and focus, off screen and in a hidden tab.
+ * The keys keep one name ("Show the next feature"), so nothing a screen reader hears changes by itself. Under reduced motion the tiles are simply there and never cycle. Below 768 px the
  * slots are not drawn (the line breaks badly); the hero shows a static row instead.
  */
 const CYCLE_MS = 3200;
@@ -21,6 +22,7 @@ export function HeroTitle({ text }: { text: string }) {
   const [slots, setSlots] = useState<[number, number]>([0, 1]);
   const turn = useRef(0);
   const paused = useRef(false);
+  const stopped = useRef(false);
   const onScreen = useRef(true);
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -44,7 +46,7 @@ export function HeroTitle({ text }: { text: string }) {
     });
     if (ref.current) io.observe(ref.current);
     const tick = window.setInterval(() => {
-      if (paused.current || !onScreen.current || document.hidden) return;
+      if (stopped.current || paused.current || !onScreen.current || document.hidden) return;
       advance(turn.current as 0 | 1);
       turn.current = turn.current === 0 ? 1 : 0;
     }, CYCLE_MS);
@@ -65,9 +67,12 @@ export function HeroTitle({ text }: { text: string }) {
         <button
           type="button"
           className={styles.tileKey}
-          aria-label={`${f.name}. Show the next feature`}
+          aria-label="Show the next feature"
           tabIndex={open ? 0 : -1}
-          onClick={() => advance(which)}
+          onClick={() => {
+            stopped.current = true;
+            advance(which);
+          }}
         >
           <span key={f.key} className={styles.tile} data-feature={f.key} aria-hidden="true">
             {f.glyph}
@@ -81,7 +86,6 @@ export function HeroTitle({ text }: { text: string }) {
     <h1
       ref={ref}
       className={`t-display ${styles.title}`}
-      data-reveal="heading"
       aria-label={text}
       onPointerEnter={() => (paused.current = true)}
       onPointerLeave={() => (paused.current = false)}

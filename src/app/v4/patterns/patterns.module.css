@@ -58,7 +58,8 @@
 }
 
 @media (max-width: 767px) {
-  .scroller { display: flex; flex-direction: column; }
+  /* .grid12 is already a column stack here (type.module.css); every child takes the full width */
+  .scroller { align-items: stretch; }
   .scrollerCopy { display: contents; }
   .scrollerList { display: none; }
   .scrollerCaption { order: 3; margin-top: 48px; }
@@ -93,16 +94,24 @@
 
 /* ── Carousel ───────────────────────────────────────────────────────── */
 .carousel { position: relative; }
+/* the track runs full bleed, but its first slide sits on the content column's left edge (type.module.css .content:
+   the frame less its padding, 12 of 16 columns at lg), so the row lines up with the heading above it */
 .carouselTrack {
+  --cw: calc(min(100%, var(--frame)) - 2 * var(--pad));
+  --edge: calc((100% - var(--cw)) / 2);
   display: flex;
   gap: 20px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
   scrollbar-width: none;
-  padding: 0 calc(50% - var(--slide-w) / 2);
+  padding: 0 var(--edge) 4px;
   --slide-w: 420px;
   outline: none;
+}
+@media (min-width: 1200px) {
+  .carouselTrack { --cw: calc((min(100%, var(--frame)) - 2 * var(--pad) - 15 * var(--gutter)) / 16 * 12 + 11 * var(--gutter)); }
 }
 .carouselTrack::-webkit-scrollbar { display: none; }
 .carouselTrack:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 24px; }
@@ -110,7 +119,7 @@
 @media (max-width: 767px) { .carouselTrack { --slide-w: min(78vw, 320px); gap: 12px; } }
 .carouselSlide {
   flex: 0 0 var(--slide-w);
-  scroll-snap-align: center;
+  scroll-snap-align: start;
   margin: 0;
 }
 .carouselSlide .phoneTray { aspect-ratio: 420 / 520; }
@@ -122,12 +131,12 @@
   font-weight: 450;
   letter-spacing: .01em;
   color: var(--text-3);
-  text-align: center;
-  text-wrap: balance;
+  text-align: left;
+  text-wrap: pretty;
   transition: color 300ms var(--ease-out);
 }
 .carouselSlide[data-active="true"] .carouselCaption { color: var(--text); }
-.carouselKeys { display: flex; justify-content: center; gap: 12px; margin-top: 40px; }
+.carouselKeys { display: flex; gap: 12px; margin-top: 40px; }
 .carouselKey {
   width: 44px;
   height: 44px;
@@ -184,41 +193,16 @@
 @media (max-width: 767px) { .prompts { grid-template-columns: 1fr; gap: 12px; } }
 .prompt {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  min-height: 184px;
+  align-items: flex-start;
+  min-height: 132px;
   padding: 24px;
   border-radius: 24px;
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
-@media (max-width: 767px) { .prompt { min-height: 0; gap: 24px; } }
-.promptText { margin: 0; font-size: 16px; line-height: 24px; font-weight: 450; letter-spacing: .01em; color: var(--text); text-wrap: pretty; }
-.copyKey {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px 0 10px;
-  border-radius: 8px;
-  border: 0;
-  box-shadow: inset 0 0 0 1px var(--hairline-strong);
-  background: transparent;
-  color: var(--text-2);
-  font: inherit;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  letter-spacing: .01em;
-  cursor: pointer;
-  position: relative;
-  transition: color 150ms var(--ease-micro), background-color 150ms var(--ease-micro);
-}
-.copyKey::before { content: ""; position: absolute; inset: -6px; }
-@media (hover: hover) and (pointer: fine) { .copyKey:hover { color: var(--text); background: var(--tray-2); } }
-.copyKey:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.copyKey[data-copied="true"] { color: var(--text); }
+@media (max-width: 767px) { .prompt { min-height: 0; } }
+.promptText { margin: 0; font-size: 18px; line-height: 26px; font-weight: 500; letter-spacing: 0; color: var(--text); text-wrap: pretty; }
+.promptText::before { content: "\201C"; }
+.promptText::after { content: "\201D"; }
 
 /* ── FaqList ────────────────────────────────────────────────────────── */
 .faq { display: flex; flex-direction: column; gap: 8px; }
@@ -250,8 +234,14 @@
   color: var(--text);
 }
 .faqQ::-webkit-details-marker { display: none; }
+.faqRow { transition: background-color 150ms var(--ease-micro); }
+@media (hover: hover) and (pointer: fine) {
+  .faqRow:hover { background: var(--tray-2); }
+  .faqRow:hover .faqGlyph { color: var(--text); }
+}
+.faqGlyph { transition: transform 300ms var(--ease-height), color 150ms var(--ease-micro); }
 .faqQ:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.faqGlyph { flex: none; color: var(--text-3); transition: transform 300ms var(--ease-height); }
+.faqGlyph { flex: none; color: var(--text-3); }
 .faqRow[open] .faqGlyph { transform: rotate(45deg); }
 .faqA { margin: 0; padding: 0 24px 22px; font-size: 16px; line-height: 24px; font-weight: 450; letter-spacing: .01em; color: var(--text-2); text-wrap: pretty; max-width: 600px; }
 @media (prefers-reduced-motion: reduce) {

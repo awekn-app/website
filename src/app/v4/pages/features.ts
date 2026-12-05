@@ -3,8 +3,8 @@ import type { QA } from "./kit/Faq";
 import limits from "../../../content/limits.json";
 
 /**
- * Every feature, in the order the site tells them (docs/v4/PLAN.md 4.8 and the founder brief section 4): the tracker
- * and Zeno first, then plans, analytics, food, runs, steps, body, powerlifting, community, import and the web app.
+ * Every feature, in the order the site tells them (the founder brief section 4: gym people first, then runners): the
+ * tracker and Zeno, analytics, runs, plans, food, steps, body, powerlifting, community, import and the web app.
  * Deep pages (4.1) are generated from the `page` entries. Every line here is checked against the app (section 11).
  */
 
@@ -95,15 +95,6 @@ export const FEATURES: Feature[] = [
     hubClip: "V06",
   },
   {
-    slug: "plans",
-    href: "/plans",
-    word: "Plans",
-    tile: "28 plans, every one cited.",
-    hubTitle: "Plans",
-    hubLine: "28 built-in plans from push pull legs to glute focus, each with its references. Apply one in a tap.",
-    hubClip: "V14",
-  },
-  {
     slug: "analytics",
     href: "/features/analytics",
     word: "Analytics",
@@ -141,19 +132,65 @@ export const FEATURES: Feature[] = [
     },
   },
   {
+    slug: "runs",
+    href: "/features/runs",
+    word: "Runs",
+    tile: "Your runs, next to your lifts.",
+    hubTitle: "Runs",
+    hubLine: "Free GPS recording for runs, walks and rides, next to your lifts, so Zeno sees both. Pro adds splits, grade-adjusted pace and route planning.",
+    hubClip: "V16",
+    page: {
+      metaTitle: "Running tracker for lifters",
+      description:
+        "Your runs, next to your lifts: free GPS recording for runs, walks and rides, best efforts, route replay and GPX export in the same app as your training. Pro adds splits, grade-adjusted pace and route planning.",
+      h1: "Your runs, next to your lifts.",
+      line: "Record runs, walks and rides with GPS for free, in the same record as your training. Pro adds splits, grade-adjusted pace and route planning.",
+      clip: "V16",
+      rowsTitle: "Run too? It is all here.",
+      rows: [
+        { title: "Record with GPS.", line: "Runs, walks and rides, with your two chosen stats on the lock screen.", clip: "V16" },
+        { title: "Splits, pace and best efforts.", line: "Your records: longest, fastest and most climb. On Pro, every split and pace adjusted for hills.", clip: "V17" },
+        { title: "Replay the route.", line: "Your run drawn again as a video, ready to share.", clip: "V18" },
+      ],
+      science: {
+        text: "Your week is measured against the World Health Organization's 150 active minutes.",
+        grey: "Hard efforts count double.",
+        ref: 3,
+        refLabel: "the WHO activity guideline",
+      },
+      ask: { lead: "Ask Zeno whether your running is eating into your leg day.", grey: "" },
+      faq: [
+        { q: "Does it record with GPS?", a: "Yes. Runs, walks and rides are recorded with GPS, with splits, pace and elevation." },
+        { q: "Can I export a run?", a: "Yes. Export any recorded route as a GPX file and open it anywhere." },
+        { q: "Which run tools are on Pro?", a: "Recording is free. Grade-adjusted pace, the full splits analysis and route planning are on Pro." },
+        { q: "Does it work with Apple Health?", a: "Yes. Awekn reads your steps and walking and running distance from Apple Health." },
+        { q: "Can I bring my runs from Strava?", a: "Not yet. There is no Strava import today. Runs you record in Awekn export as GPX, which Strava and most running apps open." },
+      ],
+    },
+  },
+  {
+    slug: "plans",
+    href: "/plans",
+    word: "Plans",
+    tile: "28 plans, every one cited.",
+    hubTitle: "Plans",
+    hubLine: "28 built-in plans from push pull legs to glute focus, each with its references. Apply one in a tap.",
+    hubClip: "V14",
+  },
+  {
     slug: "nutrition",
     href: "/features/nutrition",
     word: "Food",
-    tile: "Food from real labels.",
+    tile: "Food data you can trace.",
     hubTitle: "Nutrition",
-    hubLine: "12,452 foods and 1,909 brand products from their labels, searched offline, in the portions people eat.",
+    hubLine: "15,052 foods searched offline, in the portions people eat: 1,912 brand products from their labels, the rest from national nutrient databases.",
     hubClip: "V15",
     page: {
       metaTitle: "Calorie and macro tracker",
       description:
-        "Food from real labels: 12,452 foods and 1,909 brand products searched offline, in human portions, with meal plans, saved meals and Zeno to log for you.",
-      h1: "Food from real labels.",
-      line: "12,452 foods and 1,909 brand products, searched offline, in human portions.",
+        "Food data you can trace: 15,052 foods searched offline, in human portions. Brand products come from their printed labels, the rest from national nutrient databases. With meal plans, saved meals and Zeno to log for you.",
+      h1: "Food data you can trace.",
+      line: "15,052 foods searched offline, in human portions. Brand products come from their labels, the rest from national nutrient databases.",
       clip: "V15",
       rowsTitle: "Log a meal before it goes cold.",
       rows: [
@@ -169,46 +206,10 @@ export const FEATURES: Feature[] = [
       },
       ask: { lead: "Ask Zeno if you are eating enough protein on training days.", grey: "" },
       faq: [
-        { q: "How many foods are there?", a: "12,452 foods and 1,909 brand products, each brand product entered from its label." },
+        { q: "How many foods are there?", a: "15,052. The 1,912 brand products are entered from their printed labels; the rest come from national nutrient databases, such as the USDA's." },
         { q: "Does food search need signal?", a: "No. The food database is on your phone, so search works offline." },
         { q: "Can I plan meals?", a: `Yes. Save meals you eat often and build a meal plan. The free plan includes ${limits.freeCaps.mealPlans} meal plan; Pro raises the limit.` },
         { q: "Does it work out my maintenance calories?", a: "Pro reads your logged food against your weight trend to show the maintenance your body actually runs on." },
-      ],
-    },
-  },
-  {
-    slug: "runs",
-    href: "/features/runs",
-    word: "Runs",
-    tile: "Your runs, next to your lifts.",
-    hubTitle: "Runs",
-    hubLine: "GPS recording with splits, grade-adjusted pace and best efforts. Replay the route as a video. Export GPX.",
-    hubClip: "V16",
-    page: {
-      metaTitle: "Running tracker for lifters",
-      description:
-        "Your runs, next to your lifts: GPS recording with splits, grade-adjusted pace, best efforts, route replay and GPX export, in the same app as your training.",
-      h1: "Your runs, next to your lifts.",
-      line: "GPS recording with splits, grade-adjusted pace, best efforts and route replay.",
-      clip: "V16",
-      rowsTitle: "Run too? It is all here.",
-      rows: [
-        { title: "Record with GPS.", line: "Runs, walks and rides, with your two chosen stats on the lock screen.", clip: "V16" },
-        { title: "Splits, pace and best efforts.", line: "Every split, pace adjusted for hills, and your records: longest, fastest and most climb.", clip: "V17" },
-        { title: "Replay the route.", line: "Your run drawn again as a video, ready to share.", clip: "V18" },
-      ],
-      science: {
-        text: "Your week is measured against the World Health Organization's 150 active minutes.",
-        grey: "Hard efforts count double.",
-        ref: 3,
-        refLabel: "the WHO activity guideline",
-      },
-      ask: { lead: "Ask Zeno whether your running is eating into your leg day.", grey: "" },
-      faq: [
-        { q: "Does it record with GPS?", a: "Yes. Runs, walks and rides are recorded with GPS, with splits, pace and elevation." },
-        { q: "Can I export a run?", a: "Yes. Export any recorded route as a GPX file and open it anywhere." },
-        { q: "Which run tools are on Pro?", a: "Recording is free. Grade-adjusted pace, the full splits analysis and route planning are on Pro." },
-        { q: "Does it work with Apple Health?", a: "Yes. Awekn reads your steps and walking and running distance from Apple Health." },
       ],
     },
   },

@@ -12,15 +12,27 @@ export const CONTACT_EMAIL = "hello@awekn.com";
 
 export const FOOTER_GROUPS = [
   {
-    title: "Product",
+    title: "Features",
     links: [
       { href: "/features/workout-tracker", label: "Workout tracker" },
       { href: "/zeno", label: "Zeno" },
-      { href: "/plans", label: "Plans" },
       { href: "/features/analytics", label: "Analytics" },
-      { href: "/features/nutrition", label: "Food" },
       { href: "/features/runs", label: "Runs" },
+      { href: "/features/nutrition", label: "Food" },
+      { href: "/features/steps", label: "Steps" },
+      { href: "/features/body", label: "Body" },
+      { href: "/features/powerlifting", label: "Powerlifting" },
+      { href: "/features/community", label: "Community" },
+      { href: "/features/import", label: "Import from Hevy" },
+    ],
+  },
+  {
+    title: "Awekn",
+    links: [
+      { href: "/plans", label: "Plans" },
+      { href: "/science", label: "The science" },
       { href: "/pricing", label: "Pricing" },
+      { href: "/download", label: "Download" },
       { href: "/web", label: "Web app" },
     ],
   },
@@ -47,6 +59,7 @@ export const MENU_GROUPS = [
   {
     title: "More",
     links: [
+      { href: "/download", label: "Download" },
       { href: "/support", label: "Support" },
       { href: INSTAGRAM, label: "Instagram" },
     ],

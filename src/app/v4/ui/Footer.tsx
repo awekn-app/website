@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Wordmark } from "./brand/Brand";
 import { FOOTER_GROUPS } from "./nav.data";
+import { HEADLINE } from "./copy";
 import { PlateDrop } from "./PlateDrop";
 import styles from "./Footer.module.css";
 
 /**
  * The footer (PLAN 3.14): sticky under the page so the black sheet lifts off it like a curtain. The
- * wordmark, three columns, the legal line, and the giant Awekn cropped by the bottom edge, whose
+ * wordmark and the headline, four columns, the legal line, and the giant Awekn cropped by the bottom edge, whose
  * letters drop plates when pressed (PlateDrop, CSS only, off under reduced motion).
  */
 export function Footer() {
@@ -16,9 +17,12 @@ export function Footer() {
       <div className="v4-frame">
         <div className="v4-content">
           <div className={styles.top}>
-            <Link href="/" className={styles.brand} aria-label="Awekn, home">
-              <Wordmark tone="current" />
-            </Link>
+            <div className={styles.lockup}>
+              <Link href="/" className={styles.brand} aria-label="Awekn, home">
+                <Wordmark tone="current" />
+              </Link>
+              <p className={styles.tagline}>{HEADLINE}</p>
+            </div>
             <nav aria-label="Footer" className={styles.cols}>
               {FOOTER_GROUPS.map((g) => (
                 <div key={g.title}>

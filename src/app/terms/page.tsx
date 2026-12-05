@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { PageShell } from "../v4/ui/PageShell";
+import { pageMeta } from "../v4/pages/kit/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Terms of Service",
-  description: "Terms of Service for awekn. The rules for using the app, your subscription, and our responsibilities to each other.",
-};
+  description: "Terms of Service for Awekn. The rules for using the app, your subscription, and our responsibilities to each other.",
+  path: "/terms",
+});
 
 export default function TermsOfService() {
   return (
@@ -17,21 +18,21 @@ export default function TermsOfService() {
 
         <div className="legal-content">
           <p>
-            These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the awekn mobile application and awekn.com (together, the &ldquo;Service&rdquo;), operated by Venex Labs. By downloading, installing, or using the Service, you agree to these Terms. If you do not agree, do not use the Service.
+            These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the Awekn mobile application and awekn.com (together, the &ldquo;Service&rdquo;), operated by Venex Labs. By downloading, installing, or using the Service, you agree to these Terms. If you do not agree, do not use the Service.
           </p>
 
-          <h2>1. Who Can Use awekn</h2>
-          <p>You must be at least 13 years old to use awekn, and at least 18 (or the age of majority in your jurisdiction) to purchase a subscription. If you are between 13 and 18, you may use awekn only with the involvement of a parent or guardian. The store age rating is set by Apple and Google based on the features awekn offers (including the optional community, where users can share content and message each other). The age gate here is about legal capacity to enter a contract, not content suitability.</p>
+          <h2>1. Who Can Use Awekn</h2>
+          <p>You must be at least 13 years old to use Awekn, and at least 18 (or the age of majority in your jurisdiction) to purchase a subscription. If you are between 13 and 18, you may use Awekn only with the involvement of a parent or guardian. The store age rating is set by Apple and Google based on the features Awekn offers (including the optional community, where users can share content and message each other). The age gate here is about legal capacity to enter a contract, not content suitability.</p>
 
           <h2>2. Your Account</h2>
-          <p>You need an account to use awekn. You are responsible for the accuracy of the information you provide, for keeping your password and sign-in credentials confidential, and for any activity under your account. Notify us at <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> if you suspect unauthorized use.</p>
-          <p><strong>Username policy.</strong> Your chosen username is unique across awekn. When you delete your account, we retain a reserved record of the lowercased username so another user cannot claim it and impersonate you. If you later return and would like your old username back, email us and we will release it where possible.</p>
+          <p>You need an account to use Awekn. You are responsible for the accuracy of the information you provide, for keeping your password and sign-in credentials confidential, and for any activity under your account. Notify us at <a href="mailto:support@awekn.com">support@awekn.com</a> if you suspect unauthorized use.</p>
+          <p><strong>Username policy.</strong> Your chosen username is unique across Awekn. When you delete your account, we retain a reserved record of the lowercased username so another user cannot claim it and impersonate you. If you later return and would like your old username back, email us and we will release it where possible.</p>
 
           <h2>3. Your Content, Your Data</h2>
-          <p>You own the workout logs, body measurements, progress photos, notes, regimen entries, and every other piece of content you create in awekn. We do not claim any ownership of your content. By using the cloud-sync feature you grant us a limited, non-exclusive license solely to store, transmit, display, and back up your content in order to operate the Service on your behalf. This license ends when you delete your content or your account.</p>
+          <p>You own the workout logs, body measurements, progress photos, notes, regimen entries, and every other piece of content you create in Awekn. We do not claim any ownership of your content. By using the cloud-sync feature you grant us a limited, non-exclusive license solely to store, transmit, display, and back up your content in order to operate the Service on your behalf. This license ends when you delete your content or your account.</p>
 
           <h2>3A. Community, Public Profiles, and Shared Content</h2>
-          <p>awekn includes an optional community where you can follow other athletes, share workouts, photos, and text posts, comment, react, copy another athlete&rsquo;s public routine, and (with awekn Pro) send direct messages. Nothing is shared automatically: a workout, photo, or note only becomes visible to others when you explicitly publish it, and you choose the audience of every post (everyone, your followers, or only you). You can make your account private (followers must be approved), hide it from discovery and suggestions, decide who may message you, and turn the community tab off entirely in Settings.</p>
+          <p>Awekn includes an optional community where you can follow other athletes, share workouts, photos, and text posts, comment, react, copy another athlete&rsquo;s public routine, and (with Awekn Pro) send direct messages. Nothing is shared automatically: a workout, photo, or note only becomes visible to others when you explicitly publish it, and you choose the audience of every post (everyone, your followers, or only you). You can make your account private (followers must be approved), hide it from discovery and suggestions, decide who may message you, and turn the community tab off entirely in Settings.</p>
           <p><strong>Public profile.</strong> When you use the community, your username, display name, avatar, bio, follower and following counts, the number of workouts you have shared, and (if you keep the setting on) the names and structure of your current training programs are visible to other signed-in users. Your private training history, body measurements, nutrition logs, and progress photos are never visible to anyone; only the snapshot you choose to publish is.</p>
           <p><strong>License to shared content.</strong> You keep ownership of everything you publish. So that the community can work, you grant us and the users you share with a worldwide, non-exclusive, royalty-free license to host, store, reproduce, display, and distribute your shared content within the Service, and you grant other users the right to view it and to copy any routine you have chosen to share. This license ends when you delete the content or your account, except for copies of a routine that other users have already saved into their own account.</p>
           <p><strong>Community rules.</strong> You must be at least 16 to use the community. You agree not to post content that is unlawful, hateful, harassing, threatening, sexually explicit, violent, self-harm related, spam, or that impersonates another person, and not to share another person&rsquo;s photos or private information without their permission. There is no tolerance for objectionable content or abusive users. We use automated filtering (an automated content-moderation service scans text and images when they are published or edited) together with in-app reporting and blocking. We review reports and act on them within 24 hours by removing content and, where warranted, ejecting the user. Blocking someone hides you from each other completely, including messages. We may remove content, restrict features, or terminate accounts that break these rules, with or without notice.</p>
@@ -39,8 +40,8 @@ export default function TermsOfService() {
           <p><strong>Members under 18.</strong> You must be at least 16 to join the community. Members aged 16 and 17 automatically have a private account, are not shown in discovery or suggestions, cannot receive direct messages, and cannot change those settings until they turn 18.</p>
           <p><strong>Rate limits and integrity.</strong> To keep the community usable we apply fair-use limits on follows, posts, comments, reactions, messages, and reports, and we may remove fake accounts, scripted activity, or implausible workout data from leaderboards.</p>
 
-          <h2>4. awekn Pro Subscription</h2>
-          <p>awekn Pro is a recurring subscription that unlocks the full app. On iOS, the subscription is sold through the Apple App Store and billed to your Apple ID. On Android, the subscription is sold through the Google Play Store and billed to your Google account (Google Play Billing).</p>
+          <h2>4. Awekn Pro Subscription</h2>
+          <p>Awekn Pro is a recurring subscription that unlocks the full app. On iOS, the subscription is sold through the Apple App Store and billed to your Apple ID. On Android, the subscription is sold through the Google Play Store and billed to your Google account (Google Play Billing).</p>
           <ul>
             <li><strong>Free trial.</strong> New users receive a 7-day free trial. The trial is limited to one per Apple ID (iOS) or Google account (Android) per subscription group, as enforced by the respective store. Your payment method is not charged during the trial.</li>
             <li><strong>Auto-renewal.</strong> Unless you cancel at least 24 hours before the end of the current period, your subscription automatically renews at the then-current price for the same duration (monthly or annual). Payment is charged to your Apple ID or Google account at purchase confirmation and again at each renewal.</li>
@@ -48,20 +49,20 @@ export default function TermsOfService() {
             <li><strong>Manage or cancel.</strong>
               <ul>
                 <li>iOS: iPhone Settings, your Apple ID, Subscriptions.</li>
-                <li>Android: Google Play app, profile icon, Payments &amp; subscriptions, Subscriptions, awekn, Manage.</li>
+                <li>Android: Google Play app, profile icon, Payments &amp; subscriptions, Subscriptions, Awekn, Manage.</li>
               </ul>
               Cancelling stops the next renewal. You keep Pro access through the end of the paid period you already started.
             </li>
             <li><strong>Grace period on failed renewal.</strong> On iOS, Apple retries the payment for up to 16 days. On Android, Google Play retries for up to 30 days. During this billing-retry grace period you retain Pro access.</li>
-            <li><strong>Restoring purchases.</strong> If you reinstall awekn or switch devices within the same store, tap &ldquo;Restore Purchases&rdquo; on the paywall to re-link the subscription to your Apple ID (iOS) or Google account (Android). Subscriptions do not transfer between iOS and Android; a purchase on one platform does not unlock the other.</li>
-            <li><strong>Refunds.</strong> Refund requests are normally handled by the respective store. awekn does not process refunds directly in the ordinary course.
+            <li><strong>Restoring purchases.</strong> If you reinstall Awekn or switch devices within the same store, tap &ldquo;Restore Purchases&rdquo; on the paywall to re-link the subscription to your Apple ID (iOS) or Google account (Android). Subscriptions do not transfer between iOS and Android; a purchase on one platform does not unlock the other.</li>
+            <li><strong>Refunds.</strong> Refund requests are normally handled by the respective store. Awekn does not process refunds directly in the ordinary course.
               <ul>
                 <li>iOS: request a refund at reportaproblem.apple.com.</li>
                 <li>Android: request a refund at play.google.com/store/account/subscriptions, or via the Google Play app. Google Play typically auto-approves refunds within 48 hours of purchase; outside that window Google handles refunds case-by-case.</li>
               </ul>
               If a refund is issued, we are notified server-side and revoke Pro access immediately.
               <br /><br />
-              <strong>Exception &mdash; Service wind-down in your market.</strong> If we ever withdraw awekn from the App Store or Google Play in your country, and the store declines to refund the unused portion of your current paid period, we will process a pro-rated refund outside the store on request for subscribers located in the European Economic Area, the United Kingdom, and Switzerland. To claim, email <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> within 60 days of the wind-down notice with your store receipt. We commit to this outside any obligation imposed by the App Store, Google Play, or applicable law, because we recognise that App Store removal does not normally trigger a refund and we do not want users in those jurisdictions to lose paid time through circumstances outside their control.
+              <strong>Exception: Service wind-down in your market.</strong> If we ever withdraw Awekn from the App Store or Google Play in your country, and the store declines to refund the unused portion of your current paid period, we will process a pro-rated refund outside the store on request for subscribers located in the European Economic Area, the United Kingdom, and Switzerland. To claim, email <a href="mailto:support@awekn.com">support@awekn.com</a> within 60 days of the wind-down notice with your store receipt. We commit to this outside any obligation imposed by the App Store, Google Play, or applicable law, because we recognise that App Store removal does not normally trigger a refund and we do not want users in those jurisdictions to lose paid time through circumstances outside their control.
             </li>
           </ul>
 
@@ -69,35 +70,35 @@ export default function TermsOfService() {
           <p>You agree not to: (a) attempt to reverse-engineer, decompile, or extract source from the app beyond what applicable law allows, (b) probe, scan, or test the vulnerability of any system or network, (c) access or use the Service to build a competing product, scrape content, or train machine-learning models, (d) impersonate another person, misrepresent your identity, or interfere with another user&rsquo;s enjoyment of the Service, (e) upload unlawful, infringing, harassing, or otherwise objectionable content (see Section 3A for the community rules), (f) bypass usage limits, entitlement checks, or safety features, or (g) use the Service to violate any applicable law or regulation. We may suspend or terminate accounts that breach this section.</p>
 
           <h2>6. Health and Fitness Disclaimer</h2>
-          <p>awekn is a fitness tracking tool, not a medical device, diagnostic aid, or substitute for professional advice. Exercise involves risk of injury. Consult a qualified healthcare professional before starting any new training, nutrition, or supplementation regimen, especially if you have a medical condition or take medication. You use awekn at your own risk. We are not liable for injury, illness, or adverse outcomes that may occur during or as a result of activity you log in the app.</p>
+          <p>Awekn is a fitness tracking tool, not a medical device, diagnostic aid, or substitute for professional advice. Exercise involves risk of injury. Consult a qualified healthcare professional before starting any new training, nutrition, or supplementation regimen, especially if you have a medical condition or take medication. You use Awekn at your own risk. We are not liable for injury, illness, or adverse outcomes that may occur during or as a result of activity you log in the app.</p>
 
           <h2>7. Regimen Tracking. User-Provided Content Only</h2>
-          <p>awekn includes a private regimen tracker where you can record supplements, medications, or other items you choose to track. All entries are free text that you type yourself. awekn does not provide, recommend, or validate any substance. We do not promote, supply, or endorse any controlled substance, prescription medication, or performance-enhancing drug. Your regimen entries are private to your account and are never shared with any third party.</p>
+          <p>Awekn includes a private regimen tracker where you can record supplements, medications, or other items you choose to track. All entries are free text that you type yourself. Awekn does not provide, recommend, or validate any substance. We do not promote, supply, or endorse any controlled substance, prescription medication, or performance-enhancing drug. Your regimen entries are private to your account and are never shared with any third party.</p>
 
           <h2>8. Intellectual Property</h2>
-          <p>The awekn name, logo, app design, and source code are owned by Venex Labs and protected by applicable intellectual-property laws. We grant you a limited, personal, non-transferable, non-exclusive, revocable license to use the Service for your own personal, non-commercial purposes. Nothing in these Terms transfers any intellectual-property right to you beyond that license.</p>
+          <p>The Awekn name, logo, app design, and source code are owned by Venex Labs and protected by applicable intellectual-property laws. We grant you a limited, personal, non-transferable, non-exclusive, revocable license to use the Service for your own personal, non-commercial purposes. Nothing in these Terms transfers any intellectual-property right to you beyond that license.</p>
 
           <h2>9. Feedback</h2>
           <p>If you send us feedback or suggestions about the Service, we may use them without restriction or obligation to you.</p>
 
           <h2>10. Availability, Changes, and Service Wind-Down</h2>
           <p>We strive to keep the Service available and working well, but we do not guarantee uninterrupted or error-free operation. We may modify or discontinue features with notice. We may update these Terms from time to time. Material changes will be notified in the app or by email, and continued use of the Service after changes become effective constitutes acceptance.</p>
-          <p><strong>If we ever wind down the Service in your market</strong> &mdash; whether globally or only in a specific country &mdash; the following commitments apply:</p>
+          <p><strong>If we ever wind down the Service in your market</strong>, whether globally or only in a specific country, the following commitments apply:</p>
           <ul>
             <li><strong>30-day notice</strong> via in-app banner and email before the planned shutdown date.</li>
-            <li><strong>Data export remains available</strong> for the full notice window and for at least 90 days after the Service ends. If the app itself is no longer reachable, email <a href="mailto:areeb@awekn.com">areeb@awekn.com</a> and we will send you a JSON archive of your account. Section 4 lists the supplementary EU/UK/Swiss pro-rated refund commitment.</li>
-            <li><strong>No silent transfer.</strong> If awekn is acquired or merged, we will tell you before any user data moves, and you will have at least 30 days to delete your account first. Any successor will be required to honour the protections described in our Privacy Policy or stronger ones.</li>
+            <li><strong>Data export remains available</strong> for the full notice window and for at least 90 days after the Service ends. If the app itself is no longer reachable, email <a href="mailto:support@awekn.com">support@awekn.com</a> and we will send you a JSON archive of your account. Section 4 lists the supplementary EU/UK/Swiss pro-rated refund commitment.</li>
+            <li><strong>No silent transfer.</strong> If Awekn is acquired or merged, we will tell you before any user data moves, and you will have at least 30 days to delete your account first. Any successor will be required to honour the protections described in our Privacy Policy or stronger ones.</li>
             <li><strong>Final deletion.</strong> 12 months after a permanent shutdown, all remaining user data is deleted from our systems and from our subprocessors, subject only to anonymized subscription records required by tax law.</li>
           </ul>
 
           <h2>11. Termination</h2>
-          <p>You may terminate your account at any time from Settings, Account, Delete Account. Account deletion permanently removes your profile, workout history, body logs, progress photos, regimen entries, and all other account-scoped data from our servers and from our S3 storage. We may suspend or terminate your access if you violate these Terms or use the Service in a way that risks harm to us or to other users. Upon termination, the license granted to you ends. Sections 3, 6, 7, 8, 12, 13, 14, and 15 survive. Note that deleting your awekn account does not cancel your App Store or Google Play subscription; you must cancel that separately in the respective store&rsquo;s subscription management.</p>
+          <p>You may terminate your account at any time from Settings, Account, Delete Account. Account deletion permanently removes your profile, workout history, body logs, progress photos, regimen entries, and all other account-scoped data from our servers and from our S3 storage. We may suspend or terminate your access if you violate these Terms or use the Service in a way that risks harm to us or to other users. Upon termination, the license granted to you ends. Sections 3, 6, 7, 8, 12, 13, 14, and 15 survive. Note that deleting your Awekn account does not cancel your App Store or Google Play subscription; you must cancel that separately in the respective store&rsquo;s subscription management.</p>
 
           <h2>12. Disclaimer of Warranties</h2>
           <p>The Service is provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis. To the maximum extent permitted by law, we disclaim all warranties, express or implied, including merchantability, fitness for a particular purpose, non-infringement, and any warranty arising out of course of dealing or usage of trade. We do not warrant that the Service will meet your requirements, be error-free, or that any data will be preserved against loss.</p>
 
           <h2>13. Limitation of Liability</h2>
-          <p>To the maximum extent permitted by law, in no event will Venex Labs, its officers, employees, agents, or affiliates be liable for any indirect, incidental, special, consequential, punitive, or exemplary damages, including loss of profits, loss of data, loss of use, or business interruption, arising out of or related to the Service. Our total aggregate liability to you for any claim arising out of or related to the Service will not exceed the greater of (a) the amount you paid awekn in the twelve months before the event giving rise to the claim, or (b) ten US dollars. Some jurisdictions do not allow these limits. In those jurisdictions our liability is limited to the smallest extent allowed.</p>
+          <p>To the maximum extent permitted by law, in no event will Venex Labs, its officers, employees, agents, or affiliates be liable for any indirect, incidental, special, consequential, punitive, or exemplary damages, including loss of profits, loss of data, loss of use, or business interruption, arising out of or related to the Service. Our total aggregate liability to you for any claim arising out of or related to the Service will not exceed the greater of (a) the amount you paid Awekn in the twelve months before the event giving rise to the claim, or (b) ten US dollars. Some jurisdictions do not allow these limits. In those jurisdictions our liability is limited to the smallest extent allowed.</p>
 
           <h2>14. Indemnification</h2>
           <p>You agree to indemnify and hold Venex Labs harmless against any claim, demand, loss, liability, or expense (including reasonable legal fees) arising from (a) your violation of these Terms, (b) your misuse of the Service, or (c) content you upload.</p>
@@ -106,11 +107,11 @@ export default function TermsOfService() {
           <p>These Terms are governed by the laws of India, without regard to conflict-of-laws principles. Subject to any mandatory consumer-protection law in your country of residence, you and Venex Labs agree that any dispute arising out of or related to these Terms or the Service will be brought exclusively in the competent courts of Bengaluru, Karnataka, India. Nothing in this section prevents either party from seeking urgent injunctive relief in any court of competent jurisdiction.</p>
 
           <h2>16. Platform Additional Terms</h2>
-          <p>If you access awekn through the <strong>Apple App Store</strong>, Apple&rsquo;s standard End-User License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">available here</a>) additionally applies. In case of conflict between Apple&rsquo;s EULA and these Terms, Apple&rsquo;s EULA prevails only as to the app binary itself. These Terms govern the rest of the Service.</p>
-          <p>If you access awekn through the <strong>Google Play Store</strong>, the Google Play Terms of Service (<a href="https://play.google.com/intl/en_us/about/play-terms/" target="_blank" rel="noopener noreferrer">available here</a>) and Google&rsquo;s Billing policies additionally apply to your purchases. In case of conflict, Google&rsquo;s terms govern only the store-facing aspects of your purchase. These Terms govern the rest of the Service.</p>
+          <p>If you access Awekn through the <strong>Apple App Store</strong>, Apple&rsquo;s standard End-User License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">available here</a>) additionally applies. In case of conflict between Apple&rsquo;s EULA and these Terms, Apple&rsquo;s EULA prevails only as to the app binary itself. These Terms govern the rest of the Service.</p>
+          <p>If you access Awekn through the <strong>Google Play Store</strong>, the Google Play Terms of Service (<a href="https://play.google.com/intl/en_us/about/play-terms/" target="_blank" rel="noopener noreferrer">available here</a>) and Google&rsquo;s Billing policies additionally apply to your purchases. In case of conflict, Google&rsquo;s terms govern only the store-facing aspects of your purchase. These Terms govern the rest of the Service.</p>
 
           <h2>17. Contact</h2>
-          <p>For any question about these Terms, contact us at <a href="mailto:areeb@awekn.com">areeb@awekn.com</a>. The operator of the Service is Venex Labs.</p>
+          <p>For any question about these Terms, contact us at <a href="mailto:support@awekn.com">support@awekn.com</a>. The operator of the Service is Venex Labs.</p>
         </div>
       </div>
 

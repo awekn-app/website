@@ -6,7 +6,7 @@ import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 
 const ITEMS: ScrollerItem[] = [
-  { id: "last-time", heading: "Last time, already filled in.", line: "Your previous weights and reps wait in every row. Change one number and tap done.", media: <PhoneTray id="V01" /> },
+  { id: "last-time", heading: "Last time, already filled in.", line: "Your previous weights and reps wait in every row. Change one number and tap done.", media: <PhoneTray id="V26" /> },
   { id: "rest", heading: "Rest that rings on time.", line: "The timer rings with the phone locked, and the set sits on your lock screen.", media: <PhoneTray id="V03" /> },
   { id: "records", heading: "Records, caught live.", line: "Beat your best and the gold mark lands on that set.", media: <PhoneTray id="V02" /> },
   { id: "plates", heading: "Plates, worked out.", line: "Type the weight. See what goes on each side.", media: <PhoneTray id="V04" /> },

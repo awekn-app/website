@@ -12,16 +12,16 @@
   gap: 48px;
   padding-top: 80px;
 }
-@media (min-width: 768px) {
-  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); padding-top: 120px; }
-}
+@media (min-width: 768px) { .top { padding-top: 120px; } }
 @media (min-width: 1200px) {
-  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-top: 136px; }
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); padding-top: 136px; }
 }
-.brand { display: inline-flex; color: var(--text); height: 28px; align-self: start; }
+.lockup { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.brand { display: inline-flex; color: var(--text); height: 28px; }
 .brand svg { height: 28px; width: auto; }
+.tagline { margin: 0; max-width: 220px; font-size: 14px; line-height: 20px; color: var(--text-3); text-wrap: balance; }
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; }
-@media (min-width: 560px) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .colTitle { font-size: 14px; line-height: 20px; color: var(--text-3); margin-bottom: 12px; }
 .colLink {
   display: inline-flex;

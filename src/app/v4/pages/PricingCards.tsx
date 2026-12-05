@@ -41,9 +41,9 @@ export default function PricingCards({ monthly, yearly, free, pro }: Props) {
 
       <div className={s.cards}>
         <div className={s.card}>
-          <div className={s.name}>Free</div>
+          <div className={s.name}>Awekn</div>
           <div className={s.for}>For logging every session</div>
-          <div className={s.price}><span className={s.amount}>US$0</span><span className={s.per}>for as long<br />as you lift</span></div>
+          <div className={s.price}><span className={s.amount}>Free</span><span className={s.per}><span className={s.nw}>for as long</span> <span className={s.nw}>as you lift</span></span></div>
           <div className={s.cta}><a href={APP_STORE} className={buttonClass("secondary", "default", true)} rel="noopener">Start free</a></div>
           <p className={s.under}>No card needed</p>
           <ul className={s.list}>
@@ -51,11 +51,11 @@ export default function PricingCards({ monthly, yearly, free, pro }: Props) {
           </ul>
         </div>
         <div className={`${s.card} ${s.cardPro}`}>
-          <div className={s.name}>Pro</div>
+          <div className={s.name}>Awekn Pro</div>
           <div className={s.for}>For everything you have logged</div>
           <div className={s.price}>
             <span className={s.amount}>{usd(period === "yearly" ? yearly : monthly)}</span>
-            <span className={s.per}>{period === "yearly" ? <>a year<br />{usd(yearly / 12)} a month</> : <>a month<br />billed monthly</>}</span>
+            <span className={s.per}>{period === "yearly" ? <><span className={s.nw}>a year,</span> <span className={s.nw}>{usd(yearly / 12)} a month</span></> : <><span className={s.nw}>a month,</span> <span className={s.nw}>billed monthly</span></>}</span>
           </div>
           <div className={s.cta}><StoreCTA placement="page:/pricing" block /></div>
           <p className={s.under}>Subscribe in the app</p>

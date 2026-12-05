@@ -10,7 +10,7 @@
   .title { max-width: none; }
   .break { display: inline; }
 }
-.sub { margin-top: 24px; max-width: 32ch; }
+.sub { margin-top: 24px; max-width: 600px; }
 @media (min-width: 1200px) { .sub { margin-top: 32px; } }
 .actions { margin-top: 40px; }
 @media (min-width: 1200px) { .actions { margin-top: 48px; } }
@@ -70,10 +70,23 @@
   .tileKey:hover .tile { background: var(--tray-2-hover); transition: background-color 150ms var(--ease-micro); }
 }
 
-/* mobile: the tiles sit as one static row under the companion line */
-.row { display: flex; gap: 10px; margin-top: 28px; }
+/* mobile: the tiles sit as one static row under the companion line, each named */
+.row { list-style: none; margin: 28px 0 0; padding: 0; display: flex; gap: 16px; }
+.rowItem { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 60px; }
 .row .tile { position: relative; inset: auto; width: 48px; height: 48px; opacity: 1; transform: none; }
+.rowLabel { font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: .01em; color: var(--text-2); }
 @media (min-width: 768px) { .row { display: none; } }
+
+/* the hero comes into focus on first paint by CSS alone (never waits for hydration, never hides from a
+   crawler or a slow phone), the same language as the rest of the page */
+@keyframes heroFocus { from { opacity: 0; filter: blur(8px); transform: translateY(.25em); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes heroTray { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .title { animation: heroFocus 700ms var(--ease-reveal) both; }
+  .in2 { animation: heroFocus 700ms var(--ease-reveal) 120ms both; }
+  .in3 { animation: heroFocus 700ms var(--ease-reveal) 200ms both; }
+  .trayIn { animation: heroTray 800ms var(--ease-reveal) 260ms both; }
+}
 
 /* the tray: the real app, the centre screen playing, two stills at the sides */
 .stage { padding-top: 64px; }

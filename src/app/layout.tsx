@@ -30,13 +30,13 @@ export const metadata: Metadata = {
   ],
   applicationName: "Awekn",
   authors: [{ name: "Awekn" }],
-  alternates: { canonical: SITE },
   openGraph: { title: TITLE, description: META_DESCRIPTION, type: "website", url: SITE, siteName: "Awekn" },
   twitter: { card: "summary_large_image", title: TITLE, description: `${HEADLINE}. ${COMPANION}` },
   // Safari's own "Open in the App Store" banner on iPhone (the one Apple allows; no JS)
   itunes: { appId: APP_STORE_ID },
   appleWebApp: { capable: true, title: "Awekn", statusBarStyle: "black-translucent" },
-  robots: { index: true, follow: true },
+  // no site-wide robots or canonical here: every page sets its own canonical (pageMeta), and a root
+  // "index, follow" sat beside the 404's own noindex as two conflicting robots tags
 };
 
 export const viewport: Viewport = {
@@ -78,6 +78,8 @@ const jsonLd = [
   },
 ];
 
+const ON_VERCEL = Boolean(process.env.VERCEL);
+
 // marks the page as scripted before first paint, so headings can start out of focus (never without JS)
 const JS_FLAG = "document.documentElement.classList.add('js')";
 
@@ -96,8 +98,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <RecoveryRedirect />
         {children}
         <RevealObserver />
-        <Analytics />
-        <SpeedInsights />
+        {/* Vercel's analytics scripts exist only on a Vercel deployment; anywhere else they 404 and log errors */}
+        {ON_VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );

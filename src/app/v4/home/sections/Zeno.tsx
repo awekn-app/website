@@ -1,19 +1,12 @@
-// 3.5 Zeno: the split with the sequenced clips, then the prompt grid.
+// 3.3 + 3.5 Zeno, in one section: the claim beside the sequenced clips, then what people ask it and, plainly,
+// what the free plan gets.
 import { PromptGrid } from "../../patterns/PromptGrid";
 import { Head } from "./Head";
 import { ZenoSequence } from "./ZenoSequence";
 import { Button, Reveal } from "../../ui";
+import { ZENO_PLAN_LINE, ZENO_PROMPTS } from "../../pages/zeno";
 import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
-
-const PROMPTS = [
-  "Why has my bench stalled for three weeks?",
-  "My left shoulder hurts on incline press. What should I change?",
-  "Build me a 4-day split. I can train Monday, Tuesday, Thursday and Friday.",
-  "Log what I ate: a chicken rice bowl and a protein shake.",
-  "Am I eating enough protein on training days?",
-  "What did you notice about my last 4 weeks?",
-];
 
 export function Zeno() {
   return (
@@ -25,7 +18,7 @@ export function Zeno() {
               <Head
                 id="zeno-h"
                 title="Zeno knows your training."
-                line="It reads every set, meal and weigh-in before it answers. It does the work, and asks before it writes anything."
+                line="Your sets, meals, weigh-ins, steps and runs live in one record. Zeno reads all of it before it answers, does the work, and asks before it writes anything."
                 actions={<Button href="/zeno">Meet Zeno</Button>}
               />
             </div>
@@ -34,8 +27,9 @@ export function Zeno() {
             </Reveal>
           </div>
           <div className={s.promptBlock}>
-            <PromptGrid prompts={PROMPTS} />
-            <p className={`${t.caption} ${s.promptCaption}`}>Try Zeno free on your own data every month.</p>
+            <Reveal as="h3" className={`${t.h3} ${s.promptTitle}`}>Ask it about your own training.</Reveal>
+            <PromptGrid prompts={ZENO_PROMPTS} />
+            <p className={`${t.caption} ${s.promptCaption}`}>{ZENO_PLAN_LINE}</p>
           </div>
         </div>
       </div>

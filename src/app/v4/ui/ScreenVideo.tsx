@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { MEDIA, type MediaId } from "../media.generated";
 import { STILLS, shownList } from "./clips";
 import { autoplayAllowed, redirect, registerPlayer, type DirectedPlayer } from "./VideoDirector";
@@ -9,7 +10,7 @@ import styles from "./ScreenVideo.module.css";
 /**
  * A real app screen, playing (PLAN 3.1, 6.3, 8).
  *
- *   <ScreenVideo id="V01" priority />        the hero: preload auto, poster at high priority
+ *   <ScreenVideo id="V01" priority />        a hero: poster preloaded at high priority, plays from first paint
  *   <ScreenVideo id="V10" />                 any other clip: preload none, started by the director
  *   <ScreenVideo ids={["V06","V07","V08"]} />  a sequence: each clip ends into the next (300 ms fade)
  *   <ScreenVideo id="V05" still />           the poster only (side stills, fanned stacks)
@@ -139,6 +140,9 @@ export function ScreenVideo({
   const alt = label ?? (first ? first.alt : fallback ? fallback.alt : "");
   const ratio = box ? `${box.w} / ${box.h}` : "720 / 1566";
   const poster = (m: (typeof media)[number]) => (smallPoster ? m.poster360 : m.poster);
+  const captionId = useId();
+  // a hero's first frame is its LCP: fetch the poster at high priority on every page that has one, not only home
+  if (priority && first) preload(poster(first), { as: "image", fetchPriority: "high" });
 
   return (
     <figure
@@ -156,6 +160,9 @@ export function ScreenVideo({
               <img
                 className={styles.media}
                 src={poster(first)}
+                // a still never shows wider than about 400 css px: phones take the 360 px cut, retina desktops the 720
+                srcSet={smallPoster ? undefined : `${first.poster360} 360w, ${first.poster} ${first.w}w`}
+                sizes={smallPoster ? undefined : "(max-width: 767px) 45vw, 400px"}
                 width={first.w}
                 height={first.h}
                 alt=""
@@ -179,7 +186,7 @@ export function ScreenVideo({
                 muted
                 playsInline
                 loop={!sequence}
-                preload={priority && i === 0 ? "auto" : "none"}
+                preload="none"
                 disablePictureInPicture
                 disableRemotePlayback
                 aria-hidden="true"
@@ -209,9 +216,9 @@ export function ScreenVideo({
             )
             : null}
       </div>
-      {alt ? <figcaption className="sr-only">{alt}</figcaption> : null}
+      {alt ? <figcaption id={captionId} className="sr-only">{alt}</figcaption> : null}
       {ready && !still && pauseKey ? (
-        <button type="button" className={styles.key} onClick={toggle} aria-label={playing ? "Pause video" : "Play video"}>
+        <button type="button" className={styles.key} onClick={toggle} aria-label={playing ? "Pause video" : "Play video"} aria-describedby={alt ? captionId : undefined}>
           {playing ? (
             <svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor">
               <rect x="2" y="1.5" width="2.75" height="9" rx="0.75" />

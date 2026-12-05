@@ -5,7 +5,8 @@ import { flatMarkSvg, dataUri } from "./svgString";
 
 /**
  * The share card for every route (PLAN 9.2): black, the A mark, a title in Hanken Grotesk SemiBold
- * and one line under it in Regular. Flat: no gradient, no glow. Use from any opengraph-image.tsx:
+ * and one line under it in Regular, and on the right a real app screen standing in the card and cropped by its
+ * bottom edge (og-screens/: the clip posters as JPEG, which the renderer reads). Flat: no gradient, no glow. Use from any opengraph-image.tsx:
  *
  *   export const size = OG_SIZE; export const contentType = "image/png";
  *   export default function Image() { return ogImage({ title: "Zeno", line: "A coach that knows your training." }); }
@@ -13,13 +14,18 @@ import { flatMarkSvg, dataUri } from "./svgString";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 const fontDir = join(process.cwd(), "src/app/v4/ui/brand/fonts");
+const screenDir = join(process.cwd(), "src/app/v4/ui/brand/og-screens");
 
-export async function ogImage({ title, line }: { title: string; line: string }) {
-  const [semi, regular] = await Promise.all([
+export type OgScreen = "V01" | "V06";
+
+export async function ogImage({ title, line, screen = "V01" }: { title: string; line: string; screen?: OgScreen }) {
+  const [semi, regular, shot] = await Promise.all([
     readFile(join(fontDir, "HankenGrotesk_600SemiBold.ttf")),
     readFile(join(fontDir, "HankenGrotesk_400Regular.ttf")),
+    readFile(join(screenDir, `${screen}.jpg`)),
   ]);
-  const long = title.length > 30;
+  const long = title.length > 24;
+  const shotUri = `data:image/jpeg;base64,${shot.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -33,15 +39,32 @@ export async function ogImage({ title, line }: { title: string; line: string }) 
           background: "#000000",
           color: "#FFFFFF",
           fontFamily: "Hanken Grotesk",
+          position: "relative",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={dataUri(flatMarkSvg())} alt="" width={92} height={72} />
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: long ? 84 : 112, fontWeight: 600, lineHeight: 1, letterSpacing: long ? -2.5 : -3.5, maxWidth: 1000 }}>
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: 700 }}>
+          <div style={{ fontSize: long ? 72 : 104, fontWeight: 600, lineHeight: 1, letterSpacing: long ? -2 : -3.5 }}>
             {title}
           </div>
-          <div style={{ display: "flex", marginTop: 32, fontSize: 36, fontWeight: 400, color: "#A1A1A8" }}>{line}</div>
+          <div style={{ display: "flex", marginTop: 28, fontSize: 30, lineHeight: 1.3, fontWeight: 400, color: "#A1A1A8" }}>{line}</div>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            right: 80,
+            top: 72,
+            width: 300,
+            height: 652,
+            display: "flex",
+            borderRadius: 40,
+            overflow: "hidden",
+            border: "1px solid rgba(255,255,255,0.14)",
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={shotUri} alt="" width={300} height={652} />
         </div>
       </div>
     ),

@@ -36,28 +36,36 @@
     "w": 720,
     "h": 1566,
     "alt": "Zeno is asked why the barbell row is stuck and answers from the last four weeks of logged sets, then gives the fix.",
-    "posterAt": 4.6
+    "rotatedAt": 4.6,
+    "mask": "450:128:158:62 (quota chip)",
+    "hold": 3
   },
   "V07": {
     "priority": "P0",
     "w": 720,
     "h": 1566,
     "alt": "Zeno is told 200 g of chicken breast was eaten for lunch, asks how it was cooked, and on yes logs it to Lunch with an Undo.",
-    "posterAt": 6.2
+    "rotatedAt": 6.2,
+    "mask": "450:128:158:62 (quota chip)",
+    "hold": 3
   },
   "V08": {
     "priority": "P0",
     "w": 720,
     "h": 1566,
     "alt": "Zeno is asked for more back work and changes the split: two more row sets on each pull day, from the lifter's own volume.",
-    "posterAt": 3.3
+    "rotatedAt": 3.3,
+    "mask": "450:128:158:62 (quota chip)",
+    "hold": 3
   },
   "V09": {
     "priority": "P1",
     "w": 720,
     "h": 1566,
     "alt": "Zeno remembers the lifter is vegetarian and answers a high-protein dinner question against their 110 g protein goal.",
-    "posterAt": 5.6
+    "rotatedAt": 5.6,
+    "mask": "450:128:158:62 (quota chip)",
+    "hold": 3
   },
   "V10": {
     "priority": "P0",
@@ -157,5 +165,12 @@
     "w": 720,
     "h": 1566,
     "alt": "The community feed scrolls through training posts with records, top sets and a discussion."
+  },
+  "V26": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "Bench press warm-ups are ticked with last time's numbers beside every row, the rest timer starts, and the first work set's weight opens on the keypad.",
+    "source": "raw/01-workout-sets-full.mp4 0.3 to 6.6 s (a second take, so the tracker never repeats the hero's clip)"
   }
 }

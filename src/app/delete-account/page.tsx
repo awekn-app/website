@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { PageShell } from "../v4/ui/PageShell";
+import { pageMeta } from "../v4/pages/kit/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Delete Your Account",
-  description: "How to delete your awekn account and associated data.",
-};
+  description: "How to delete your Awekn account and the data that goes with it.",
+  path: "/delete-account",
+});
 
 export default function DeleteAccount() {
   return (
@@ -16,14 +17,14 @@ export default function DeleteAccount() {
         <p className="legal-updated">Last updated: April 15, 2026</p>
 
         <div className="legal-content">
-          <h2>How to Delete Your awekn Account</h2>
+          <h2>How to Delete Your Awekn Account</h2>
           <p>
-            You can delete your awekn account and all associated data directly from within the app. This removes your data from both your device and our cloud servers. The deletion is permanent and cannot be undone.
+            You can delete your Awekn account and all associated data directly from within the app. This removes your data from both your device and our cloud servers. The deletion is permanent and cannot be undone.
           </p>
 
           <h2>Option 1: Delete from the App (recommended)</h2>
           <ol>
-            <li>Open the awekn app on your phone</li>
+            <li>Open the Awekn app on your phone</li>
             <li>On <strong>Home</strong>, tap the <strong>Settings</strong> gear at the top right</li>
             <li>Tap your name at the top to open <strong>Account</strong></li>
             <li>Scroll to the bottom and tap <strong>Delete account</strong></li>
@@ -36,8 +37,8 @@ export default function DeleteAccount() {
           <h2>Option 2: Request Deletion by Email</h2>
           <p>
             If you cannot access the app, send an email to{" "}
-            <a href="mailto:areeb@awekn.com?subject=Account%20Deletion%20Request">areeb@awekn.com</a>{" "}
-            with the subject line &quot;Account Deletion Request&quot; and include the email address associated with your awekn account. We will process your request within 7 business days.
+            <a href="mailto:support@awekn.com?subject=Account%20Deletion%20Request">support@awekn.com</a>{" "}
+            with the subject line &quot;Account Deletion Request&quot; and include the email address associated with your Awekn account. We will process your request within 7 business days.
           </p>
 
           <h2>What Data Gets Deleted</h2>
@@ -68,11 +69,11 @@ export default function DeleteAccount() {
             If you have an active subscription, cancel it through your app store before deleting your account:
           </p>
           <ul>
-            <li><strong>Google Play</strong>: Play Store app &rarr; your profile icon &rarr; Payments &amp; subscriptions &rarr; Subscriptions &rarr; awekn &rarr; Cancel</li>
-            <li><strong>App Store</strong>: Settings app &rarr; your name &rarr; Subscriptions &rarr; awekn &rarr; Cancel</li>
+            <li><strong>Google Play</strong>: Play Store app &rarr; your profile icon &rarr; Payments &amp; subscriptions &rarr; Subscriptions &rarr; Awekn &rarr; Cancel</li>
+            <li><strong>App Store</strong>: Settings app &rarr; your name &rarr; Subscriptions &rarr; Awekn &rarr; Cancel</li>
           </ul>
           <p>
-            Deleting the awekn account does not automatically cancel subscriptions purchased through the app store.
+            Deleting the Awekn account does not automatically cancel subscriptions purchased through the app store.
           </p>
 
           <h2>Timeline</h2>
@@ -83,7 +84,7 @@ export default function DeleteAccount() {
           <h2>Questions</h2>
           <p>
             For questions about account deletion or data privacy, contact us at{" "}
-            <a href="mailto:areeb@awekn.com">areeb@awekn.com</a>.
+            <a href="mailto:support@awekn.com">support@awekn.com</a>.
           </p>
         </div>
       </div>

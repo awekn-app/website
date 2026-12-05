@@ -15,11 +15,12 @@ const PICKS: Display[] = [
 
 export type PlanRef = Display & { n: number; year: string; uses: number };
 
+// in their /science order, so the numbers read 1, 2, 3 down the list like a page of footnotes
 export const HOME_REFS: PlanRef[] = PICKS.map((d) => {
   const src = SOURCES.find((s) => s.key === d.key);
   if (!src) throw new Error(`planRefs: ${d.key} is not in src/content/references.json`);
   return { ...d, n: src.n, year: src.year, uses: src.plans.length };
-});
+}).sort((a, b) => a.n - b.n);
 
 export { PLAN_COUNT };
 export const SOURCE_COUNT = SOURCES.length;

@@ -10,8 +10,8 @@ import styles from "./FactRow.module.css";
  * is in PLAN section 11 with its source in the app's code.
  */
 const GROUPS = [
-  ["28 plans, every one cited", "12,452 foods and 1,909 brand labels", "Every set saved offline"],
-  ["Imports from Hevy and Strong", "Your units, any language", "No ads, ever"],
+  ["28 plans, every one cited", "15,052 foods, 1,912 of them brand labels", "Every set saved offline"],
+  ["Imports from Hevy and Strong", "Zeno answers in your language", "No ads, ever"],
 ] as const;
 const SWAP_MS = 3500;
 

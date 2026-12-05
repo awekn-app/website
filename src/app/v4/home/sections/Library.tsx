@@ -19,7 +19,7 @@ export function Library() {
     <section className={t.section} id="everything" aria-labelledby="everything-h">
       <div className={t.frame}>
         <div className={t.content}>
-          <Head id="everything-h" align="center" className={t.headGap} title="Everything else, in the same record." />
+          <Head id="everything-h" className={t.headGap} title="Everything else, in the same record." />
           <ul className={s.library}>
             {CARDS.map((c) => (
               <li key={c.title}>

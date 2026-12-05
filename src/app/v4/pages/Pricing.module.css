@@ -10,19 +10,24 @@
 .toggle[data-period="yearly"] .indicator { transform: translateX(100%); }
 .opt { position: relative; z-index: 1; height: 40px; padding: 0 22px; border-radius: 9999px; font-size: 16px; font-weight: 600; color: var(--text-3); transition: color 160ms var(--ease-micro); }
 .opt[aria-pressed="true"] { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .opt:not([aria-pressed="true"]):hover { color: var(--text-2); } }
+.opt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .save { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--text-3); min-height: 20px; }
 .save b { color: var(--text); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .indicator { transition: none; } }
 
-.cards { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 690px; margin: 56px auto 0; text-align: left; }
-@media (min-width: 768px) { .cards { grid-template-columns: 1fr 1fr; } }
-.card { display: flex; flex-direction: column; border-radius: 24px; padding: 28px 24px; box-shadow: 0 0 0 1px var(--hairline-strong); }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 690px; margin: 56px auto 0; text-align: left; }
+@media (min-width: 768px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { display: flex; flex-direction: column; min-width: 0; border-radius: 24px; padding: 28px 24px; box-shadow: 0 0 0 1px var(--hairline-strong); }
 .cardPro { background: var(--tray); box-shadow: 0 0 0 1px var(--hairline); }
 .name { font-size: 24px; line-height: 30px; font-weight: 650; letter-spacing: -0.01em; }
 .for { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text-3); }
-.price { margin-top: 24px; display: flex; align-items: flex-end; gap: 10px; min-height: 60px; }
+.price { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 10px; min-height: 60px; }
 .amount { font-size: 48px; line-height: 48px; font-weight: 650; letter-spacing: -0.03em; }
-.per { font-size: 14px; line-height: 18px; color: var(--text-3); padding-bottom: 4px; }
+.per { font-size: 14px; line-height: 18px; color: var(--text-3); padding-bottom: 4px; max-width: 132px; }
+/* a price phrase never breaks inside itself ("US$3.33 a / month") */
+.nw { white-space: nowrap; }
+@media (max-width: 359px) { .amount { font-size: 40px; line-height: 44px; } .card { padding: 24px 20px; } }
 .cta { margin-top: 24px; }
 .cta > a { width: 100%; }
 .under { margin-top: 10px; font-size: 12px; line-height: 16px; color: var(--text-3); text-align: center; }
@@ -42,4 +47,4 @@
 .table td { color: var(--text-2); width: 24%; padding-right: 12px; }
 @media (min-width: 900px) { .table td { width: 20%; } }
 .yes { width: 18px; height: 18px; color: #fff; display: inline-block; vertical-align: -3px; }
-.no { color: var(--text-4); }
+.no { color: var(--text-3); }

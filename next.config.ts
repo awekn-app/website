@@ -49,7 +49,16 @@ const nextConfig: NextConfig = {
     root: path.resolve(__dirname),
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // the app clips, posters and stills: their names carry no hash (a re-cut keeps its name), so they are not
+    // immutable; fresh for a day, then served while a background revalidate runs for a week. Before this every
+    // repeat visit revalidated every clip (max-age=0).
+    const media = { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" };
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/v4/video/:file*", headers: [media] },
+      { source: "/v4/poster/:file*", headers: [media] },
+      { source: "/v4/still/:file*", headers: [media] },
+    ];
   },
   // the web app lives at app.awekn.com; every door people might type on the website leads there
   // (temporary redirects, so the addresses stay free to change)

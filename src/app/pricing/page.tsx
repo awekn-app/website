@@ -6,6 +6,7 @@ import { pageMeta } from "../v4/pages/kit/seo";
 import limits from "../../content/limits.json";
 import { SITE } from "../lib/links";
 import { PLAN_COUNT } from "../v4/pages/plans";
+import { ZENO_FREE_ANSWERS } from "../v4/pages/zeno";
 import k from "../v4/pages/kit/kit.module.css";
 import s from "../v4/pages/Pricing.module.css";
 
@@ -23,7 +24,7 @@ const FREE = [
   `${caps.splits} splits`,
   `${caps.customExercises} custom exercises`,
   `${caps.mealPlans} meal plan`,
-  "Zeno questions every month",
+  `${ZENO_FREE_ANSWERS} Zeno answers a month`,
   "Export, always",
 ];
 const PRO = [
@@ -32,7 +33,7 @@ const PRO = [
   "Route planning and run analysis",
   "Powerlifting tools",
   "Copy splits from the community",
-  "More Zeno every month",
+  "Ask Zeno anything, in your own words",
 ];
 
 type Cell = boolean | string;
@@ -42,7 +43,7 @@ const GROUPS: Array<{ name: string; rows: Array<[string, Cell, Cell]> }> = [
     rows: [
       ["Logging sets and workouts", "Unlimited", "Unlimited"],
       ["Rest timer, records and plate maths", true, true],
-      [`The ${PLAN_COUNT} built-in plans`, true, true],
+      [`The ${PLAN_COUNT} built-in plans`, `Each uses one of your ${caps.splits} splits`, true],
       ["Splits you create", String(caps.splits), "More"],
       ["Custom exercises", String(caps.customExercises), "More"],
     ],
@@ -50,7 +51,7 @@ const GROUPS: Array<{ name: string; rows: Array<[string, Cell, Cell]> }> = [
   {
     name: "Zeno",
     rows: [
-      ["Questions about your own data", "A set each month", true],
+      ["Ready-made questions about your own data", `${ZENO_FREE_ANSWERS} a month`, true],
       ["Ask anything, in your own words", false, "A monthly allowance"],
     ],
   },
