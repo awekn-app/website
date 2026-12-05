@@ -1,0 +1,161 @@
+{
+  "V01": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "A bench press set is logged in a tap: last time's 110 kg for 5 sits beside the set, 115 kg goes in, the set is ticked and the rest timer is already running."
+  },
+  "V02": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "A 115 kg bench set beats the heaviest yet and the gold record mark lands on its row: plus 5 kg over the best."
+  },
+  "V03": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "A squat set is ticked, the rest timer restarts at two minutes and counts down, then 30 seconds are added."
+  },
+  "V04": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "The plate sheet for a 125 kg deadlift: two 25s and a 2.5 per side, drawn on the bar, with the warm-up ramp below.",
+    "posterAt": 4.0
+  },
+  "V05": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "The workout finishes into the session report: total lifted, every lift held against last time, the share card and each lift's best set.",
+    "posterAt": 3.2
+  },
+  "V06": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "Zeno is asked why the barbell row is stuck and answers from the last four weeks of logged sets, then gives the fix.",
+    "posterAt": 4.6
+  },
+  "V07": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "Zeno is told 200 g of chicken breast was eaten for lunch, asks how it was cooked, and on yes logs it to Lunch with an Undo.",
+    "posterAt": 6.2
+  },
+  "V08": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "Zeno is asked for more back work and changes the split: two more row sets on each pull day, from the lifter's own volume.",
+    "posterAt": 3.3
+  },
+  "V09": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "Zeno remembers the lifter is vegetarian and answers a high-protein dinner question against their 110 g protein goal.",
+    "posterAt": 5.6
+  },
+  "V10": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "The deadlift estimated max of 174 kg, its progress chart moving through 6 months, a year and all time."
+  },
+  "V11": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "The body map shows hard sets per muscle, front and back, this week and then this month."
+  },
+  "V12": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "The training journal: 29 of the last 30 days logged, every day of the last three months as a heatmap."
+  },
+  "V13": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "The monthly recap opens on November: every session lights down the month, 15 sessions.",
+    "posterAt": 3.0
+  },
+  "V14": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "The built-in plans library scrolls, Push Pull Legs 3x opens with its week and cycle, ready to create.",
+    "posterAt": 5.2
+  },
+  "V15": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "A search for chicken finds grilled chicken breast, the portion goes to 200 g and the macros update before it is added.",
+    "posterAt": 4.8
+  },
+  "V16": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "A run records live: the route draws on the map while time, distance and pace update."
+  },
+  "V17": {
+    "priority": "P0",
+    "w": 720,
+    "h": 1566,
+    "alt": "A 19.6 km run opens on its route map, then its stats and kilometre splits with the fastest marked."
+  },
+  "V18": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "A run's route replays as a short video along the map."
+  },
+  "V19": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "The steps goal card at 22,575 against a 12,000 goal, then the daily steps chart."
+  },
+  "V20": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "The body weight trend at 80.7 kg, down 0.8 kg this month, with the trend line, weekly pace and the goal ring."
+  },
+  "V21": {
+    "priority": "P2",
+    "w": 720,
+    "h": 1566,
+    "alt": "Supplements are taken one tap at a time and the capsule tray fills: 3 of 5 taken today."
+  },
+  "V22": {
+    "priority": "P2",
+    "w": 720,
+    "h": 1566,
+    "alt": "The powerlifting platform: changing reps and effort resets today's squat, bench and deadlift loads with plates per side."
+  },
+  "V23": {
+    "priority": "P1",
+    "w": 720,
+    "h": 1566,
+    "alt": "A workout history file is imported, exercise names are matched and the import finishes."
+  },
+  "V24": {
+    "priority": "P1",
+    "w": 1280,
+    "h": 800,
+    "alt": "The web app's split editor on a desktop browser, editing days and exercises."
+  },
+  "V25": {
+    "priority": "P2",
+    "w": 720,
+    "h": 1566,
+    "alt": "The community feed scrolls through training posts with records, top sets and a discussion."
+  }
+}
