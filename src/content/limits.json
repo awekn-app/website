@@ -1,0 +1,15 @@
+{
+ "freeWindowDays": 60,
+ "freeCaps": {
+  "splits": 3,
+  "customExercises": 7,
+  "mealPlans": 1
+ },
+ "pro": {
+  "currency": "USD",
+  "monthly": 7.99,
+  "yearly": 39.99,
+  "trial": false,
+  "lifetime": false
+ }
+}

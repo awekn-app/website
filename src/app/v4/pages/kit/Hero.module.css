@@ -1,0 +1,28 @@
+.hero { padding-top: var(--hero-top); }
+.copy { text-align: center; }
+.h1 {
+  margin: 0; font-weight: 650; color: var(--text); text-wrap: balance;
+  font-size: 36px; line-height: 38px; letter-spacing: -0.025em;
+}
+.h1Big { font-size: 44px; line-height: 46px; letter-spacing: -0.025em; }
+@media (min-width: 768px) { .h1 { font-size: 48px; line-height: 50px; } .h1Big { font-size: 60px; line-height: 60px; } }
+@media (min-width: 1200px) { .h1 { font-size: 60px; line-height: 60px; } .h1Big { font-size: 80px; line-height: 80px; letter-spacing: -0.03em; } }
+.hero .line { margin: 20px auto 0; max-width: 690px; }
+.hero .caption { margin-top: 16px; }
+.trayWrap { margin-top: 64px; }
+@media (min-width: 1200px) { .trayWrap { margin-top: 80px; } }
+
+/* the hero tray (3.1): one 1045 px graphite tray, the screen centred and bleeding off the bottom */
+.tray {
+  position: relative; overflow: hidden; border-radius: 24px; background: var(--tray);
+  box-shadow: 0 0 0 1px var(--hairline);
+  height: 520px; display: flex; justify-content: center; padding-top: 40px;
+}
+@media (min-width: 768px) { .tray { height: 600px; border-radius: 32px; padding-top: 56px; } }
+@media (min-width: 1200px) { .tray { height: 680px; padding-top: 64px; } }
+.screen { width: 260px; flex: none; }
+@media (min-width: 768px) { .screen { width: 320px; } }
+@media (min-width: 1200px) { .screen { width: 360px; } }
+.desk { width: 92%; max-width: 900px; flex: none; }
+.trayDesk { height: auto; padding: 40px 0 0; align-items: flex-start; }
+.trayDesk .desk > * > div { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }

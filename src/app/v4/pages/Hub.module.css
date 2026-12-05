@@ -1,0 +1,34 @@
+/* /features (4.8): the four that sell first as wide split rows, then the rest as living cards. */
+.rows { display: flex; flex-direction: column; gap: 20px; }
+.row {
+  display: grid; grid-template-columns: 1fr; overflow: hidden; border-radius: 32px; background: var(--tray);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.rowCopy { padding: 32px 24px 0; display: flex; flex-direction: column; align-items: flex-start; }
+.rowCopy p { margin-top: 12px; max-width: 420px; }
+.rowLink { margin-top: 20px; }
+.rowMedia { display: flex; justify-content: center; padding-top: 32px; height: 400px; overflow: hidden; }
+.rowScreen { width: 230px; flex: none; }
+@media (min-width: 900px) {
+  .row { grid-template-columns: 1fr 1fr; min-height: 520px; }
+  .rowCopy { padding: 56px 48px; justify-content: center; }
+  .rowMedia { height: 520px; padding-top: 56px; }
+  .rowScreen { width: 280px; }
+  .row:nth-child(even) .rowCopy { order: 2; }
+}
+
+.gridHead { margin: 0 0 40px; }
+@media (min-width: 1200px) { .gridHead { margin-bottom: 64px; } }
+.grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+.card {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 32px; background: var(--tray);
+  box-shadow: 0 0 0 1px var(--hairline); height: 380px; transition: background-color 300ms var(--ease-micro);
+}
+@media (hover: hover) and (pointer: fine) { .card:hover { background: #111113; } }
+.cardCopy { padding: 24px 24px 0; text-align: center; }
+.cardCopy p { margin-top: 6px; }
+.cardMedia { flex: 1; display: flex; justify-content: center; padding-top: 24px; overflow: hidden; }
+.cardScreen { width: 180px; flex: none; }
+.cardDesk { width: 120%; flex: none; margin-left: 30%; }
