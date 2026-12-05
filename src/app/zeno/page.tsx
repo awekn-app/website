@@ -1,0 +1,112 @@
+import { ScreenVideo } from "../v4/ui";
+import Shell from "../v4/pages/kit/Shell";
+import { PageHero } from "../v4/pages/kit/Hero";
+import Scroller from "../v4/pages/kit/Scroller";
+import PromptGrid from "../v4/pages/kit/PromptGrid";
+import { Faq } from "../v4/pages/kit/Faq";
+import { MoreInAwekn } from "../v4/pages/kit/Blocks";
+import { Breadcrumbs } from "../v4/pages/kit/JsonLd";
+import { pageMeta } from "../v4/pages/kit/seo";
+import { ZENO_PROMPTS } from "../v4/pages/zeno";
+import k from "../v4/pages/kit/kit.module.css";
+import s from "../v4/pages/Zeno.module.css";
+
+export const metadata = pageMeta({
+  title: "Zeno, a coach that knows your training",
+  description:
+    "Zeno reads every set, meal and weigh-in before it answers. It logs, builds splits and sets goals with Undo, asks before it writes, and asks about pain before it touches your plan.",
+  path: "/zeno",
+});
+
+const ROWS = [
+  { title: "It does the work.", line: "It logs sets and meals, builds and switches splits and sets goals. Every change has Undo.", clip: "V08" as const },
+  { title: "It asks before it writes.", line: "Tell it what you ate and it asks to log it. Tell it to log and it does.", clip: "V07" as const },
+  { title: "Your units, any language.", line: "Ask in your language. Answers come back in your units.", clip: "V09" as const },
+];
+
+export default function ZenoPage() {
+  return (
+    <Shell placement="/zeno">
+      <Breadcrumbs trail={[{ name: "Zeno", path: "/zeno" }]} />
+      <PageHero
+        big
+        title="Zeno"
+        line="A coach that knows your training."
+        clip="V06"
+        placement="/zeno"
+        caption="Try it free on your own data every month."
+      />
+
+      <section className={k.section}>
+        <div className={k.frame}>
+          <div className={k.content}>
+            <p className={`${k.h2} ${s.statement}`} data-reveal="heading">
+              It reads first. <span className={s.grey}>Sets, meals, weigh-ins, steps and supplements, before it says a word.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={k.section} style={{ paddingTop: 0 }} aria-label="What Zeno does">
+        <div className={k.frame}>
+          <div className={k.content}>
+            <Scroller
+              id="zeno"
+              intro={<h2 className={k.h2}>Watch it coach.</h2>}
+              rows={ROWS.map((r) => ({ title: r.title, line: r.line }))}
+              trays={ROWS.map((r) => <ScreenVideo key={r.clip} id={r.clip} />)}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className={k.section} style={{ paddingTop: 0 }} aria-label="How Zeno coaches">
+        <div className={k.frame}>
+          <div className={`${k.content} ${s.pair}`}>
+            <div className={s.pairItem}>
+              <h2 className={k.h3} data-reveal="heading">It asks about the pain before it touches the plan.</h2>
+              <p className={k.body}>Which lift, since when, how it feels. One question at a time, then it changes the plan.</p>
+            </div>
+            <div className={s.pairItem}>
+              <h2 className={k.h3} data-reveal="heading">It notices.</h2>
+              <p className={k.body}>A stalled lift, a slipping protein average, a missed week. You hear about it once, calmly.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={k.section} style={{ paddingTop: 0 }} aria-labelledby="ask-title">
+        <div className={k.frame}>
+          <div className={k.content}>
+            <div className={s.gridHead}>
+              <h2 id="ask-title" className={k.h2} data-reveal="heading">Ask it anything about your training.</h2>
+              <p className={k.lead} data-reveal="line">Copy one, open the app, and ask it about your own data.</p>
+            </div>
+            <PromptGrid prompts={ZENO_PROMPTS} />
+            <p className={`${k.caption} ${s.after}`}>Try Zeno free on your own data every month.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={k.section} style={{ paddingTop: 0 }}>
+        <div className={k.frame}>
+          <div className={`${k.content} ${s.memory}`}>
+            <p className={k.h2} data-reveal="heading">It remembers.</p>
+            <p className={k.lead}>Your injuries, goals and preferences, kept in a memory you can read and edit.</p>
+          </div>
+        </div>
+      </section>
+
+      <Faq
+        items={[
+          { q: "Is Zeno free?", a: "Yes, to try. Every month the free plan can ask Zeno a set of questions about your own data. Pro lets you ask anything, with a generous monthly allowance." },
+          { q: "What can Zeno change?", a: "It logs sets, past workouts and meals, builds and switches splits, sets goals and marks days. Every change has Undo, and when you only mention something, it asks before it logs it." },
+          { q: "Can I see what Zeno remembers?", a: "Yes. Your injuries, goals and preferences are kept in Zeno memory in Settings, where you can read and edit them." },
+          { q: "Does Zeno know my plan?", a: "Yes. It reads the plan you applied, along with your sets, food, weight, steps and supplements." },
+          { q: "Is Zeno a doctor?", a: "No. With pain it asks questions first and adjusts your training carefully, and it tells you when something needs a professional." },
+        ]}
+      />
+      <MoreInAwekn after="zeno" />
+    </Shell>
+  );
+}

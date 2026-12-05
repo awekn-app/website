@@ -1,0 +1,16 @@
+.group + .group { margin-top: 96px; }
+.groupHead { display: grid; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline-strong); }
+@media (min-width: 900px) { .groupHead { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: baseline; } }
+.list { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 24px 0; border-bottom: 1px solid var(--hairline); scroll-margin-top: 96px; }
+@media (min-width: 900px) { .item { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; } }
+.item:target { background: var(--tray); border-radius: 16px; padding-left: 16px; padding-right: 16px; margin: 0 -16px; }
+.n { font-size: 24px; line-height: 30px; font-weight: 620; color: var(--text); letter-spacing: -0.01em; }
+.nTitle { display: none; }
+@media (min-width: 900px) { .nTitle { display: inline; font-size: 16px; font-weight: 600; color: var(--text-2); margin-left: 16px; letter-spacing: 0; } }
+.text { font-size: 16px; line-height: 24px; color: var(--text); margin: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.methodTitle { display: block; font-weight: 600; margin-bottom: 4px; }
+.methodText { color: var(--text-2); }
+.used { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+.used a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--hairline-strong); text-underline-offset: 3px; }
+.doi { margin-top: 8px; font-size: 14px; line-height: 20px; }

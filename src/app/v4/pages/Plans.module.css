@@ -1,0 +1,57 @@
+/* /plans: sections of plan rows, like a table of contents (Mobbin's customers table: hairlines, a soft row hover). */
+.section + .section { margin-top: 80px; }
+@media (min-width: 1200px) { .section + .section { margin-top: 120px; } }
+.sectionHead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline-strong); }
+.count { font-size: 14px; color: var(--text-3); }
+.list { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 20px 12px; margin: 0 -12px; border-radius: 16px; border-bottom: 1px solid var(--hairline); transition: background-color 150ms var(--ease-micro); }
+@media (hover: hover) and (pointer: fine) { .row:hover { background: var(--tray); } }
+.rowName { font-size: 20px; line-height: 26px; font-weight: 600; color: var(--text); }
+.rowPitch { font-size: 16px; line-height: 24px; color: var(--text-2); text-wrap: pretty; }
+.rowMeta { font-size: 14px; line-height: 20px; color: var(--text-3); display: flex; gap: 16px; flex-wrap: wrap; }
+@media (min-width: 900px) {
+  .row { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr); gap: 20px; align-items: baseline; padding: 24px 16px; margin: 0 -16px; }
+  .rowMeta { flex-direction: column; gap: 0; text-align: right; }
+}
+
+/* a plan page */
+.meta { margin-top: 16px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--text-3); }
+.week { margin: 56px auto 0; max-width: 690px; display: flex; flex-direction: column; gap: 12px; }
+.weekRow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-3); }
+.dot { width: 36px; height: 36px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 650; }
+@media (min-width: 768px) { .dot { width: 44px; height: 44px; font-size: 14px; } }
+.dotWork { background: #fff; color: #000; }
+.dotRest { box-shadow: inset 0 0 0 1.5px var(--hairline-strong); color: var(--text-3); }
+.dotActive { box-shadow: inset 0 0 0 1.5px var(--text-3); color: var(--text-2); }
+.legend { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; font-size: 12px; color: var(--text-3); margin-top: 8px; }
+
+.days { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 900px) { .days { grid-template-columns: 1fr 1fr; } }
+.dayCard { border-radius: 24px; background: var(--tray); box-shadow: 0 0 0 1px var(--hairline); padding: 24px; }
+@media (min-width: 1200px) { .dayCard { padding: 32px; } }
+.dayHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.dayN { font-size: 14px; color: var(--text-3); }
+.lifts { list-style: none; margin: 0; padding: 0; }
+.lift { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 0; border-top: 1px solid var(--hairline); }
+.liftName { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text); }
+.liftSets { font-size: 16px; line-height: 22px; color: var(--text); text-align: right; white-space: nowrap; }
+.liftNote { font-size: 14px; line-height: 20px; color: var(--text-3); }
+.liftRest { font-size: 14px; line-height: 20px; color: var(--text-3); text-align: right; white-space: nowrap; }
+p.restDays { margin-top: 20px; }
+
+.why { display: grid; gap: 24px; }
+@media (min-width: 900px) { .why { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; } }
+.whyText { font-size: 18px; line-height: 28px; color: var(--text-2); text-wrap: pretty; margin: 0; }
+.whyText + .whyText { margin-top: 16px; }
+.muscles { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 20px; }
+@media (min-width: 768px) { .muscles { grid-template-columns: repeat(3, 1fr); } }
+.muscle { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--hairline); font-size: 14px; color: var(--text-2); }
+.muscle b { color: var(--text); font-weight: 600; }
+
+.refs { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.ref { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--hairline); }
+.refN { font-size: 14px; line-height: 20px; color: var(--text-3); font-weight: 600; }
+.refText { font-size: 14px; line-height: 20px; color: var(--text-2); overflow-wrap: anywhere; }
+.refText a { color: var(--text); }
+.apply { text-align: center; }
