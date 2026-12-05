@@ -1,0 +1,32 @@
+// 3.8 Analytics: a calm carousel of four clips, then an open loop only the app can close.
+import { Carousel, type Slide } from "../../patterns/Carousel";
+import { Head } from "./Head";
+import { ZenoMark } from "./ZenoMark";
+import t from "../../patterns/type.module.css";
+import s from "./sections.module.css";
+
+const SLIDES: Slide[] = [
+  { id: "V10", caption: "Every lift's estimated max, week by week." },
+  { id: "V11", caption: "Sets per muscle this week, front and back." },
+  { id: "V13", caption: "Your month, told back to you." },
+  { id: "V12", caption: "A streak that respects rest days." },
+];
+
+export function Analytics() {
+  return (
+    <section className={t.section} id="analytics" aria-labelledby="analytics-h">
+      <div className={t.frame}>
+        <div className={t.content}>
+          <Head id="analytics-h" align="center" className={t.headGap} title="What your logging turns into." />
+        </div>
+      </div>
+      <Carousel slides={SLIDES} label="Analytics in the app" />
+      <div className={t.frame}>
+        <p className={s.openLoop}>
+          <ZenoMark size={20} />
+          <span>Ask Zeno what it noticed about your last 4 weeks.</span>
+        </p>
+      </div>
+    </section>
+  );
+}
