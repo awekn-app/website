@@ -109,6 +109,7 @@ export function SiteFooter() {
         <a href="/support">Support</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
+        <a href="#privacy-choices" data-privacy-choices>Privacy choices</a>
         <a href="/delete-account">Delete account</a>
         <a href={`mailto:${SUPPORT_EMAIL}`}>Contact</a>
         <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>

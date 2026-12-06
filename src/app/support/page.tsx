@@ -59,6 +59,7 @@ export default function Support() {
       </div>
 
       <footer className="legal-footer">
+        <p><a href="#privacy-choices" data-privacy-choices>Privacy choices</a></p>
         <p>&copy; {new Date().getFullYear()} awekn by Venex Labs. All rights reserved.</p>
       </footer>
     </div>

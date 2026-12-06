@@ -1,18 +1,22 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { askFirst, CHOICE_KEY, decide, type Choice } from "./analyticsConsent";
 
 /**
- * Product analytics for awekn.com: page views and store/web-app button clicks, nothing else.
- * Cookieless: the analytics id lives in this tab's memory only (no cookie, no local storage), the
- * project discards IP addresses, there is no autocapture, no session recording and no identify, and
- * a browser sending Global Privacy Control or Do Not Track sends nothing. Off without the public key.
- *
- * A click counts as a CTA when the link goes to the App Store, Google Play or the web app, or when the
- * element carries data-cta="name" (so new pages need no wiring).
+ * Product analytics for awekn.com (privacy policy section 1B): page views and store/web-app button clicks only.
+ *  - In the EEA, the UK and Switzerland a banner asks first; nothing loads until "Allow".
+ *  - Elsewhere it runs without asking, cookieless: the id lives in this tab's memory only.
+ *  - Global Privacy Control or Do Not Track is a refusal. No autocapture, no session replay, no identify; the project
+ *    discards IP addresses; query strings are stripped.
+ *  - Any element with data-privacy-choices (the footer's "Privacy choices") reopens the choice.
+ * The stored choice (one key, "on" or "off") is the consent record itself, kept so the banner is not shown again.
+ * A click counts as a CTA when the link goes to the App Store, Google Play or the web app, or carries data-cta="name".
  */
 const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
+
+type PH = typeof import("posthog-js").default;
 
 function ctaOf(el: Element | null): { cta: string; target: string } | null {
   const a = el?.closest("a,button,[data-cta]");
@@ -24,15 +28,33 @@ function ctaOf(el: Element | null): { cta: string; target: string } | null {
   return { cta: (named || target || "cta").replace(/[^a-z0-9_]/gi, "_").toLowerCase().slice(0, 40), target: target ?? "other" };
 }
 
+function readChoice(): Choice {
+  try {
+    const v = localStorage.getItem(CHOICE_KEY);
+    return v === "on" || v === "off" ? v : null;
+  } catch {
+    return null;
+  }
+}
+function storeChoice(c: "on" | "off") {
+  try { localStorage.setItem(CHOICE_KEY, c); } catch { /* this visit only */ }
+}
+function refusalSignal(): boolean {
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+  return nav.globalPrivacyControl === true || nav.doNotTrack === "1";
+}
+
 export default function ProductAnalytics() {
-  useEffect(() => {
-    if (!KEY) return;
-    const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-    if (nav.globalPrivacyControl || nav.doNotTrack === "1") return;
-    let stop = () => {};
-    let off = false;
+  const [asking, setAsking] = useState(false);
+  const ph = useRef<PH | null>(null);
+  const stopClicks = useRef<() => void>(() => {});
+
+  const start = () => {
+    if (!KEY || ph.current) {
+      ph.current?.opt_in_capturing();
+      return;
+    }
     import("posthog-js").then(({ default: posthog }) => {
-      if (off) return;
       posthog.init(KEY, {
         api_host: HOST,
         persistence: "memory",
@@ -52,17 +74,64 @@ export default function ProductAnalytics() {
         },
       });
       posthog.register({ client: "website" });
+      ph.current = posthog;
       const onClick = (e: MouseEvent) => {
         const c = ctaOf(e.target as Element | null);
-        if (c) posthog.capture("cta_click", { ...c, path: location.pathname });
+        if (c && ph.current) ph.current.capture("cta_click", { ...c, path: location.pathname });
       };
       document.addEventListener("click", onClick, { capture: true });
-      stop = () => document.removeEventListener("click", onClick, { capture: true });
+      stopClicks.current = () => document.removeEventListener("click", onClick, { capture: true });
     }).catch(() => {});
-    return () => {
-      off = true;
-      stop();
+  };
+  const stop = () => {
+    if (ph.current) { ph.current.opt_out_capturing(); ph.current.reset(); }
+  };
+
+  useEffect(() => {
+    const signal = refusalSignal();
+    const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return null; } })();
+    const verdict = decide({ signal, choice: readChoice(), askFirst: askFirst(tz, navigator.languages ?? [navigator.language]) });
+    if (verdict === "run") start();
+    else if (verdict === "ask") setAsking(true);
+    // the footer's "Privacy choices" reopens the choice (a refusal signal still wins)
+    const onChoices = (e: MouseEvent) => {
+      const el = (e.target as Element | null)?.closest("[data-privacy-choices]");
+      if (!el) return;
+      e.preventDefault();
+      setAsking(true);
     };
+    document.addEventListener("click", onChoices);
+    return () => {
+      document.removeEventListener("click", onChoices);
+      stopClicks.current();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  return null;
+
+  if (!asking) return null;
+  const signal = typeof navigator !== "undefined" && refusalSignal();
+  return (
+    <div role="dialog" aria-label="Privacy choices" style={{ position: "fixed", left: 16, right: 16, bottom: 16, zIndex: 1000, maxWidth: 520, margin: "0 auto", padding: "16px 18px", borderRadius: 14, background: "rgba(12,12,12,0.96)", border: "1px solid rgba(255,255,255,0.12)", color: "#eee", fontSize: 13.5, lineHeight: 1.5 }}>
+      <p style={{ margin: 0 }}>
+        {signal
+          ? "Your browser asks sites not to track you, so analytics stays off here."
+          : "May we count page views and button taps to improve awekn? No cookies, nothing about you, and you can change this any time from Privacy choices."}{" "}
+        <a href="/privacy" style={{ color: "inherit", textDecoration: "underline" }}>Privacy policy</a>
+      </p>
+      <div style={{ display: "flex", gap: 10, marginTop: 12, justifyContent: "flex-end" }}>
+        {signal ? (
+          <button type="button" onClick={() => setAsking(false)} style={btn(false)}>Close</button>
+        ) : (
+          <>
+            <button type="button" onClick={() => { storeChoice("off"); stop(); setAsking(false); }} style={btn(false)}>Decline</button>
+            <button type="button" onClick={() => { storeChoice("on"); start(); setAsking(false); }} style={btn(true)}>Allow</button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function btn(primary: boolean): React.CSSProperties {
+  return { padding: "8px 16px", borderRadius: 999, fontSize: 13, cursor: "pointer", border: primary ? "none" : "1px solid rgba(255,255,255,0.25)", background: primary ? "#f2f2f2" : "transparent", color: primary ? "#0a0a0a" : "#eee" };
 }
