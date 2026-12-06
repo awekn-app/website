@@ -28,7 +28,7 @@ must("sent whether or not notifications are allowed", page.includes("whether or 
 must("Health Connect reads steps and distance only", page.includes("Awekn reads your steps and distance from Google Health Connect"));
 must("no current read of active calories", !page.includes("reads your steps, distance, and active calories burned"));
 must("no on-device-only claim", !/processed on-device only|is processed on your device|The data is processed on your device/.test(page));
-must("HealthKit totals sync", page.includes("HealthKit reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs"));
+must("Apple Health totals sync", page.includes("reads from Apple Health happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs"));
 must("Health Connect totals sync", page.includes("Health Connect reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs"));
 // awekn gap hunt P1 review (2026-11-26): the import's AI step, the Telegram row and the export's name
 // defect 3: the "asks you first" wording only while IMPORT_AI_CHOICE_LIVE is true (the app's switch is released); the
