@@ -3,6 +3,7 @@ import { Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import RecoveryRedirect from "./components/RecoveryRedirect";
+import ProductAnalytics from "./components/ProductAnalytics";
 import { RevealObserver } from "./v4/ui/RevealObserver";
 import { HEADLINE, META_DESCRIPTION, COMPANION } from "./v4/ui/copy";
 import { SITE, APP_STORE, APP_STORE_ID, INSTAGRAM } from "./lib/links";
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <RecoveryRedirect />
         {children}
         <RevealObserver />
+        <ProductAnalytics />
         {/* Vercel's analytics scripts exist only on a Vercel deployment; anywhere else they 404 and log errors */}
         {ON_VERCEL ? (
           <>

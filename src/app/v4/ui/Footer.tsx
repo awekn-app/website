@@ -34,6 +34,11 @@ export function Footer() {
                           <Link href={l.href} className={styles.colLink}>
                             {l.label}
                           </Link>
+                        ) : l.href === "#privacy-choices" ? (
+                          // ProductAnalytics reopens the analytics choice from any [data-privacy-choices] click
+                          <a href={l.href} className={styles.colLink} data-privacy-choices>
+                            {l.label}
+                          </a>
                         ) : (
                           <a href={l.href} className={styles.colLink} rel="noopener">
                             {l.label}

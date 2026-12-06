@@ -15,7 +15,8 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self' blob:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+  // product analytics (components/ProductAnalytics): its ingest host, only when the key is set
+  `connect-src 'self' https://*.supabase.co wss://*.supabase.co${process.env.NEXT_PUBLIC_POSTHOG_KEY ? ` ${new URL(process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com").origin} https://us-assets.i.posthog.com` : ""}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
