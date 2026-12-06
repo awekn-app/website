@@ -73,10 +73,6 @@
   pointer-events: none;
   transition: opacity 160ms var(--ease-micro), transform 160ms var(--ease-micro), visibility 0s linear 160ms;
 }
-/* a phone shows the pill from first paint (before hydration too): the install is the mobile header's one job */
-@media (max-width: 899px) {
-  .pill[data-show="false"] { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
-}
 .login { transition: color 150ms var(--ease-micro), transform 260ms var(--ease-slot); }
 @media (min-width: 900px) {
   .right[data-pill="false"] .login { transform: translateX(var(--pill-shift, 0px)); transition-duration: 200ms; }

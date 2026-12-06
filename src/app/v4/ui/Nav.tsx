@@ -12,15 +12,14 @@ import styles from "./Nav.module.css";
 /**
  * The nav (PLAN section 2 and 3.0). Desktop: the wordmark, Features, Zeno, Plans, Pricing, Log in
  * and the heat pill "Get Awekn". Mobile: the wordmark, the heat pill "Get the app" and the menu key.
- * On desktop the pill shows only while no other heat key is on screen (law 2): every in-page StoreCTA carries
- * data-heat, and one IntersectionObserver watches them. Under 900 px it shows always (PLAN 2, the Hevy lesson: the
- * mobile header key is the install).
+ * At every width the pill shows only while no other heat key is on screen (law 2: one accent per screen): every
+ * in-page StoreCTA carries data-heat, and one IntersectionObserver watches them. On a phone the pill takes over as
+ * soon as the hero's own key scrolls away, so the install is never more than a glance off.
  */
 export function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [heatInView, setHeatInView] = useState(true);
-  const [narrow, setNarrow] = useState(false);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
@@ -60,17 +59,9 @@ export function Nav() {
     };
   }, []);
 
-  // a phone keeps the pill at all times
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 899px)");
-    const on = () => setNarrow(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  const showPill = narrow || !heatInView;
+  const showPill = !heatInView;
 
-  // one heat per viewport (desktop): watch every in-page heat key
+  // one heat per viewport: watch every in-page heat key
   useEffect(() => {
     const visible = new Set<Element>();
     const io = new IntersectionObserver(

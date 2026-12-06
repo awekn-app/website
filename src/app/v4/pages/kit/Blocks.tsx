@@ -38,7 +38,7 @@ export function MoreInAwekn({ after }: { after: FeatureSlug | "zeno" | "plans" |
   const start = Math.max(0, order.indexOf(after as FeatureSlug) + 1);
   const next = [...FEATURES.slice(start), ...FEATURES.slice(0, start)].filter((f) => f.slug !== after).slice(0, 4);
   return (
-    <section className={k.section}>
+    <section className={`${k.section} ${s.moreSection}`}>
       <div className={k.frame}>
         <div className={k.content}>
           <h2 className={k.h2} data-reveal="heading">More in Awekn</h2>
@@ -52,7 +52,7 @@ export function MoreInAwekn({ after }: { after: FeatureSlug | "zeno" | "plans" |
                   </span>
                   {/* the feature's own screen as a still (no more playing clips on a page that already has two) */}
                   <span className={`${s.tileShot} ${f.slug === "web" ? s.tileShotDesk : ""}`}>
-                    <ScreenVideo id={f.hubClip} still smallPoster={f.slug !== "web"} />
+                    <ScreenVideo id={f.hubClip} still />
                   </span>
                 </a>
               </li>

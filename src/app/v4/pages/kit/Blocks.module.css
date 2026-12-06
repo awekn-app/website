@@ -14,11 +14,13 @@
 @media (min-width: 1200px) { .scienceText { font-size: 32px; line-height: 36px; letter-spacing: -0.015em; } }
 .scienceText span { color: var(--text-3); }
 
-/* More in Awekn (4.1 step 6): one row of four linked cards, each with its feature's real screen bleeding off the bottom. */
+/* More in Awekn (4.1 step 6): four linked cards, two across, each with its feature's real screen bleeding off the
+   bottom at a size its numbers read at. The section ends on the cards: the closing's own top space is the only gap. */
+section.moreSection { padding-bottom: 0; }
 .more { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
-@media (min-width: 900px) { .more { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+@media (min-width: 900px) { .more { gap: 20px; } }
 .tile {
-  position: relative; display: flex; flex-direction: column; overflow: hidden; aspect-ratio: 245 / 320;
+  position: relative; display: flex; flex-direction: column; overflow: hidden; aspect-ratio: 512 / 400;
   border-radius: 24px; background: var(--tray); box-shadow: inset 0 0 0 1px var(--hairline);
   transition: background-color 300ms var(--ease-micro);
 }
@@ -34,5 +36,6 @@
 .tileShot { position: absolute; left: 0; right: 0; top: 108px; bottom: 0; overflow: hidden; }
 @media (min-width: 900px) { .tileShot { top: 124px; } }
 .tileShot > figure { position: absolute; left: 50%; top: 0; width: 64%; transform: translateX(-50%); }
+@media (min-width: 900px) { .tileShot > figure { width: 46%; } }
 /* the web app: a desktop screen, anchored left and bleeding off the right */
 .tileShotDesk > figure { left: 20px; width: 220%; transform: none; }

@@ -28,9 +28,9 @@
     "priority": "P0",
     "w": 960,
     "h": 1000,
-    "alt": "A leg session report: \"Held the line, Ravi.\", the muscles it trained on the body map, 7 quad, 5 hamstring and 3.5 glute sets, and the total lifted counting up to 12,540 kg.",
-    "source": "raw2/V05-finish.mp4 14.2 to 18.6 s (decoded time), the report head cropped at y 415, 1256 tall; opens on the report as its total counts up, no dialog",
-    "posterAt": 3.0
+    "alt": "A leg session report: \"Held the line, Ravi.\", the muscles it trained on the body map, 12,540 kg lifted, then a scroll to its share card: Legs A, 53 minutes, 13 sets.",
+    "source": "raw2/V05-finish.mp4 15.3 to 16.9 s (the settled report) then 29.1 to 31.5 s (the scroll to the share card), decoded time, the report head cropped at y 415, 1256 tall; no dialog, no count reset",
+    "posterAt": 0.5
   },
   "V06": {
     "priority": "P0",
@@ -141,7 +141,8 @@
     "priority": "P1",
     "w": 720,
     "h": 1566,
-    "alt": "The body weight trend at 80.7 kg, down 0.8 kg this month, with the trend line, weekly pace and the goal ring."
+    "alt": "The body weight trend at 80.7 kg, down 0.8 kg this month, with the trend line, weekly pace and the goal ring.",
+    "note": "header strip desaturated (the Log key scrolls under its blur); poster at 2.5 s, the trend chart"
   },
   "V21": {
     "priority": "P2",
