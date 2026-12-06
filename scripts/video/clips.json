@@ -219,8 +219,8 @@
     "w": 720,
     "h": 1566,
     "alt": "The home screen on a Sunday morning: \"Good morning, Ravi\", Zeno's note that the barbell row has sat at 80 kg for 5 weeks, the week so far, Legs A next up with Start workout, and the training cards below.",
-    "source": "docs/v4/raw-video raw2/HOME-morning-1207.mp4 (re-captured 2026-12-07 from the current app, wip/int-1206 @ 1d1c68a, QA persona flagship, Expo Go 57 on a fresh iPhone 18 Pro sim, TZ Pacific/Honolulu for the morning greeting) 0.9 s to end",
-    "retime": "scripts/video/retime.py --head 0.6 --hold 1.2: repeated capture frames in scrolls dropped, steady 30 fps; opens and ends on the same top-of-page still",
+    "source": "docs/v4/raw-video raw2/HOME-morning-1207-drag.mp4: re-captured 2026-12-07 from the current app (wip/int-1206 @ 1d1c68a, no play glyph), QA persona flagship, Expo Go 57 on a fresh iPhone 18 Pro sim, TZ Pacific/Honolulu for the morning greeting; one slow drag down the page in the right margin, outside every card so none shows its press state (idb swipe --delta 1), after a warm-up pass",
+    "retime": "scripts/video/scrollcut.py <raw> <master> 470,940,1400,1740: an eased scroll (still beats at the top, at four stops and at the bottom, one eased move back to the top) built from the real captured frames nearest each offset (error under 1 px); first and last frame are the same top-of-page frame",
     "finish": "scripts/video/finish.py --orange --blue --battery: app orange and the blue Pro tick graded to grey, hue-selective; one full battery"
   },
   "V29": {
