@@ -95,8 +95,8 @@
    shown whole and centred, so every word Zeno streams is in the tray for the whole loop */
 .zenoTray > figure { width: 60%; top: 50%; transform: translate(-50%, -50%); }
 @media (max-width: 767px) {
-  .zenoTray { aspect-ratio: 350 / 430; }
-  .zenoTray > figure { width: 70%; top: 50%; }
+  .zenoTray { aspect-ratio: 350 / 500; }
+  .zenoTray > figure { width: 82%; top: 50%; }
 }
 /* a close-up: the square detail centred in the tray, with room round it */
 .detailTray > figure { width: 84%; top: 50%; transform: translate(-50%, -50%); }

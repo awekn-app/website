@@ -52,7 +52,7 @@ export default function FeaturesHub() {
         </div>
       </section>
 
-      <section className={k.section} aria-labelledby="rest-title" style={{ paddingTop: 0 }}>
+      <section className={k.section} aria-labelledby="rest-title" style={{ paddingTop: 0, paddingBottom: 0 }}>
         <div className={k.frame}>
           <div className={k.content}>
             <h2 id="rest-title" className={`${k.h2} ${k.center} ${s.gridHead}`} data-reveal="heading">Everything else, in the same record.</h2>

@@ -196,7 +196,7 @@ export const FEATURES: Feature[] = [
       rows: [
         { title: "Search, even with no signal.", line: "The food database lives on your phone, so search is instant in a basement gym.", clip: "V15" },
         { title: "Or just tell Zeno.", line: "Say what you ate. Zeno asks to log it, and Undo is one tap away.", clip: "V07" },
-        { title: "Answers in your units.", line: "Ask about protein, a cut or a meal, and the numbers come back in your units.", clip: "V09" },
+        { title: "It remembers how you eat.", line: "Tell Zeno once you are vegetarian. It answers dinner against your own protein goal from then on.", clip: "V09" },
       ],
       science: {
         text: "Brand products are entered from their printed labels.",

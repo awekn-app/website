@@ -537,3 +537,111 @@ Re-frame the Zeno clips so words are on screen in the tray for nearly the whole 
   capsules, Take key, tab icon) is now its own grey; posters redone.
 - Gates: tsc, media:check (27 clips), build pass; sweep 38 route-widths (19 routes x 390, 1440): 0 overflow, 0 console
   errors, 0 media errors, 0 broken images.
+
+---
+
+# Final judge, round 8 (v4 @ 811016f), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0, `next start --port 3498` (stopped by port after; worktree
+clean apart from this entry). Playwright (Chrome) at 390x844 and 1440x900 over 19 routes (/, /zeno, /features, all 9
+deep pages, /plans, /plans/upper-lower-4, /pricing, /science, /web, /download, /support), currentTime sampled twice
+per screen; the home Zeno tray screenshotted every 0.5 s through a full V07, V06, V08 cycle at 1440 and 390 (44
+samples each). Every clip measured frame by frame (seam, stutter, blend, head and tail stillness, tail-to-head
+distance); every frame of V06 V07 V08 V09 V29 (mp4 and webm, 10 fps) and all 54 posters run through on-device text
+recognition; a black-band detector run over the Zeno clips; saturated orange and green counted per clip.
+Results: 0 console errors, 0 media errors, 0 broken images, no horizontal overflow, at most 2 videos playing per
+screen. Rendered text and alt text of all 19 routes: no em or en dashes, no vendor names, no slop words, no
+exclamation marks, no emoji, no "AI". Title, meta and OG description carry the headline plus "Smart enough to cite
+its sources." 28 plans confirmed in the app (queries/__tests__/planLibrary.test.ts).
+Evidence: /private/tmp/claude-501/-Users-areeb-Desktop-VenexLabs-awekn-all/844ef4e2-8044-458c-bcfa-969de416c301/scratchpad/judge8/
+(shots/, sheets/, zt/, zt-h1440.png, zt-h390.png, vid/V06-band.png, vid/V06-f42-band.png, vid/V07-card-slice.png,
+vid/V07-jumps.png, vid/V25-tail.png, vid/seams-V25-V20.png, vid/V09-tail.png, vid/V20-V25.png, vid/*-strip.png,
+vid/seam-judder.txt, ocr/zeno.txt, ocr/posters.txt, band2.py, xf.py).
+
+## Verification of "Fixes after round 7"
+
+- Zeno trays, words on screen: VERIFIED. All 44 samples at 1440 and at 390 show Zeno's words; status bar cropped,
+  composer and tab bar gone, one look across V06, V07, V08 (zt-h1440.png, zt-h390.png). The round 7 major is closed.
+- Disclosure line: VERIFIED absent. Text recognition over every frame of V06 V07 V08 V09 V29 (mp4 and webm) and all
+  54 posters: none. But the way it was removed leaves a visible black bar in two clips (item 1 below).
+- V07 one take, no Thinking-to-card splice: VERIFIED (241 frames, no hard cut; header labels change only as the app
+  changes them). V08 think under 0.4 s and full reply in frame: VERIFIED (V08-strip.png).
+- V08 alt and /zeno row: VERIFIED, both now say it recommends.
+- Retimed scrolls: VERIFIED. Stutter frames now 0 in V25, V28, V17, V12, V19, V14 (were 16, 18, 15, 9, 7, 5).
+  Not touched and still stuttering: V23 (4), V20 (4), V29 (4), V06 new cut (3), V09 (2), V08 (1).
+- Loop holds: VERIFIED for V02, V14, V15 (9 still frames at the head) and V12 (27 at the tail).
+- Steps and Supplements graded grey: VERIFIED (V19, V21: 0 orange pixels).
+- /download badge: not changed (stated).
+
+## Verdict: 8.5 / 10. Not a pass.
+
+The round 7 major is truly fixed: Zeno, media #2, now reads as a live chat for the whole loop, and the system,
+order, type, copy and facts still hold the bar. But the bar for video is "plays perfectly", and the new Zeno cut
+introduced a mask artifact in the flagship clip's opening second, plus a ghosted loop that earlier rounds missed.
+A motion designer would see both.
+
+## Blocking
+
+None.
+
+## Major
+
+1. **A black bar slices through Zeno's thread in V06 and V07.** The painted-out disclosure band now lands on
+   content. V06 frames 29 to 51 (about 1.0 to 1.7 s, mp4 and webm): a 30 px black bar cuts the user's question
+   bubble through its third line, "arms in the mirror. why is that? is it", leaving the tops of the glyphs above the
+   bar and the fourth line clipped below (vid/V06-f42-band.png, vid/V06-band.png). V06 is the /zeno hero, the first
+   thing on the flagship page, and plays in the home Zeno tray and on /features, so this shows in the first two
+   seconds every loop. V07 frames 109 to 115 (3.6 to 3.8 s): a 44 px bar cuts the Logged card through "Chicken
+   breast, grilled (skinless)" and "296" (vid/V07-card-slice.png). Fix: only black out rows that actually contain the
+   disclosure (or drop those frames and hold the neighbour), then rerun a band detector (band2.py) and text
+   recognition over every frame.
+
+## Minor
+
+2. **V25 loops on a double exposure.** The last 7 frames of the community feed are a cross-dissolve of two scroll
+   positions: "Push day, heavy singles" ghosted over "Pull, 7,940 kg, Deadlift", with two sets of stats legible at
+   once, then a cut to the head (vid/V25-tail.png, vid/seams-V25-V20.png). It was in the earlier cut too
+   (vid/V25-old-last.png). It is the only clip that ends in motion. Fix: end on a still frame and cut, or run
+   scripts/video/deblend.sh on it.
+3. **/zeno "Your units, any language." plays V09, which shows neither.** The clip is the vegetarian memory and a
+   high-protein dinner in English and grams. The claim is true to the app, but the picture does not show it, and this
+   is the same title-versus-clip gap round 7 raised for V08. Retitle the row to what V09 shows ("It remembers what
+   you told it.") or record a units or language exchange.
+4. V09 holds for 3 s on a line frozen mid-fade: "check the exact protein for" stays grey while "you." is white
+   (vid/V09-tail.png). Hold a frame after the stream settles.
+5. Orange in footage is now uneven: Steps and Supplements were graded grey, but on the same home grid and /features
+   hub the Body tile (V20) shows the app's bright orange Log key beside them (vid/V20-V25.png). Either grade V20's key
+   too or leave all three as the app ships.
+6. Remaining capture stutter: V23 (4 frames), V20 (4), V29 hero side screen (4), V06 (3), V09 (2). Run retime.py
+   on them as was done for the others.
+7. At 390 the Zeno tray shows the whole 720 x 1180 window, so reply text renders at about 8 to 9 CSS px
+   (zt/h390-14.png). Legible on a retina phone, but below reading size; a slightly tighter crop at small widths
+   would read better.
+8. /features at 1440: about 250 px of black between the hub grid and the closing sheet.
+9. Carried: /download uses the brand pill rather than the official store badge; V01 counter reset at the loop
+   (accepted by the builder).
+
+## What makes it a 9
+
+Remove the black band from V06 and V07 so no frame slices a bubble or card (1), and end V25 on a still instead of a
+dissolve (2). Retitle the V09 row (3). Then run the band detector, text recognition and the tail check over every
+clip once more. No re-recording needed.
+
+## Fixes after round 8 (v4 @ 811016f)
+
+- MAJOR, black bars through the thread: the disclosure detector now rejects any dim row that sits on grey (a question
+  bubble or a logged card) and tracks the one line as it only ever moves up, so only the disclosure is ever blacked
+  out. V06, V07, V08, V09 re-cut; a black-bar scan (judge8/band2.py) finds none in mp4 or webm, and on-device text
+  recognition at 15 fps over every frame of the four clips (mp4 and webm) finds no disclosure.
+- V25 ends on a held still: the 7-frame baked dissolve is cut and the clean last frame holds 0.6 s.
+- The V09 rows say what it shows: /zeno "It remembers." (vegetarian, told once, answered weeks later against the 110 g
+  goal); /features/nutrition "It remembers how you eat."
+- V09's hold rests on settled text: in the hold, the reply's last still-fading words finish their fade to white.
+- V20 (Body) graded to the monochrome law like Steps and Supplements; poster on the trend chart.
+- Repeated-frame judder dropped in V23, V20, V29, V06, V09 (retime.py).
+- 390: the Zeno tray is taller (350 / 500) and the chat window 82 percent wide, so reply text reads at about 10 to 11 px.
+- /features 1440: the last grid section has no bottom padding before the closing sheet.
+- Carried, by decision: /download keeps the brand pill (no official badge artwork in the repo or on origin/main, and
+  nothing is downloaded); V01's counter resets at the loop.
+- Gates: tsc, media:check (27 clips), build pass; sweep 38 route-widths: 0 overflow, 0 console errors, 0 media errors,
+  0 broken images.
