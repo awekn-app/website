@@ -1,0 +1,58 @@
+// The privacy page says what the app collects (awekn Android readiness review 2026-11-10, findings 3 and 5; awekn
+// docs/zeno/review/COMPLIANCE_PACK.md 3.4 and docs/ANDROID_PLAY_LISTING.md section 2). Run before publishing:
+//   node scripts/privacy-truth-check.mjs [path/to/privacy/page.tsx]
+// Exit 0 when every line holds; 1 with the failing lines.
+import fs from "node:fs";
+
+const file = process.argv[2] ?? new URL("../src/app/privacy/page.tsx", import.meta.url);
+const page = fs.readFileSync(file, "utf8");
+const fails = [];
+const must = (what, ok) => { if (!ok) fails.push(what); };
+
+// finding 3: location and GPS routes are disclosed (the record screen's GPS-ready preview and the route planner read
+// the position too: app/cardio/record/index.tsx, app/cardio/record/plan.tsx, lib/cardio/gps/routing.ts)
+must("a Location paragraph", page.includes("<strong>Location (optional).</strong>"));
+must("location is read while recording, on the record screen and when planning", page.includes("reads it while you record (and on the record screen beforehand, to show that GPS is ready) and when you plan a route"));
+must("no claim that location is read only while recording", !page.includes("reads it only while that recording runs") && !page.includes("does not read your location at any other time"));
+must("never in the background outside a recording", page.includes("Awekn never reads your location in the background except during a recording you started."));
+must("a planned route starts at the current position", page.includes("If you plan a route, your current position as its start and the destination or distance you pick,"));
+must("precise or approximate", page.includes("You can allow precise or approximate location."));
+must("the route syncs", page.includes("The route is saved with the activity and syncs to our servers"));
+must("the route planner is named", page.includes("openrouteservice"));
+must("openrouteservice is a subprocessor row", page.includes("<strong>openrouteservice</strong> (HeiGIT gGmbH, route planning)"));
+must("cardio sessions carry their route", page.includes("cardio sessions (with the GPS route of any session you record"));
+// finding 1: the device identifier sent for push and sync
+must("a Device identifier paragraph", page.includes("<strong>Device identifier.</strong>"));
+must("sent whether or not notifications are allowed", page.includes("whether or not you allow notifications"));
+// finding 5: Health Connect is steps and distance; the totals sync, not on-device only
+must("Health Connect reads steps and distance only", page.includes("Awekn reads your steps and distance from Google Health Connect"));
+must("no current read of active calories", !page.includes("reads your steps, distance, and active calories burned"));
+must("no on-device-only claim", !/processed on-device only|is processed on your device|The data is processed on your device/.test(page));
+must("HealthKit totals sync", page.includes("HealthKit reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs"));
+must("Health Connect totals sync", page.includes("Health Connect reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs"));
+// awekn gap hunt P1 review (2026-11-26): the import's AI step, the Telegram row and the export's name
+// defect 3: the "asks you first" wording only while IMPORT_AI_CHOICE_LIVE is true (the app's switch is released); the
+// row names Strong and no longer says the step is Hevy only
+const choiceFlag = page.match(/const IMPORT_AI_CHOICE_LIVE = (true|false);/);
+must("the import AI choice flag is declared", !!choiceFlag);
+const askFirst = (page.match(/the app asks you first/g) ?? []).length;
+must("the 'asks you first' wording appears once, behind the flag", askFirst === 1 && /IMPORT_AI_CHOICE_LIVE \? \(\s*<p><strong>Importing from Hevy or Strong\.<\/strong>[^<]*Matching exercise names with AI is optional and the app asks you first/.test(page));
+must("today's wording (no choice) is the flag's other branch", /\) : \(\s*<p><strong>Importing from Hevy or Strong\.<\/strong> Your export file is read on your phone\. If Awekn cannot read some exercise names/.test(page));
+must("the Anthropic row names Hevy or Strong", page.includes("the import's AI step, only when you import a Hevy or Strong file Awekn cannot fully read") && page.includes("if you import from Hevy or Strong, the exercise names in your file"));
+must("the Anthropic row no longer says Hevy only", !page.includes("the Hevy import's AI step"));
+// defect 4: health-consent alerts carry no account id; service alerts are listed
+must("the Telegram row lists service alerts", page.includes("Service alerts (for example a Zeno limit or review access applied to an account) may carry your account identifier and nothing else about you."));
+must("the Telegram row says health-consent alerts carry no id", page.includes("Alerts about health-data consent (a withdrawal, or an erasure running late) carry no account identifier."));
+// the export row's name as the app shows it
+must("no stale 'Export Data' row name", !page.includes("Settings &gt; Account &gt; Export Data"));
+// defect 5: Zeno's free taste is described
+must("3A describes the free taste", page.includes("without a subscription you get a free taste, a few of Zeno's suggested questions answered each month"));
+
+// house rule: no em or en dash characters in the new words
+must("no em or en dash character", !/[–—]/.test(page));
+
+if (fails.length) {
+  console.error(`privacy-truth-check: ${fails.length} failed\n- ` + fails.join("\n- "));
+  process.exit(1);
+}
+console.log("privacy-truth-check: all lines hold");
