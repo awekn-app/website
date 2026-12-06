@@ -9,9 +9,9 @@ import t from "../../patterns/type.module.css";
 import s from "./sections.module.css";
 
 const CARDS: { title: string; line: string; id: MediaId; href: string; focus: number }[] = [
-  { title: "Food", line: "15,052 foods, searched offline, in the portions people eat.", id: "V15", href: "/features/nutrition", focus: 0.17 },
+  { title: "Food", line: "15,052 foods, searched offline, in the portions people eat.", id: "V15", href: "/features/nutrition", focus: 0.055 },
   { title: "Runs", line: "Runs, walks and rides on GPS, next to your lifts.", id: "V16", href: "/features/runs", focus: 0.3 },
-  { title: "Steps", line: "Every day against your goal, read from Apple Health.", id: "V19", href: "/features/steps", focus: 0.1 },
+  { title: "Steps", line: "Every day against your goal, read from Apple Health.", id: "V19", href: "/features/steps", focus: 0.155 },
   { title: "Body", line: "Your weight as a trend, read back to you plainly.", id: "V20", href: "/features/body", focus: 0.1 },
   { title: "Supplements", line: "Your stack as a capsule tray. Tap a dose to log it.", id: "V21", href: "/features/body", focus: 0.12 },
   { title: "Powerlifting", line: "Today's squat, bench and deadlift, with plates per side.", id: "V22", href: "/features/powerlifting", focus: 0.13 },

@@ -82,7 +82,7 @@
 @media (min-width: 1200px) {
   :root {
     --pad: 20px;
-    --section-y: 160px;
+    --section-y: 128px;
     --hero-top: 200px;
     --head-gap: 80px;
     --card-pad: 40px;

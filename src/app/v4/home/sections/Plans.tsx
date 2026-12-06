@@ -1,4 +1,5 @@
-// 3.6 Plans, the science section: the library clip, and five of its references set like a page of footnotes.
+// 3.6 Plans, the science section: the library clip on the left; the head and five of its references on the right,
+// set like a page of footnotes, so the section is one composed spread with no empty half.
 // The counts, numbers and years come from the synced plan catalog (planRefs.ts); each links to its source on /science.
 import Link from "next/link";
 import { PhoneTray } from "../../patterns/PhoneTray";
@@ -15,14 +16,14 @@ export function Plans() {
     <section className={t.section} id="plans" aria-labelledby="plans-h">
       <div className={t.frame}>
         <div className={t.content}>
-          <Head
-            id="plans-h"
-            className={t.headGap}
-            title={`${PLAN_COUNT} plans. Every one cites its sources.`}
-            line="Push pull legs, upper lower, full body, bring up a muscle, glute focus, and plans for 45 minutes or two days a week. Apply one in a tap; on Free it uses one of your 3 splits."
-            actions={<Button href="/plans">Browse the plans</Button>}
+            <div className={s.plansGrid}>
+            <Head
+              id="plans-h"
+              className={s.plansHead}
+              title={`${PLAN_COUNT} plans. Every one cites its sources.`}
+              line="Push pull legs, upper lower, full body, bring up a muscle, glute focus, and plans for 45 minutes or two days a week. Apply one in a tap; on Free it uses one of your 3 splits."
+              actions={<Button href="/plans">Browse the plans</Button>}
           />
-          <div className={`${t.grid12} ${s.plansGrid}`}>
             <Reveal kind="tray" className={s.plansMedia}>
               <PhoneTray id="V14" />
             </Reveal>

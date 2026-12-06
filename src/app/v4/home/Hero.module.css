@@ -1,7 +1,7 @@
 /* The home hero (PLAN 3.1): the headline with two living slots, the companion line, two keys, the
    caption, then the real app in a graphite tray. */
-.hero { padding-top: var(--hero-top); padding-bottom: 40px; }
-@media (min-width: 768px) { .hero { padding-bottom: 64px; } }
+.hero { padding-top: var(--hero-top); padding-bottom: 0; }
+@media (min-width: 768px) { .hero { padding-bottom: 0; } }
 .copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .title { max-width: none; }
 /* on tablet and up the line breaks after the first slot: "The World's Smartest [] / Gym and Fitness [] App" */
@@ -120,22 +120,24 @@
 .side {
   display: none;
 }
-@media (min-width: 768px) {
+/* the side screens sit whole inside the tray, with padding at the outer edge: a word is never sliced by the tray's
+   edge. Each is as wide as the room between the centre phone and the tray edge allows, up to its cap. */
+@media (min-width: 1000px) {
   .side {
     display: block;
     position: absolute;
     top: 24px;
-    width: 300px;
+    width: min(300px, calc(50% - 170px - 32px - 28px));
     opacity: 0.5;
     z-index: 1;
     /* cut under the status bar, like the centre: the fold shows each side screen's content */
     transform: translateY(-9%);
   }
-  .left { right: calc(50% + 170px + 40px); }
-  .right { left: calc(50% + 170px + 40px); }
+  .left { right: calc(50% + 170px + 32px); }
+  .right { left: calc(50% + 170px + 32px); }
 }
 @media (min-width: 1200px) {
-  .side { width: 390px; top: 24px; }
-  .left { right: calc(50% + 195px + 48px); }
-  .right { left: calc(50% + 195px + 48px); }
+  .side { width: min(340px, calc(50% - 195px - 40px - 32px)); }
+  .left { right: calc(50% + 195px + 40px); }
+  .right { left: calc(50% + 195px + 40px); }
 }

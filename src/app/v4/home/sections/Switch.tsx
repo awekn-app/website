@@ -1,5 +1,5 @@
-// 3.10 Switch: two steps to bring a history across beside the import itself playing (V23: the finished screen, then
-// the file chosen, the names matched and 42 workouts in), then the web companion in one line.
+// 3.10 Switch: two steps to bring a history across beside the import itself playing (V23: the import screen, the
+// export read, the split and names matched, then the history in; Awekn screens only, no system file picker), then the web companion in one line.
 import Link from "next/link";
 import { Head } from "./Head";
 import { PhoneTray } from "../../patterns/PhoneTray";

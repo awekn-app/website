@@ -130,7 +130,8 @@
     "priority": "P1",
     "w": 720,
     "h": 1566,
-    "alt": "The steps goal card at 22,575 against a 12,000 goal, then the daily steps chart."
+    "alt": "The steps goal card at rest, 22,575 against a 12,000 goal, then the daily steps chart moving from the week to the month, two months and active minutes.",
+    "source": "raw/06-steps.mp4 0 to 4.3 s, then raw/06-steps-charts.mp4 1.0 to 8.2 s (scripts/video/splice.sh), the header strip desaturated so no orange shows through its blur"
   },
   "V20": {
     "priority": "P1",
@@ -154,8 +155,9 @@
     "priority": "P1",
     "w": 720,
     "h": 1566,
-    "alt": "Import from Hevy: the finished screen reads \"Your history is here\", 42 workouts and 672 sets, then the export file is chosen, read, all 15 exercise names are matched and 42 workouts import.",
-    "source": "docs/v4/raw-video loops-v2 V23: raw2/V23-import.mp4, static waits cut, starts on the done screen"
+    "alt": "Import from Hevy: Bring your whole training history, the export is read (42 workouts, 672 sets), the Hevy split and all 15 matched exercise names, then \"Your history is here\".",
+    "source": "raw2/V23-import.mp4 0-1.4, 30.0-31.9, 34.9-36.4, 41.4-45.2, 62.3-64.2 s (decoded time, scripts/video/splice.sh): no system file picker",
+    "posterAt": 11.0
   },
   "V24": {
     "priority": "P1",

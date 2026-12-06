@@ -1,27 +1,33 @@
 /* The fact row (PLAN 3.2): Mobbin's logo wall with facts instead of logos. Each slot holds both
    groups in one grid cell (no layout shift); the visible one blurs out, the next comes into focus,
    left to right, 60 ms apart. */
-.wrap { padding-block: 48px 24px; }
-@media (min-width: 768px) { .wrap { padding-block: 72px 40px; } }
+.wrap { padding-top: 32px; }
+@media (min-width: 768px) { .wrap { padding-top: 40px; } }
+/* a hairline band: three cells with rules between them, set at reading size so the row has weight under the tray */
 .row {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  align-items: stretch;
   text-align: center;
+  border-block: 1px solid var(--hairline);
 }
+.row > li + li { border-top: 1px solid var(--hairline); }
 @media (min-width: 900px) {
-  .row { flex-direction: row; justify-content: center; gap: 56px; }
+  .row { flex-direction: row; }
+  .row > li { flex: 1 1 0; }
+  .row > li + li { border-top: 0; border-left: 1px solid var(--hairline); }
 }
-.slot { display: grid; }
+.slot { display: grid; place-items: center; padding: 20px 16px; }
+@media (min-width: 900px) { .slot { padding: 32px 24px; } }
 .fact {
+  max-width: 100%;
   grid-area: 1 / 1;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 24px;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--text-2);
-  white-space: nowrap;
+  letter-spacing: 0;
+  color: var(--text);
+  text-wrap: balance;
   font-variant-numeric: tabular-nums lining-nums;
   transition:
     opacity 400ms var(--ease-reveal) var(--in-delay, 0ms),
@@ -34,3 +40,4 @@
     opacity 200ms var(--ease-micro) var(--out-delay, 0ms),
     filter 200ms var(--ease-micro) var(--out-delay, 0ms);
 }
+@media (min-width: 1200px) { .fact { font-size: 19px; line-height: 28px; } }
