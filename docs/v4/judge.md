@@ -877,3 +877,121 @@ Preload the next clip in a sequence and fade it in only once it has seeked, with
 clips (1); match the tray to each clip's height or give V08 the full window (2). Then rerun the throttled handover
 capture (hand.cjs with throttle) at both widths. Items 3 to 6 are small re-cuts in zeno-frame.py and finish.py; the
 footage and the window path are now right.
+
+## Fixes after round 10 (v4 @ 629f404, wave 1206 lane site)
+
+1. Handover (Major 1): a sequence parks the next clip (preload auto, seeked to 0.05 s) as soon as the current one starts;
+   onEnded holds the dip until the incoming clip has readyState >= 2 and has finished seeking to 0.05 s (seeked,
+   loadeddata, canplay), then fades it in. Every clip's first play starts at its posterAt, so the poster and the first
+   moving frame are the same frame. Throttled capture (6 Mbps, 60 ms, cache off) at 1440 and 390: every handover goes
+   end hold, dip, opening still; no end-state frame of the incoming clip is ever shown.
+2. Tray shape (Minor 2): one frame for the whole sequence, sized to the tallest clip; when V08 (720 x 630) is active
+   the frame eases its height over 300 ms during the dip (V08 stays centred in the tray).
+3. V08 status (Minor 3): zeno-frame.py --rest-status switches the header line on one frame (from the start of the last
+   status change), rest status from raw 3.3 s.
+4. V09 (Minor 4): starts at raw 5.36 s, after the send settles; the opening still is the resting bubble.
+5. V07 / V06 rest (Minor 5): end alignment moves the final rest so the fade lands in a line gap (V07 36 px, V06 2 px).
+6. Blue (Minor 6): finish.py --blue grades iOS system blue to grey on V01, V27 and V15; --paint removes the language
+   label on V15's space bar.
+7. Single clips (Minor 7): first play starts at posterAt; posters re-cut.
+
+# Final judge, round 11 (v4 @ 629f404), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0, `next start --port 3620` (stopped by port after; worktree
+unchanged apart from this entry). Playwright (Chrome headless) at 390x844 and 1440x900 over 19 routes (/, /zeno,
+/features, all 9 deep pages, /plans, /plans/upper-lower-4, /pricing, /science, /web, /download, /support), currentTime
+sampled twice per screen. Home Zeno tray under a throttled network (6 Mbps, 60 ms, cache disabled) at both widths,
+three ways: a requestAnimationFrame trace inside the page (frame top and height, every video's time, readyState,
+paused and computed opacity on every changed frame, 40 s, two full V07 > V06 > V08 cycles), a CDP screencast of the
+same run (829 and 960 frames, cropped to the tray), and element screenshots with a state log. Every clip measured with
+fresh numpy stats (seam, head and tail holds, stutter, jumps, orange, gold, green, blue); poster versus the frame at
+posterAt and at 0.05 s for all 27 clips; the clipped-line disclosure match (tools/zcheck.py) over V06 V07 V08 V09 mp4
+and webm; on-device text recognition, plain and gamma-boosted, over every frame of V06 V07 V08 V09 V29 (mp4 and webm,
+1,726 frames each pass) plus header crops; frame strips of V07, V08, V09 headers; V06 r10 versus r11 end frame.
+Results: 0 console errors, 0 media errors, 0 broken images, no horizontal overflow, at most 2 videos playing per
+screen. Rendered text, alt, title, meta and OG description of all 19 routes: no em or en dashes, no vendor names, no
+slop words, no exclamation marks, no emoji, no "AI", no "AI coach", no disclosure line.
+Evidence: /private/tmp/w1206-site/judge11/ (build.log, report-a.json, report-b.json, text.json, shots/,
+sheets/route-*.png, raf1440.txt, raf390.txt, rec/ (screencast frames + logs), sheets/h1440-*.png, sheets/h390-*.png,
+sheets/v06-rest-bottom-390.png, hand/, vid/stats.jsonl, vid/poster.txt, vid/zcheck.txt, vid/V07-status-zoom.png,
+vid/V07-hdr-45-110.png, vid/V08-hdr-25-70.png, vid/V09-head.png, vid/V06-bottom-r10-vs-r11.png, vid/V07-last.png,
+vid/V15-kb.png, ocr/, raf.cjs, rec.cjs, hand.cjs, sheet.py, poster.py).
+
+## Verification of "Fixes after round 10"
+
+1. Handover (Major 1): VERIFIED at 1440 and 390, throttled, cache off. The rAF trace over four handovers per width
+   shows the outgoing clip reaching opacity 0.00 before the incoming one leaves 0 (0 frames with two clips visible),
+   the incoming clip already at readyState 4 and seeked to 0.05 s (V06 parked while V07 plays; V08 parked by 6.4 s,
+   needed at 11.8 s), and the incoming clip shown from t = 0.23 to 0.36 s, inside its 0.3 to 0.43 s opening still. The
+   screencast never shows an end-state frame of the incoming clip and never a snap: V07 end hold > black > V06 opening
+   ("Thinking it through", question bubble). The round 10 failure (poster at readyState 1, then a cut) is gone.
+2. Tray shape (Minor 2): PARTLY. On home the frame now eases height over 300 ms (591 > 316 px at 1440, 470 > 251 at
+   390, smooth ease-out, no jump), so the snap is gone. But "V08 sits at the top, nothing floats" is not what renders:
+   `.frame` is `top: 50%; translateY(-50%)`, so V08 is a short card floating in the middle of the tall tray with 138 px
+   (1440) or 110 px (390) of empty tray above and below, and during the fade-out V06's text slides down about 120 px
+   with the shrinking frame (V08 slides up on the way out). On /zeno the V08 row is unchanged: a short card centred in
+   a full-height tray (shots/zeno-1440-02.png). Item 2 below.
+3. V08 status (Minor 3): VERIFIED. "Thinking it through" switches to "your training companion" on one frame (frame
+   40); no double exposure (vid/V08-hdr-25-70.png). The same defect remains in V07 and V09, which were not given the
+   treatment (item 1 below).
+4. V09 (Minor 4): VERIFIED. Frames 0 to 9 are the settled "What's a good high protein dinner" bubble; no ghost.
+5. V07 / V06 rest (Minor 5): VERIFIED for V07 (the top line of the 3.5 s hold is fully legible, vid/V07-last.png).
+   V06's rest exposes a different, pre-existing flaw at its bottom edge (item 3 below).
+6. Blue (Minor 6): VERIFIED. Blue pixels 0 on every frame of V01, V15, V27 (was 109, n/a, 113); V15's space bar is
+   blank, Search key grey (vid/V15-kb.png).
+7. Single clips (Minor 7): VERIFIED. Poster versus the frame at posterAt: 0.2 to 0.8 mean difference on all 27 clips
+   (V21 and V25 at posterAt 0 match the 0.05 s start the player uses, 1.6 and 0.3).
+- Also re-checked: disclosure 0 hits (template match whole, top half, bottom half, contrast x3, V06 V07 V08 V09 mp4
+  and webm; text recognition plain and boosted over every frame of V06 V07 V08 V09 V29); window path no reversal,
+  largest step 42 px inside V06's eased glide; stutter 0 on all 27 clips; app orange 0 outside V01 to V04.
+
+## Verdict: 9 / 10. Pass.
+
+The round 10 Major is properly fixed: on a throttled connection the flagship Zeno tray now hands over end hold, dip,
+opening still, every time, at both widths, with no end-state frame, no snap and never two screens at once. Laws, copy,
+facts, order and system hold across 19 routes and 27 clips. What is left is footage-level polish a studio would still
+clean before a launch film, but none of it reads as AI-made or broken: the app's own status crossfades in V07 and V09,
+V06's cramped last frame, and V08's short window floating in a tall tray.
+
+## Blocking
+
+None.
+
+## Major
+
+None.
+
+## Minor
+
+1. **V07 and V09 header status double-exposes (same as round 10 item 3, fixed only in V08).** V07 frames 56 to 77:
+   "your t..." truncated, "Got it" over "your t...", "Logging your food" over "Thinking it through", "Loggi..." over
+   "Got it", "Got it" with a ghost "ng" (vid/V07-status-zoom.png). V09 frame 10: "Got it" with "ng" in the header and
+   "Thinking" over "Got it" in the thread (vid/V09-head.png; text recognition reads "Got iting"). Fix: run
+   zeno-frame.py --rest-status style one-frame switches on V07 (each status change) and V09, like V08.
+2. **V08 floats.** Home: the frame is centred (`.frame { top: 50%; transform: translateY(-50%) }`), so V08 is a short
+   card with a quarter of the tray empty above and below, and the outgoing clip slides with the shrinking frame.
+   /zeno: the V08 row is a short card in a tall tray. Fix: give V08 the same 720 x 1180 window (thread at the top,
+   empty composer ground below, as the app shows it), so every Zeno window is one height and the frame never resizes;
+   or at least anchor `.frame` at `top: 0` and size the /zeno V08 tray to its clip.
+3. **V06 rests cramped and clipped at the bottom.** The 2.6 s end hold (home tray and the /zeno hero) has "How Zeno
+   decided" touching the top of the "Make that change" and "Full review" pills, and the pills about 4 px from the
+   window's bottom edge, so the rounded corner cuts the "Make that change" pill (sheets/v06-rest-bottom-390.png,
+   shots/zeno-1440-01.png). Pre-existing (identical in r10, vid/V06-bottom-r10-vs-r11.png). Fix: end the window path
+   about 40 px lower (thread scrolled up) so the pills sit 24 px or more above the bottom edge, or end before the app's
+   "How Zeno decided" row expands onto the pills.
+4. **The first cycle of the home tray starts V07 at 1.7 s.** The first play starts at posterAt, so a first-time visitor
+   meets the answer already written and never sees Zeno stream it until the second cycle (17 s later). Fix: for the
+   first clip of a sequence, use a poster of its 0.05 s opening still (the question sent, "Thinking it through") and
+   start there, keeping posterAt only for single clips.
+5. In-thread app crossfades ("Chicken" over "Thinking it through", V07 2 frames after the opening) are the app's real
+   animation; acceptable, noted only.
+6. Carried, by decision (outside the builder's control): /download brand pill until Apple's badge file is added at
+   public/v4/brand/app-store-badge.svg (founder consent for the download); V28 play glyph on "Start workout" needs an
+   app recapture; V01 counter reset at the loop; hard loop cuts on stillness (V18's first play is its 0.6 s end hold,
+   then the loop cut).
+
+## What makes it a 9
+
+It is a 9 now. To make it a 9.5: one-frame status switches on V07 and V09 (1), one window height for every Zeno clip
+so nothing floats or resizes (2), and V06 ending with clear ground under its pills (3). All three are re-cuts in
+zeno-frame.py and one CSS line; no recapture.
