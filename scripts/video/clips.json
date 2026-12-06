@@ -28,8 +28,8 @@
     "priority": "P0",
     "w": 960,
     "h": 1000,
-    "alt": "A leg session finishes past the unticked-sets check into its report: \"Held the line, Ravi.\", the muscles it trained on the body map, 7 quad, 5 hamstring and 3.5 glute sets, and 12,540 kg lifted in total.",
-    "source": "raw/12-finish-report.mp4, the sheet 1.0 to 2.15 s then the settled report 3.3 s on, a close crop of the report's head (y 415, 1256 tall) so the demo session's one-minute length is not in shot",
+    "alt": "A leg session report: \"Held the line, Ravi.\", the muscles it trained on the body map, 7 quad, 5 hamstring and 3.5 glute sets, and the total lifted counting up to 12,540 kg.",
+    "source": "raw2/V05-finish.mp4 14.2 to 18.6 s (decoded time), the report head cropped at y 415, 1256 tall; opens on the report as its total counts up, no dialog",
     "posterAt": 3.0
   },
   "V06": {
@@ -47,7 +47,8 @@
     "alt": "Zeno is told 200 g of chicken breast was eaten for lunch, asks how it was cooked, and on yes logs it to Lunch with an Undo.",
     "rotatedAt": 6.2,
     "mask": "450:128:158:62 (quota chip)",
-    "hold": 3
+    "hold": 3,
+    "seam": "mid-loop dissolve dropped and the disclosure line masked (scripts/video/zeno-fix.py)"
   },
   "V08": {
     "priority": "P0",
@@ -56,7 +57,8 @@
     "alt": "Zeno is asked for more back work and changes the split: two more row sets on each pull day, from the lifter's own volume.",
     "rotatedAt": 3.3,
     "mask": "450:128:158:62 (quota chip)",
-    "hold": 3
+    "hold": 3,
+    "seam": "mid-loop dissolve dropped and the disclosure line masked (scripts/video/zeno-fix.py)"
   },
   "V09": {
     "priority": "P1",
@@ -65,7 +67,8 @@
     "alt": "Zeno remembers the lifter is vegetarian and answers a high-protein dinner question against their 110 g protein goal.",
     "rotatedAt": 5.6,
     "mask": "450:128:158:62 (quota chip)",
-    "hold": 3
+    "hold": 3,
+    "seam": "mid-loop dissolve dropped and the disclosure line masked (scripts/video/zeno-fix.py)"
   },
   "V10": {
     "priority": "P0",
@@ -97,7 +100,8 @@
     "w": 720,
     "h": 1566,
     "alt": "The built-in plans library scrolls, Push Pull Legs 3x opens with its week and cycle, ready to create.",
-    "posterAt": 5.2
+    "posterAt": 5.2,
+    "note": "first 9 frames dropped (scripts/video/trimhead.sh): opens on Plans at rest"
   },
   "V15": {
     "priority": "P0",
@@ -156,8 +160,8 @@
     "w": 720,
     "h": 1566,
     "alt": "Import from Hevy: Bring your whole training history, the export is read (42 workouts, 672 sets), the Hevy split and all 15 matched exercise names, then \"Your history is here\".",
-    "source": "raw2/V23-import.mp4 0-1.4, 30.0-31.9, 34.9-36.4, 41.4-45.2, 62.3-64.2 s (decoded time, scripts/video/splice.sh): no system file picker",
-    "posterAt": 11.0
+    "source": "raw2/V23-import.mp4 0-1.4, 31.3-32.0, 34.9-36.4, 41.4-45.2, 62.3-64.2 s (decoded time, scripts/video/splice.sh): no system file picker, the export read shown settled",
+    "posterAt": 9.6
   },
   "V24": {
     "priority": "P1",
@@ -190,6 +194,7 @@
     "w": 720,
     "h": 1566,
     "alt": "Zeno is told a session was skipped because work ran late, answers that one missed session costs little and the real gap is 3.5 sessions a week against 6, then is asked when to train and replies from the times the sessions have actually run.",
-    "source": "docs/v4/raw-video loops-v2 V08c: raw2/z13-schedule.mp4 4.2 to 7.2 s, then 7.6 to 9.37 s plus a 3 s hold"
+    "source": "docs/v4/raw-video loops-v2 V08c: raw2/z13-schedule.mp4 4.2 to 7.2 s, then 7.6 to 9.37 s plus a 3 s hold",
+    "seam": "mid-loop dissolve dropped and the disclosure line masked (scripts/video/zeno-fix.py)"
   }
 }

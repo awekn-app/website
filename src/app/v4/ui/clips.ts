@@ -10,7 +10,7 @@ const NEAREST: Partial<Record<MediaId, MediaId[]>> = {};
 
 /**
  * A real still for a clip with no recorded stand-in yet. V24 (the web app on a desktop) is a current screenshot of
- * app.awekn.com's Splits page, dated 6 December, cropped to the sidebar and the active split: no account row, and no
+ * app.awekn.com's Splits page, dated 6 December, cropped to the sidebar and the active split (the previous splits are painted out): no account row, and no
  * orange key next to the page's own heat.
  */
 export const STILLS: Partial<Record<MediaId, { src: string; small: string; w: number; h: number; alt: string }>> = {
@@ -19,7 +19,7 @@ export const STILLS: Partial<Record<MediaId, { src: string; small: string; w: nu
     small: "/v4/still/web-splits-544.webp",
     w: 1088,
     h: 728,
-    alt: "The web app's Splits page in a desktop browser: the sidebar, the active upper lower split with its four days and the next session up, and the previous splits below.",
+    alt: "The web app's Splits page in a desktop browser: the sidebar, the active upper lower split with its four days and the next session up.",
   },
 };
 

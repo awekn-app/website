@@ -344,7 +344,7 @@ export const FEATURES: Feature[] = [
       rows: [
         { title: "Pick the file, keep the years.", line: "Export from Hevy or Strong, choose the file, and your sets, dates and exercises come with you.", clip: "V23" },
       ],
-      ask: { lead: "Then ask Zeno what it sees in your last year of training.", grey: "" },
+      ask: { lead: "Then ask Zeno what it sees in your imported history.", grey: "" },
       faq: [
         { q: "What comes across?", a: "Your workouts, with their dates, exercises, sets, weights and reps." },
         { q: "What if an exercise name is not recognised?", a: "On a Hevy import, Awekn matches names it does not recognise to the right exercise for you, on any plan." },
