@@ -2,10 +2,11 @@
 import { Head } from "./Head";
 import { Button, StoreCTA } from "../../ui";
 import t from "../../patterns/type.module.css";
+import s from "./sections.module.css";
 
 export function PricingTeaser() {
   return (
-    <section className={t.section} id="pricing" aria-labelledby="pricing-h">
+    <section className={`${t.section} ${s.endsOnText}`} id="pricing" aria-labelledby="pricing-h">
       <div className={t.frame}>
         <div className={t.content}>
           <Head

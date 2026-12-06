@@ -9,7 +9,7 @@ import s from "./sections.module.css";
 
 export function Switch() {
   return (
-    <section className={t.section} id="switch" aria-labelledby="switch-h">
+    <section className={`${t.section} ${s.endsOnText}`} id="switch" aria-labelledby="switch-h">
       <div className={t.frame}>
         <div className={t.content}>
           <div className={`${t.grid12} ${s.switchGrid}`}>

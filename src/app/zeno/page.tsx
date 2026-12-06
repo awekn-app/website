@@ -78,7 +78,7 @@ export default function ZenoPage() {
           <div className={k.content}>
             <div className={s.gridHead}>
               <h2 id="ask-title" className={k.h2} data-reveal="heading">Ask it anything about your training.</h2>
-              <p className={k.lead} data-reveal="line">These are the questions it gets every day. It answers from your own sets, meals and weigh-ins.</p>
+              <p className={k.lead} data-reveal="line">Try questions like these. It answers from your own sets, meals and weigh-ins.</p>
             </div>
             <PromptGrid prompts={ZENO_PROMPTS} />
             <p className={`${k.caption} ${s.after}`}>{ZENO_PLAN_LINE}</p>

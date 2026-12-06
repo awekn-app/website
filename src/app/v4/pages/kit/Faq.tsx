@@ -9,7 +9,7 @@ export type { QA };
  * A page's questions section: the title on the left on wide screens (the Mobbin pricing FAQ), the shared
  * FaqList on the right (native <details>, with its FAQPage JSON-LD built from the same strings).
  */
-export function Faq({ items, title = "Questions", aside }: { items: QA[]; title?: string; aside?: ReactNode }) {
+export function Faq({ items, title = "Questions, answered.", aside }: { items: QA[]; title?: string; aside?: ReactNode }) {
   return (
     <section className={k.section} aria-labelledby="faq-title">
       <div className={k.frame}>
