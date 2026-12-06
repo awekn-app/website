@@ -510,3 +510,30 @@ None.
 
 Re-frame the Zeno clips so words are on screen in the tray for nearly the whole cycle (1), and bridge the V07 splice
 (2). No re-recording needed.
+
+## Fixes after round 7 (v4 @ 6803f96)
+
+- MAJOR, Zeno trays: V06, V07, V08 (and V09, for one look in the /zeno scroller) are re-cut from the raw takes by
+  scripts/video/zeno-frame.py as chat windows, 720 x 1180: the status bar is cropped off (one look, no battery glyph),
+  the header stays (quota chip painted out), and under it a window that pins the question just below the header
+  while the reply streams, then follows the newest line exactly as the app scrolls. Tab bar and composer are dropped.
+  The disclosure line is never in the window while pinned and is blacked out wherever it shows after. The Zeno tray
+  shows the whole clip, centred (home and every PhoneTray holding a chat clip), so Zeno's words are on screen for the
+  whole loop at 390 and 1440.
+- V07 starts as the answer streams in and runs as one take to the Logged card (no splice, so no Thinking-to-card cut),
+  then holds 3 s. V08's thinking is under 0.4 s and its full reply sits inside the tray. Posters redone on a frame with
+  the question and the answer (V07 1.4 s, V08 2.2 s, V06 3.6 s, V09 1.1 s).
+- V08's alt and the /zeno row now say what the clip shows: "It answers from your numbers." Ask for more back work; it
+  counts your hard sets over the last 4 weeks, then says what to add and on which day. V07's row: "Say yes and it
+  lands in your day, with Undo."
+- Judder: scripts/video/retime.py drops the single repeated capture frames inside scrolls (a frame that barely moves
+  while both neighbours move) and re-times at a steady 30 fps: V25 (18 dropped), V28 (19), V17 (15), V12 (10), V19 (7),
+  V14 (5). V06 is a new cut.
+- Loop restarts: V05, V27, V23 already end on 0.9 s or more of still and open on still, so they are untouched;
+  V15, V14, V02 now open on a 0.3 s still, and V12 ends on 0.9 s, so every listed loop cut lands on stillness.
+- /download: no official App Store badge artwork exists in the repo or on origin/main, and nothing was downloaded, so
+  the brand pill stays.
+- Steps (V19) and Supplements (V21): graded to the monochrome law (scripts/video/grade.sh): the app orange (step bar,
+  capsules, Take key, tab icon) is now its own grey; posters redone.
+- Gates: tsc, media:check (27 clips), build pass; sweep 38 route-widths (19 routes x 390, 1440): 0 overflow, 0 console
+  errors, 0 media errors, 0 broken images.

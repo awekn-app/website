@@ -9,7 +9,8 @@
     "priority": "P0",
     "w": 720,
     "h": 1566,
-    "alt": "A 115 kg bench set beats the heaviest yet and the gold record mark lands on its row: plus 5 kg over the best."
+    "alt": "A 115 kg bench set beats the heaviest yet and the gold record mark lands on its row: plus 5 kg over the best.",
+    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness"
   },
   "V03": {
     "priority": "P0",
@@ -35,40 +36,38 @@
   "V06": {
     "priority": "P0",
     "w": 720,
-    "h": 1566,
-    "alt": "Zeno is asked why the upper back lags behind the chest and arms, answers as it streams from four weeks of workouts, the split, calories and weight, lists those sources and offers to make the change.",
-    "source": "docs/v4/raw-video loops-v2 V06b: raw2/z10-backlag.mp4 3.95 to 7.54 s plus a 3 s hold, disclosure line and quota chip masked",
-    "mask": "quota chip painted out at record time"
+    "h": 1180,
+    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header kept with the quota chip painted out, the thread pinned under the header while the reply streams, disclosure line never shown",
+    "alt": "Zeno is asked why the upper back lags behind the chest and arms, and answers as it streams from four weeks of workouts, the split, calories and weight, then lists those sources and offers to make the change.",
+    "source": "raw2/z10-backlag.mp4 4.05 to 7.54 s plus a 3 s hold",
+    "posterAt": 3.6
   },
   "V07": {
     "priority": "P0",
     "w": 720,
-    "h": 1566,
-    "alt": "Zeno is told 200 g of chicken breast was eaten for lunch, asks how it was cooked, and on yes logs it to Lunch with an Undo.",
-    "rotatedAt": 6.2,
-    "mask": "450:128:158:62 (quota chip)",
-    "hold": 3,
-    "seam": "mid-loop dissolve dropped and the disclosure line masked (scripts/video/zeno-fix.py)"
+    "h": 1180,
+    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header kept with the quota chip painted out, the thread pinned under the header while the reply streams, disclosure line never shown",
+    "alt": "Zeno answers a lunch of 200 g chicken breast with its calories and protein and asks how it was cooked; on yes it logs it to Lunch with an Undo.",
+    "source": "raw2/z07-chicken.mp4 5.4 to 10.44 s in one take (no splice) plus a 3 s hold",
+    "posterAt": 1.4
   },
   "V08": {
     "priority": "P0",
     "w": 720,
-    "h": 1566,
-    "alt": "Zeno is asked for more back work and changes the split: two more row sets on each pull day, from the lifter's own volume.",
-    "rotatedAt": 3.3,
-    "mask": "450:128:158:62 (quota chip)",
-    "hold": 3,
-    "seam": "mid-loop dissolve dropped and the disclosure line masked (scripts/video/zeno-fix.py)"
+    "h": 1180,
+    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header kept with the quota chip painted out, the thread pinned under the header while the reply streams, disclosure line never shown",
+    "alt": "Asked for more back work, Zeno reads the lifter's own volume, 9 hard sets a week, and recommends 2 more barbell row sets on each pull day.",
+    "source": "raw2/z08-moreback.mp4 3.75 to 5.64 s (under 0.4 s of Thinking) plus a 3 s hold",
+    "posterAt": 2.2
   },
   "V09": {
     "priority": "P1",
     "w": 720,
-    "h": 1566,
+    "h": 1180,
     "alt": "Zeno remembers the lifter is vegetarian and answers a high-protein dinner question against their 110 g protein goal.",
-    "rotatedAt": 5.6,
-    "mask": "450:128:158:62 (quota chip)",
-    "hold": 3,
-    "seam": "mid-loop dissolve dropped and the disclosure line masked (scripts/video/zeno-fix.py)"
+    "source": "raw2/z09-veg.mp4 4.3 to 6.44 s plus a 3 s hold",
+    "posterAt": 1.1,
+    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header kept with the quota chip painted out, the thread pinned under the header while the reply streams, disclosure line never shown"
   },
   "V10": {
     "priority": "P0",
@@ -86,7 +85,9 @@
     "priority": "P1",
     "w": 720,
     "h": 1566,
-    "alt": "The training journal: 29 of the last 30 days logged, every day of the last three months as a heatmap."
+    "alt": "The training journal: 29 of the last 30 days logged, every day of the last three months as a heatmap.",
+    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps",
+    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness"
   },
   "V13": {
     "priority": "P1",
@@ -101,14 +102,17 @@
     "h": 1566,
     "alt": "The built-in plans library scrolls, Push Pull Legs 3x opens with its week and cycle, ready to create.",
     "posterAt": 5.2,
-    "note": "first 9 frames dropped (scripts/video/trimhead.sh): opens on Plans at rest"
+    "note": "first 9 frames dropped (scripts/video/trimhead.sh): opens on Plans at rest",
+    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps",
+    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness"
   },
   "V15": {
     "priority": "P0",
     "w": 720,
     "h": 1566,
     "alt": "A search for chicken finds grilled chicken breast, the portion goes to 200 g and the macros update before it is added.",
-    "posterAt": 4.8
+    "posterAt": 4.8,
+    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness"
   },
   "V16": {
     "priority": "P0",
@@ -121,7 +125,8 @@
     "w": 720,
     "h": 1566,
     "alt": "An 8.11 km run opens on its route map with its records marked, then the kilometre splits with the fastest marked, the pace and elevation charts and the best efforts.",
-    "source": "raw2/V17-activity.mp4 3.3 to 16.5 s"
+    "source": "raw2/V17-activity.mp4 3.3 to 16.5 s",
+    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps"
   },
   "V18": {
     "priority": "P1",
@@ -135,7 +140,9 @@
     "w": 720,
     "h": 1566,
     "alt": "The steps goal card at rest, 22,575 against a 12,000 goal, then the daily steps chart moving from the week to the month, two months and active minutes.",
-    "source": "raw/06-steps.mp4 0 to 4.3 s, then raw/06-steps-charts.mp4 1.0 to 8.2 s (scripts/video/splice.sh), the header strip desaturated so no orange shows through its blur"
+    "source": "raw/06-steps.mp4 0 to 4.3 s, then raw/06-steps-charts.mp4 1.0 to 8.2 s (scripts/video/splice.sh), the header strip desaturated so no orange shows through its blur",
+    "grade": "scripts/video/grade.sh: the app orange (step bar, capsules, Take key, tab icon) to its grey, monochrome law",
+    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps"
   },
   "V20": {
     "priority": "P1",
@@ -148,7 +155,8 @@
     "priority": "P2",
     "w": 720,
     "h": 1566,
-    "alt": "Supplements are taken one tap at a time and the capsule tray fills: 3 of 5 taken today."
+    "alt": "Supplements are taken one tap at a time and the capsule tray fills: 3 of 5 taken today.",
+    "grade": "scripts/video/grade.sh: the app orange (step bar, capsules, Take key, tab icon) to its grey, monochrome law"
   },
   "V22": {
     "priority": "P2",
@@ -174,7 +182,8 @@
     "priority": "P2",
     "w": 720,
     "h": 1566,
-    "alt": "The community feed scrolls through training posts with records, top sets and a discussion."
+    "alt": "The community feed scrolls through training posts with records, top sets and a discussion.",
+    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps"
   },
   "V27": {
     "priority": "P0",
@@ -188,7 +197,8 @@
     "w": 720,
     "h": 1566,
     "alt": "The home screen on a Sunday morning: \"Good morning, Ravi\", Zeno's note that the barbell row has sat at 80 kg for 5 weeks, the week so far, Legs A next up, a soreness check-in and the training cards below.",
-    "source": "docs/v4/raw-video loops-v2 HOME: raw2/HOME-morning.mp4 2.0 to 19.6 s"
+    "source": "docs/v4/raw-video loops-v2 HOME: raw2/HOME-morning.mp4 2.0 to 19.6 s",
+    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps"
   },
   "V29": {
     "priority": "P1",

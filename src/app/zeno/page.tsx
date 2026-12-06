@@ -19,8 +19,8 @@ export const metadata = pageMeta({
 });
 
 const ROWS = [
-  { title: "It does the work.", line: "It logs sets and meals, builds and switches splits and sets goals. Every change has Undo.", clip: "V08" as const },
-  { title: "It asks before it writes.", line: "Tell it what you ate and it asks to log it. Tell it to log and it does.", clip: "V07" as const },
+  { title: "It answers from your numbers.", line: "Ask for more back work. It counts your hard sets over the last 4 weeks, then says what to add and on which day.", clip: "V08" as const },
+  { title: "It asks before it writes.", line: "Tell it what you ate and it asks to log it. Say yes and it lands in your day, with Undo.", clip: "V07" as const },
   { title: "Your units, any language.", line: "Ask in your language. Answers come back in your units.", clip: "V09" as const },
 ];
 

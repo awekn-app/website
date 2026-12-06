@@ -91,9 +91,13 @@
   .phoneTray { aspect-ratio: 350 / 400; }
   .phoneTray > figure { width: 62%; top: 9%; }
 }
-/* Zeno's tray: the phone sits larger so a reply reads at a glance (the chat is text, unlike the other screens) */
-.zenoTray > figure { width: 60%; top: 7%; }
-@media (max-width: 767px) { .zenoTray > figure { width: 72%; top: 7%; } }
+/* Zeno's tray: the clips are chat windows (header plus thread, no status or tab bar, scripts/video/zeno-frame.py),
+   shown whole and centred, so every word Zeno streams is in the tray for the whole loop */
+.zenoTray > figure { width: 60%; top: 50%; transform: translate(-50%, -50%); }
+@media (max-width: 767px) {
+  .zenoTray { aspect-ratio: 350 / 430; }
+  .zenoTray > figure { width: 70%; top: 50%; }
+}
 /* a close-up: the square detail centred in the tray, with room round it */
 .detailTray > figure { width: 84%; top: 50%; transform: translate(-50%, -50%); }
 @media (max-width: 767px) { .detailTray > figure { width: 86%; top: 50%; } }
