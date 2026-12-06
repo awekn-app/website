@@ -645,3 +645,92 @@ clip once more. No re-recording needed.
   nothing is downloaded); V01's counter resets at the loop.
 - Gates: tsc, media:check (27 clips), build pass; sweep 38 route-widths: 0 overflow, 0 console errors, 0 media errors,
   0 broken images.
+
+---
+
+# Final judge, round 9 (v4 @ 2788197), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0, `next start --port 3499` (stopped by port after; worktree
+clean apart from this entry). Playwright (Chrome headless) at 390x844 and 1440x900 over 19 routes (/, /zeno, /features,
+all 9 deep pages, /plans, /plans/upper-lower-4, /pricing, /science, /web, /download, /support), currentTime sampled
+twice per screen; the home Zeno tray screenshotted every 0.5 s through a full V07, V06, V08 cycle at 1440 and 390 (44
+samples each), and the /zeno V08 row at both widths (12 samples each). Every clip measured frame by frame (seam,
+stutter, jump, tail-to-head distance, orange and green pixels); a black-bar scan and a per-frame vertical-shift trace
+over V06 V07 V08 V09; every frame of V06 V07 V08 V09 V29 (mp4 and webm) and all 54 posters run through on-device text
+recognition, plus a template match for a header-clipped disclosure line (which text recognition cannot read).
+Results: 0 console errors, 0 media errors, 0 broken images, no horizontal overflow, at most 2 videos playing per
+screen. Rendered text, alt text, title, meta and OG description of all 19 routes: no em or en dashes, no vendor names,
+no slop words, no exclamation marks, no emoji, no "AI". Headline plus "Smart enough to cite its sources." in title, meta
+and OG. Facts spot-checked in ~/awekn: 15,052 foods (assets/food/awekn-foods.db), the free Zeno line
+(lib/experience/__tests__/paywallModel.test.ts), the cited papers (Pelland, Remmert, Schoenfeld in the app's research).
+Evidence: /private/tmp/claude-501/-Users-areeb-Desktop-VenexLabs-awekn-all/844ef4e2-8044-458c-bcfa-969de416c301/scratchpad/judge9/
+(shots/, sheets/, zt/, zt-h1440.png, zt-h390.png, zt-z1440.png, zt-z390.png, pick.png, vid/V09-f28-top-mp4.png,
+vid/V09-steps.png, vid/V06-steps.png, vid/V07-steps.png, vid/V07-chip.png, vid/V10-strip.png, vid/V25-tail.png,
+vid/zeno-posters.png, vid/seam-judder.txt, vid/band.txt, ocr/zeno.txt, ocr/zeno2.txt, ocr/posters9.txt, disc.py,
+shift.py).
+
+## Verification of "Fixes after round 8"
+
+- Black bars through the thread: VERIFIED. Black-bar scan finds none in V06 V07 V08 V09 (mp4 and webm); by eye V06
+  0.9 to 1.8 s and V07 3.5 to 4.0 s are clean (vid/V06-band-check.png, vid/V07-card-check.png). The only hit is V29,
+  the natural gap between composer and tab bar (false positive).
+- Disclosure line: text recognition over every frame finds none, as claimed. But not true by eye: see item 1.
+- V25 ends on a still: VERIFIED (last 12 frames identical, no dissolve; vid/V25-tail.png).
+- V09 rows retitled: VERIFIED (/zeno "It remembers.", nutrition "It remembers how you eat.").
+- V09 hold settled: VERIFIED in the clip (last frame all white). The V09 poster still sits on a mid-fade frame (item 5).
+- V20 graded: VERIFIED (0 orange pixels in V19, V20, V21).
+- Judder: VERIFIED mostly. Stutter frames 0 in V23, V20, V29, V09; 1 left in V06 (frame 39) and V08 (frame 13).
+- 390 tray: VERIFIED, 350 x 500 tray, reply text about 10 px.
+- /features 1440 gap: VERIFIED, normal section spacing now.
+
+## Verdict: 8.5 / 10. Not a pass.
+
+Every round 8 item the builder claimed is fixed is fixed, and the site still holds the bar on system, order, type,
+copy and facts. What stops a 9 is the same thing as last round, one layer deeper: the Zeno re-cut pipeline moves the
+whole thread in one-frame snaps, and in one frame it lets the disclosure through. Video was to play perfectly, and
+this is the flagship clip set.
+
+## Blocking
+
+None.
+
+## Major
+
+1. **The Zeno window jumps, and once shows the disclosure.** scripts/video/zeno-frame.py sets the window top from a
+   5-frame median of the disclosure detection and only lets it move one way, so whenever the detection drops or
+   re-acquires, the whole thread snaps in a single frame instead of scrolling:
+   - V06 frame 50 (1.67 s, the /zeno hero and the home tray): the thread jumps up about 60 px for one frame and drops
+     straight back (vid/V06-steps.png). A one-frame flash.
+   - V07 frames 109 to 130 (3.6 to 4.3 s, first clip in the home tray): the thread steps down 28 px and holds 7
+     frames, then up 42 px, then up 132 px in one frame (vid/V07-steps.png). It reads as a hiccup, then a hard cut.
+   - V09 frames 26 to 29 (0.9 s): up, down, down, up, and frame 28 (mp4 and webm) shows the lower half of "Zeno is an
+     AI. It reads your logs and tells you the truth." just under the header (vid/V09-f28-top-mp4.png, vid/V09-steps.png).
+     Text recognition misses it because the glyph tops are clipped, but it is legible to the eye. Template match finds
+     it only there; V06, V07, V08 are clean.
+   Fix: drive the window top from a smoothed path that follows the app's own scroll (or the cumulative content offset),
+   never from per-frame detection; mask the disclosure from its tracked path even on frames the detector misses; then
+   rerun a per-frame shift trace (shift.py) and a clipped-line template match (disc.py) alongside text recognition.
+
+## Minor
+
+2. **V08 and V09 leave the lower 40 to 45 percent of the phone black once settled.** On /zeno the V08 row is a tall
+   tray with the reply in its top half for the whole loop at 1440 and 390 (zt-z1440.png, zt-z390.png); mid-scroll the
+   tray above "It asks before it writes." shows only the tail of the reply over a black phone (shots/zeno-1440-02.png).
+   Crop V08 and V09 windows to their content height or vertically centre the thread.
+3. The home Zeno tray's 300 ms clip-to-clip crossfade is a double exposure of two text screens: V08's reply ghosted
+   over V07's (pick.png, second panel). This was the round 8 complaint about V25, at the sequence level. Cut on a dip
+   to the empty header frame, or crossfade only the area outside the text.
+4. Orange in footage is still uneven: V19, V20, V21 were graded grey, but V10 (home analytics, /features/analytics
+   hero, /zeno "More in Awekn") carries a full-width app-orange "Start a workout with it" in every frame and an orange
+   chart point (vid/V10-strip.png), the largest heat field in any clip. V01's orange Finish and rest ring are the live
+   workout the brief asked for, so leave them; grade V10's button like the others.
+5. The V09 poster sits on a mid-fade frame ("I can check the exact protein for" grey, "you." white;
+   vid/zeno-posters.png). Take it from the settled tail.
+6. One repeated-frame stutter each remains in V06 (frame 39) and V08 (frame 13).
+7. Carried, by decision: /download brand pill instead of the official store badge; V01 counter reset at the loop.
+
+## What makes it a 9
+
+Fix the Zeno window path so V06, V07 and V09 scroll without one-frame snaps and no frame, clipped or whole, shows the
+disclosure (1). Tighten V08 and V09 to their content (2). Then rerun the shift trace, the clipped-line match and text
+recognition over every frame. No re-recording needed: the raw takes are clean; the artifacts are in the re-cut.
