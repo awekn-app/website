@@ -14,13 +14,13 @@ import s from "../v4/pages/Zeno.module.css";
 export const metadata = pageMeta({
   title: "Zeno, a coach that knows your training",
   description:
-    "Zeno reads every set, meal and weigh-in before it answers. It logs, builds splits and sets goals with Undo, asks before it writes, and asks about pain before it touches your plan.",
+    "Zeno reads every set, meal and weigh-in before it answers. It logs, builds splits and sets goals with Undo, and asks about pain before it touches your plan.",
   path: "/zeno",
 });
 
 const ROWS = [
   { title: "It answers from your numbers.", line: "Ask for more back work. It counts your hard sets over the last 4 weeks, then says what to add and on which day.", clip: "V08" as const },
-  { title: "It asks before it writes.", line: "Tell it what you ate and it asks to log it. Say yes and it lands in your day, with Undo.", clip: "V07" as const },
+  { title: "It asks before it logs a meal.", line: "Mention what you ate and it asks to log it. Say yes and it lands in your day, with Undo.", clip: "V07" as const },
   { title: "It remembers.", line: "Tell it once you are vegetarian. Weeks later it answers a dinner question against your own 110 g protein goal.", clip: "V09" as const },
 ];
 

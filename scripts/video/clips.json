@@ -3,14 +3,16 @@
     "priority": "P0",
     "w": 720,
     "h": 1566,
-    "alt": "A bench press set is logged in a tap: last time's 110 kg for 5 sits beside the set, 115 kg goes in, the set is ticked and the rest timer is already running."
+    "alt": "A bench press set is logged in a tap: last time's 110 kg for 5 sits beside the set, 115 kg goes in, the set is ticked and the rest timer is already running.",
+    "finish": "scripts/video/finish.py --battery: the status bar battery drawn full, one look across every clip"
   },
   "V02": {
     "priority": "P0",
     "w": 720,
     "h": 1566,
     "alt": "A 115 kg bench set beats the heaviest yet and the gold record mark lands on its row: plus 5 kg over the best.",
-    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness"
+    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness",
+    "finish": "scripts/video/finish.py --battery: the status bar battery drawn full, one look across every clip"
   },
   "V03": {
     "priority": "P0",
@@ -37,28 +39,27 @@
     "priority": "P0",
     "w": 720,
     "h": 1180,
-    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header kept with the quota chip painted out, the thread pinned under the header while the reply streams, disclosure line never shown",
+    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header on a clean plate (no quota chip); the window follows the app's measured scroll, eased so lines glide instead of snapping; the disclosure line is tracked on every frame and never shown",
     "alt": "Zeno is asked why the upper back lags behind the chest and arms, and answers as it streams from four weeks of workouts, the split, calories and weight, then lists those sources and offers to make the change.",
-    "source": "raw2/z10-backlag.mp4 4.05 to 7.54 s plus a 3 s hold",
-    "posterAt": 3.6,
-    "retime": "scripts/video/retime.py: repeated capture frames dropped, steady 30 fps"
+    "source": "raw2/z10-backlag.mp4 4.05 to 6.733 s (ends before the reply folds to Show more), --max-still 15, plus a 3 s hold",
+    "posterAt": 3.6
   },
   "V07": {
     "priority": "P0",
     "w": 720,
     "h": 1180,
-    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header kept with the quota chip painted out, the thread pinned under the header while the reply streams, disclosure line never shown",
+    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header on a clean plate (no quota chip); the window follows the app's measured scroll, eased so lines glide instead of snapping; the disclosure line is tracked on every frame and never shown",
     "alt": "Zeno answers a lunch of 200 g chicken breast with its calories and protein and asks how it was cooked; on yes it logs it to Lunch with an Undo.",
-    "source": "raw2/z07-chicken.mp4 5.4 to 10.44 s in one take (no splice) plus a 3 s hold",
-    "posterAt": 1.4
+    "source": "raw2/z07-chicken.mp4 5.4 to 10.44 s in one take, the wait while yes is typed cut to 0.5 s (--max-still 15), plus a 3 s hold",
+    "posterAt": 1.7
   },
   "V08": {
     "priority": "P0",
     "w": 720,
-    "h": 1180,
-    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header kept with the quota chip painted out, the thread pinned under the header while the reply streams, disclosure line never shown",
+    "h": 630,
+    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header on a clean plate (no quota chip); the window follows the app's measured scroll, eased so lines glide instead of snapping; the disclosure line is tracked on every frame and never shown; --fit: cut to the settled thread's height",
     "alt": "Asked for more back work, Zeno reads the lifter's own volume, 9 hard sets a week, and recommends 2 more barbell row sets on each pull day.",
-    "source": "raw2/z08-moreback.mp4 3.75 to 5.64 s (under 0.4 s of Thinking) plus a 3 s hold",
+    "source": "raw2/z08-moreback.mp4 3.75 to 5.64 s, --max-still 15, --rest-status 3.3 (the status line's crossfade finishes in the hold), plus a 3 s hold",
     "posterAt": 2.2
   },
   "V09": {
@@ -67,21 +68,22 @@
     "h": 1180,
     "alt": "Zeno remembers the lifter is vegetarian and answers a high-protein dinner question against their 110 g protein goal.",
     "source": "raw2/z09-veg.mp4 4.3 to 6.44 s plus a 3 s hold; --settle 3 finishes the last words fade in the hold",
-    "posterAt": 1.1,
-    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header kept with the quota chip painted out, the thread pinned under the header while the reply streams, disclosure line never shown",
-    "retime": "scripts/video/retime.py: repeated capture frames dropped, steady 30 fps"
+    "posterAt": 3.0,
+    "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header on a clean plate (no quota chip); the window follows the app's measured scroll, eased so lines glide instead of snapping; the disclosure line is tracked on every frame and never shown"
   },
   "V10": {
     "priority": "P0",
     "w": 720,
     "h": 1566,
-    "alt": "The deadlift estimated max of 174 kg, its progress chart moving through 6 months, a year and all time."
+    "alt": "The deadlift estimated max of 174 kg, its progress chart moving through 6 months, a year and all time.",
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept); --battery: the status bar battery drawn full, one look across every clip"
   },
   "V11": {
     "priority": "P0",
     "w": 720,
     "h": 1566,
-    "alt": "The body map shows hard sets per muscle, front and back, this week and then this month."
+    "alt": "The body map shows hard sets per muscle, front and back, this week and then this month.",
+    "finish": "scripts/video/finish.py --battery: the status bar battery drawn full, one look across every clip"
   },
   "V12": {
     "priority": "P1",
@@ -89,7 +91,8 @@
     "h": 1566,
     "alt": "The training journal: 29 of the last 30 days logged, every day of the last three months as a heatmap.",
     "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps",
-    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness"
+    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness",
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept); --battery: the status bar battery drawn full, one look across every clip"
   },
   "V13": {
     "priority": "P1",
@@ -106,7 +109,8 @@
     "posterAt": 5.2,
     "note": "first 9 frames dropped (scripts/video/trimhead.sh): opens on Plans at rest",
     "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps",
-    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness"
+    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness",
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept); --battery: the status bar battery drawn full, one look across every clip"
   },
   "V15": {
     "priority": "P0",
@@ -114,13 +118,15 @@
     "h": 1566,
     "alt": "A search for chicken finds grilled chicken breast, the portion goes to 200 g and the macros update before it is added.",
     "posterAt": 4.8,
-    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness"
+    "loop": "scripts/video/retime.py: opens on a 0.3 s still and ends on at least 0.6 s, so the loop cut lands on stillness",
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept); --battery: the status bar battery drawn full, one look across every clip"
   },
   "V16": {
     "priority": "P0",
     "w": 720,
     "h": 1566,
-    "alt": "A run records live: the route draws on the map while time, distance and pace update."
+    "alt": "A run records live: the route draws on the map while time, distance and pace update.",
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept)"
   },
   "V17": {
     "priority": "P0",
@@ -128,14 +134,17 @@
     "h": 1566,
     "alt": "An 8.11 km run opens on its route map with its records marked, then the kilometre splits with the fastest marked, the pace and elevation charts and the best efforts.",
     "source": "raw2/V17-activity.mp4 3.3 to 16.5 s",
-    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps"
+    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps",
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept)"
   },
   "V18": {
     "priority": "P1",
     "w": 720,
     "h": 1566,
     "alt": "A run's route replays along the map while distance and time count up, above the run's stats: 8.11 km at 5:12 per km, its best 5 km yet.",
-    "source": "raw2/V18-replay.mp4 3.12 to 17.4 s"
+    "source": "raw2/V18-replay.mp4 3.12 to 17.4 s",
+    "posterAt": 13.87,
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept)"
   },
   "V19": {
     "priority": "P1",
@@ -144,7 +153,8 @@
     "alt": "The steps goal card at rest, 22,575 against a 12,000 goal, then the daily steps chart moving from the week to the month, two months and active minutes.",
     "source": "raw/06-steps.mp4 0 to 4.3 s, then raw/06-steps-charts.mp4 1.0 to 8.2 s (scripts/video/splice.sh), the header strip desaturated so no orange shows through its blur",
     "grade": "scripts/video/grade.sh: the app orange (step bar, capsules, Take key, tab icon) to its grey, monochrome law",
-    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps"
+    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps",
+    "finish": "scripts/video/finish.py --battery: the status bar battery drawn full, one look across every clip"
   },
   "V20": {
     "priority": "P1",
@@ -153,7 +163,8 @@
     "alt": "The body weight trend at 80.7 kg, down 0.8 kg this month, with the trend line, weekly pace and the goal ring.",
     "note": "header strip desaturated (the Log key scrolls under its blur); poster at 2.5 s, the trend chart",
     "grade": "scripts/video/grade.sh: the app orange Log key to its grey, monochrome law; poster at 2.5 s",
-    "retime": "scripts/video/retime.py: repeated capture frames dropped, steady 30 fps"
+    "retime": "scripts/video/retime.py: repeated capture frames dropped, steady 30 fps",
+    "loop": "scripts/video/retime.py --head 0.3 --hold 0.6: opens on a 0.3 s still and ends on 0.6 s, so the loop cut lands on stillness"
   },
   "V21": {
     "priority": "P2",
@@ -166,7 +177,8 @@
     "priority": "P2",
     "w": 720,
     "h": 1566,
-    "alt": "The powerlifting platform: changing reps and effort resets today's squat, bench and deadlift loads with plates per side."
+    "alt": "The powerlifting platform: changing reps and effort resets today's squat, bench and deadlift loads with plates per side.",
+    "finish": "scripts/video/finish.py --battery: the status bar battery drawn full, one look across every clip"
   },
   "V23": {
     "priority": "P1",
@@ -175,7 +187,8 @@
     "alt": "Import from Hevy: Bring your whole training history, the export is read (42 workouts, 672 sets), the Hevy split and all 15 matched exercise names, then \"Your history is here\".",
     "source": "raw2/V23-import.mp4 0-1.4, 31.3-32.0, 34.9-36.4, 41.4-45.2, 62.3-64.2 s (decoded time, scripts/video/splice.sh): no system file picker, the export read shown settled",
     "posterAt": 9.6,
-    "retime": "scripts/video/retime.py: repeated capture frames dropped, steady 30 fps"
+    "retime": "scripts/video/retime.py: repeated capture frames dropped, steady 30 fps",
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept)"
   },
   "V24": {
     "priority": "P1",
@@ -189,7 +202,8 @@
     "h": 1566,
     "alt": "The community feed scrolls through training posts with records, top sets and a discussion.",
     "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps",
-    "loop": "scripts/video/retime.py --trim-tail 7 --hold 0.6: the baked loop dissolve cut, ends on a held still"
+    "loop": "scripts/video/retime.py --trim-tail 7 --hold 0.6: the baked loop dissolve cut, ends on a held still",
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept); --battery: the status bar battery drawn full, one look across every clip"
   },
   "V27": {
     "priority": "P0",
@@ -204,7 +218,8 @@
     "h": 1566,
     "alt": "The home screen on a Sunday morning: \"Good morning, Ravi\", Zeno's note that the barbell row has sat at 80 kg for 5 weeks, the week so far, Legs A next up, a soreness check-in and the training cards below.",
     "source": "docs/v4/raw-video loops-v2 HOME: raw2/HOME-morning.mp4 2.0 to 19.6 s",
-    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps"
+    "retime": "scripts/video/retime.py: repeated capture frames in scrolls dropped, steady 30 fps",
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept)"
   },
   "V29": {
     "priority": "P1",
@@ -213,6 +228,8 @@
     "alt": "Zeno is told a session was skipped because work ran late, answers that one missed session costs little and the real gap is 3.5 sessions a week against 6, then is asked when to train and replies from the times the sessions have actually run.",
     "source": "docs/v4/raw-video loops-v2 V08c: raw2/z13-schedule.mp4 4.2 to 7.2 s, then 7.6 to 9.37 s plus a 3 s hold",
     "seam": "mid-loop dissolve dropped and the disclosure line masked (scripts/video/zeno-fix.py)",
-    "retime": "scripts/video/retime.py: repeated capture frames dropped, steady 30 fps"
+    "retime": "scripts/video/retime.py: repeated capture frames dropped, steady 30 fps",
+    "posterAt": 4.33,
+    "finish": "scripts/video/finish.py --orange: the app orange graded to grey, hue-selective (gold and the green tick kept)"
   }
 }

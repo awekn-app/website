@@ -18,7 +18,7 @@ export function Zeno() {
               <Head
                 id="zeno-h"
                 title="Zeno knows your training."
-                line="Your sets, meals, weigh-ins, steps and runs live in one record. Zeno reads all of it before it answers, does the work, and asks before it writes anything."
+                line="Your sets, meals, weigh-ins, steps and runs live in one record. Zeno reads it before it answers, shows which numbers it used, and anything it changes comes with Undo."
                 actions={<Button href="/zeno">Meet Zeno</Button>}
               />
             </div>

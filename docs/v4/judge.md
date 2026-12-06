@@ -734,3 +734,37 @@ None.
 Fix the Zeno window path so V06, V07 and V09 scroll without one-frame snaps and no frame, clipped or whole, shows the
 disclosure (1). Tighten V08 and V09 to their content (2). Then rerun the shift trace, the clipped-line match and text
 recognition over every frame. No re-recording needed: the raw takes are clean; the artifacts are in the re-cut.
+
+## Fixes after round 9 (v4 @ c80c92b, wave 1206 lane site)
+
+- MAJOR, the Zeno window path: scripts/video/zeno-frame.py no longer derives the window from per-frame detection.
+  The app's own scroll is measured frame to frame (a 2D match of the thread, coarse to fine, up to 660 px a frame, as a
+  logged card can jump the thread 400 px in one frame) into one content offset; the disclosure line's path is carried
+  by that offset between sightings, so it is known on every frame and blacked out from the path (never touching a row
+  with white text or a bubble ground); the header is rebuilt on a clean black plate (title, status line, menu key
+  only), so nothing the app scrolls under its faded header shows. The window path is eased in content space over
+  12 frames, looking ahead for an upward snap and behind for a downward one, so the app's whole-line snaps glide and
+  the window only ever gives way onto empty ground, never into the header; a 36-row fade at the window's top edge
+  reads a cut line as passing under the header. Checks over every frame of V06 V07 V08 V09 (mp4 and webm): per-frame
+  shift trace, no one-frame snap and no reversal (largest step 42 px inside V06's eased scroll to its sources); a
+  clipped-line template match (whole line, top half, bottom half, contrast boosted x3): none (it finds the round 9
+  frame 28 at 0.99 on the old V09); on-device text recognition, plain and gamma-boosted: see status.
+- V06 ends before the reply folds to "Show more" (the app's own one-frame relayout), on the full reply, its sources
+  and "Make that change". V07's wait while "yes" is typed is cut to 0.5 s. V08's status line finishes its crossfade.
+- V08 is cut to its thread (720 x 630): no black band under the reply. V09 was already full once settled. A sequence
+  of clips of different heights now gives each clip its own screen frame, centred in the tray (home Zeno tray).
+- Home Zeno tray: the 300 ms crossfade is a dip (150 ms out, then 150 ms in): never two screens of text at once.
+- V09 poster from the settled hold (3.0 s). Lone repeated frames: dropped inside zeno-frame.py; stutter 0 everywhere.
+- Every Zeno clip opens on a 0.3 s still; V20 opens on 0.3 s and ends on 0.6 s; every loop cut lands on stillness.
+- Orange: scripts/video/finish.py --orange grades the app orange to grey, hue-selective (gold records and the green
+  tick kept), on V10 (the full-width "Start a workout with it" and the chart point), V12, V14, V15, V16, V17, V18,
+  V23, V25, V28, V29. Only the live workout (V01 to V04) keeps the app's orange. V19, V20, V21 were graded before.
+- Battery: finish.py --battery draws the full battery on the ten clips recorded on charge (V01 V02 V10 V11 V12 V14
+  V15 V19 V22 V25), so the icon no longer changes between clips.
+- Copy true to the app's confirm rule (a statement asks "log it?", a command writes with Undo): home Zeno line and
+  the /features hub now say "shows which numbers it used, and anything it changes comes with Undo" (was "does the
+  work, and asks before it writes anything"); /zeno meta drops "asks before it writes"; the V07 row is "It asks before
+  it logs a meal."
+- /download: AppStoreBadge renders Apple's official badge artwork, unaltered, 56 px tall with quarter-height clear
+  space, as soon as Apple's file is at public/v4/brand/app-store-badge.svg; it is not downloaded here (Apple's
+  artwork comes from Apple's marketing tools by hand), so until then the brand pill stays.

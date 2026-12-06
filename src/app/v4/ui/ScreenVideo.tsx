@@ -12,7 +12,8 @@ import styles from "./ScreenVideo.module.css";
  *
  *   <ScreenVideo id="V01" priority />        a hero: poster preloaded at high priority, plays from first paint
  *   <ScreenVideo id="V10" />                 any other clip: preload none, started by the director
- *   <ScreenVideo ids={["V06","V07","V08"]} />  a sequence: each clip ends into the next (300 ms fade)
+ *   <ScreenVideo ids={["V06","V07","V08"]} />  a sequence: each clip ends into the next through a dip
+ *                                            (150 ms out, then 150 ms in: never two screens at once)
  *   <ScreenVideo id="V05" still />           the poster only (side stills, carousel slides)
  *
  * Muted, inline, never autoplay by attribute: the page's VideoDirector starts a clip at 35% visible
@@ -60,7 +61,11 @@ export function ScreenVideo({
   const sequence = media.length > 1;
   const ready = media.length > 0;
   const fallback = !ready && wanted[0] ? STILLS[wanted[0]] : undefined;
-  const box = first ?? fallback ?? (wanted[0] ? MEDIA[wanted[0]] : undefined);
+  // a sequence of clips of different heights (Zeno chat windows are cut to their thread) takes the tallest clip's
+  // box; each clip then sits in its own frame, centred in that box
+  const tallest = sequence ? media.reduce((t, m) => (m.h / m.w > t.h / t.w ? m : t), media[0]) : first;
+  const mixed = sequence && media.some((m) => m.w * tallest.h !== tallest.w * m.h);
+  const box = tallest ?? fallback ?? (wanted[0] ? MEDIA[wanted[0]] : undefined);
   const shape: ScreenFrame = frame ?? (box && box.w > box.h ? "desktop" : "phone");
 
   const rootRef = useRef<HTMLElement>(null);
@@ -138,6 +143,8 @@ export function ScreenVideo({
   };
 
   const alt = label ?? (first ? first.alt : fallback ? fallback.alt : "");
+  // the phone screen's corner: 12.22% of the width, the same length down the side whatever the clip's height
+  const corner = (w: number, h: number) => `12.22% / ${((12.22 * w) / h).toFixed(3)}%`;
   const ratio = box ? `${box.w} / ${box.h}` : "720 / 1566";
   const poster = (m: (typeof media)[number]) => (smallPoster ? m.poster360 : m.poster);
   const captionId = useId();
@@ -152,7 +159,10 @@ export function ScreenVideo({
       data-playing={playing ? "true" : "false"}
       data-manual={manual ? "true" : "false"}
     >
-      <div className={`${styles.screen} ${styles[shape]}`}>
+      <div
+        className={`${styles.screen} ${mixed ? styles.stage : styles[shape]}`}
+        style={!mixed && shape === "phone" && box ? { borderRadius: corner(box.w, box.h) } : undefined}
+      >
         {ready && first
           ? still
             ? (
@@ -172,14 +182,15 @@ export function ScreenVideo({
                 fetchPriority={priority ? "high" : undefined}
               />
             )
-            : media.map((m, i) => (
+            : media.map((m, i) => {
+              const video = (
               <video
                 key={m.id}
                 ref={(el) => {
                   videoRefs.current[i] = el;
                 }}
-                className={`${styles.media} ${sequence ? styles.clip : ""}`}
-                data-active={sequence ? String(i === active) : undefined}
+                className={`${styles.media} ${sequence && !mixed ? styles.clip : ""}`}
+                data-active={sequence && !mixed ? String(i === active) : undefined}
                 width={m.w}
                 height={m.h}
                 poster={poster(m)}
@@ -198,7 +209,18 @@ export function ScreenVideo({
                 <source src={`${m.webm}#t=0.05`} type='video/webm; codecs="vp9"' />
                 <source src={`${m.mp4}#t=0.05`} type="video/mp4" />
               </video>
-            ))
+              );
+              return mixed ? (
+                <div
+                  key={m.id}
+                  className={`${styles.frame} ${styles.clip}`}
+                  data-active={String(i === active)}
+                  style={{ aspectRatio: `${m.w} / ${m.h}`, borderRadius: corner(m.w, m.h) }}
+                >
+                  {video}
+                </div>
+              ) : video;
+            })
           : fallback
             ? (
               // eslint-disable-next-line @next/next/no-img-element

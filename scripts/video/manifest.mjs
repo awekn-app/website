@@ -27,7 +27,7 @@ const entries = ids.map((id) => {
   const poster360 = `/v4/poster/${id}-360.webp`;
   const ready = [webm, mp4, poster, poster360].every((p) => existsSync(pub(p)));
   return {
-    id, w: c.w, h: c.h, dur: ready ? duration(mp4) : 0, ready,
+    id, w: c.w, h: c.h, chat: Boolean(c.framing && c.framing.includes('zeno-frame')), dur: ready ? duration(mp4) : 0, ready,
     webm, mp4, poster, poster360, alt: c.alt,
     bytes: { webm: size(webm), mp4: size(mp4) },
   };
@@ -40,6 +40,8 @@ export type Media = {
   id: MediaId;
   w: number;
   h: number;
+  /** a Zeno chat window cut by scripts/video/zeno-frame.py (header and thread; its height follows the thread) */
+  chat: boolean;
   dur: number;
   ready: boolean;
   webm: string;

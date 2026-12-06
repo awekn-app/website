@@ -34,8 +34,33 @@
   object-fit: cover;
   object-position: top center;
 }
-.clip { transition: opacity 300ms var(--ease-micro); }
+/* a sequence hands over through a dip: the outgoing clip fades out in 150 ms, then the incoming one fades in, so two
+   screens of text never show at once (a crossfade double-exposes them) */
+.clip { transition: opacity 150ms var(--ease-micro); }
+.clip[data-active="true"] { transition-delay: 150ms; }
 .clip[data-active="false"] { opacity: 0; }
+/* a sequence of clips of different heights: the box is bare, and each clip has its own screen frame, centred in it */
+.stage { background: transparent; }
+.stage::after { content: none; }
+.frame {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  background: var(--card);
+  isolation: isolate;
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  pointer-events: none;
+  z-index: 2;
+}
 
 /* the pause / play key (WCAG 2.2.2): 32 px, bottom right; on hover, focus, always on touch */
 .key {

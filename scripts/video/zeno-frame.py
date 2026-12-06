@@ -3,32 +3,61 @@
 
 The raw chat is bottom-anchored: a new thread sits at the foot of the screen under a tall empty band, and a phone
 tray that shows the top of the screen sees mostly black. This cut drops the status bar (one look across every Zeno
-clip, no battery glyph), keeps the header (Zeno and its live status line, the quota chip painted out), and under it a
-window onto the thread that pins the question just below the header while the reply streams in, then follows the
-newest line once the thread outgrows the window, exactly as the app scrolls. The tab bar and the composer are dropped.
-The app's one-line disclosure under the "Today" pill is never in the window while pinned and is blacked out wherever
-it shows after that (same detector as zeno-fix.py). The last frame holds, then the loop hard-cuts to the first.
+clip, no battery glyph), keeps the header (Zeno, its live status line and the menu key on a clean plate, the quota chip left out), and under it a
+window onto the thread. The tab bar and the composer are dropped.
 
-usage: scripts/video/zeno-frame.py <ID> <raw.mp4> <start-s> <end-s> [hold-s=3] [--settle <lines>]
+How the window moves (round 10: no one-frame snaps, ever):
+  1. The app's own scroll is measured frame to frame (a 2D match of the thread area), and summed into one content
+     offset S(t). Every position below is derived from S, never from a per-frame detection that can drop out.
+  2. The app's one-line disclosure under the "Today" pill is found where the detector sees it, and its path between
+     sightings is carried by S (a sighting re-anchors the path only when it agrees with it), so it is known on every
+     frame, including the frames the detector misses. It is blacked out from that path wherever it is in the window.
+  3. The ideal window top pins the question just under the disclosure while the thread fits, else follows the foot
+     of the thread (the composer line), exactly as the app scrolls.
+  4. The app scrolls in whole-line snaps (one 41 px jump per streamed line). In content space the window path is
+     eased over 12 frames, looking ahead for an upward snap and behind for a downward one, so lines glide instead of
+     snapping, and the window only ever gives way downwards (onto empty ground under the last line), never up into
+     the header.
+The last frame holds, then the loop hard-cuts to the first, which holds 0.3 s before anything moves.
+
+Needs numpy (any python3 with it, e.g. `uv run --with numpy scripts/video/zeno-frame.py ...`).
+
+usage: scripts/video/zeno-frame.py <ID> <raw.mp4> <start-s> <end-s> [hold-s=3] [--settle <lines>] [--fit] [--max-still <frames>] [--rest-status <s>] [--trace]
   start/end are decoded seconds in the raw take. Writes public/v4/video/<ID>.mp4 + .webm (pack.sh); posters are
   cut after with poster.sh.
   --settle  for a take that ends while the reply's last words are still fading in: over the first 6 frames of the
             hold, the bottom <lines> lines of text finish that fade to full white, so the hold rests on settled text.
+  --fit     a short exchange that ends with the question still pinned: the window is cut to the settled thread's
+            height, so no black band is left under the reply (the clip is shorter than 1180).
+  --rest-status <s>  the take ends mid-way through the status line's crossfade: the hold finishes it, to the status
+            line of the raw take at <s> seconds.
+  --max-still <frames>  a wait in the take (nothing on screen changes) is cut to this many frames.
+  --trace   print the per-frame content offset, disclosure row and window top.
 """
 import os, subprocess, sys, tempfile
+import numpy as np
 
 ID, RAW, SS, TO = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])
 HOLD = float(sys.argv[5]) if len(sys.argv) > 5 and not sys.argv[5].startswith('--') else 3.0
 SETTLE = int(sys.argv[sys.argv.index('--settle') + 1]) if '--settle' in sys.argv else 0
+FIT = '--fit' in sys.argv
+REST = float(sys.argv[sys.argv.index('--rest-status') + 1]) if '--rest-status' in sys.argv else None
+MAXSTILL = int(sys.argv[sys.argv.index('--max-still') + 1]) if '--max-still' in sys.argv else 0
+TRACE = '--trace' in sys.argv
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FW, FH = 720, 1566            # the raw take scaled to the site's phone width
 HEAD = (96, 216)              # the header rows: under the status bar, over the thread
 ZB = 1305                     # the thread's foot: the composer starts here
 HW = 1060                     # window height; the clip is 720 x (120 + 1060)
-CHIP = (450, 128, 158, 62)    # the quota chip in the header (x, y, w, h)
+HDR_KEEP = [(118, 175, 28, 184), (169, 200, 86, 352), (114, 204, 606, 692)]  # header boxes kept (y0, y1, x0, x1):
+                              # the logo and "Zeno", the status line, the menu key; the quota chip (x 475-576) is not
 GAP = 30                      # pinned: the window's top sits this far under the disclosure line
-OUT_H = (HEAD[1] - HEAD[0]) + HW
-W, H = 180, 392               # detector scale (zeno-fix.py)
+FADE = 36                     # the window's top edge fades in over this many rows
+RAMP = (0.5 - 0.5 * np.cos(np.pi * (np.arange(FADE) + 0.5) / FADE)).astype(np.float32)
+LEAD = 9                      # the first frame holds 0.3 s, so the loop's hard cut lands on stillness
+EASE = 12                     # frames over which a scroll snap is eased (0.4 s)
+W, H = 180, 392               # disclosure detector scale (zeno-fix.py)
+TW, TH = 360, 783             # scroll tracker scale (half)
 
 
 def rowok(r):
@@ -55,71 +84,192 @@ def bands(f):
     return res
 
 
+def gray(path, w, h):
+    g = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', f'scale={w}:{h}:flags=area,format=gray', '-f', 'rawvideo', '-'],
+                       capture_output=True, check=True).stdout
+    return g
+
+
+def match(a, b, y0, y1, shifts, minrows):
+    """mean abs difference of b against a moved up by s, for each s (rows y0..y1 of b's frame)"""
+    errs = {}
+    for s in shifts:
+        lo, hi = max(y0, y0 - s), min(y1, y1 - s)
+        if hi - lo < minrows: continue
+        errs[s] = float(np.abs(b[lo:hi] - a[lo + s:hi + s]).mean()) + 0.002 * abs(s)
+    return errs
+
+
+def scroll_offsets(path):
+    """S[k]: how far (full-scale px) the thread content has moved up since frame 0, from a 2D match per frame pair:
+    coarse at quarter scale over up to 660 px either way (a card landing can jump the thread 400 px in one frame),
+    then fine at half scale."""
+    G = np.frombuffer(gray(path, TW, TH), np.uint8).reshape(-1, TH, TW).astype(np.float32)
+    C = G.reshape(len(G), TH // 2, 2, TW // 2, 2)[:, :, 0, :, 0] if TH % 2 == 0 else G[:, ::2, ::2]
+    y0, y1 = HEAD[1] // 2, ZB // 2
+    S = [0.0]
+    for k in range(1, len(G)):
+        ce = match(C[k - 1], C[k], y0 // 2, y1 // 2, range(-165, 166), 50)
+        c = min(ce, key=ce.get)
+        errs = match(G[k - 1], G[k], y0, y1, range(2 * c - 3, 2 * c + 4), 100)
+        s = min(errs, key=errs.get)
+        frac = 0.0
+        if s - 1 in errs and s + 1 in errs:  # sub-pixel: a parabola through the three errors
+            e0, e1, e2 = errs[s - 1], errs[s], errs[s + 1]
+            den = e0 - 2 * e1 + e2
+            if den > 1e-6: frac = max(-0.5, min(0.5, 0.5 * (e0 - e2) / den))
+        S.append(S[-1] + 2 * (s + frac))
+    return np.array(S)
+
+
 VF = f'scale={FW}:{FH}:flags=lanczos,fps=30'
 with tempfile.TemporaryDirectory() as tmp:
     cut = os.path.join(tmp, 'cut.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(SS), '-to', str(TO), '-i', RAW, '-vf', VF + ',format=yuv420p',
                     '-c:v', 'libx264', '-crf', '6', '-preset', 'veryfast', '-an', cut], check=True)
-    g = subprocess.run(['ffmpeg', '-v', 'error', '-i', cut, '-vf', f'scale={W}:{H},format=gray', '-f', 'rawvideo', '-'],
-                       capture_output=True, check=True).stdout
+    S = scroll_offsets(cut)
+    g = gray(cut, W, H)
     grays = [g[i:i + W * H] for i in range(0, len(g), W * H)]
-    # the disclosure is one line that only ever moves up the screen: track it from its first sighting and accept a
-    # detection only near or above where it was last seen (slack for the app's scroll easing), so a dim row inside
-    # a question bubble or a logged card further down is never taken for it and never blacked out
-    track, prev = [], None
-    for b in (bands(f) for f in grays):
-        pick = None
-        if b:
-            if prev is None:
-                pick = b[0]
+    N = min(len(S), len(grays))
+    S = S[:N]
+    # --max-still: a wait in the take (the lifter typing, nothing on screen changing) is cut to this many frames
+    # and a lone repeated capture frame between two that change (judder while the reply streams) is dropped
+    ga = [np.frombuffer(f, np.uint8).reshape(H, W)[HEAD[0] // 4:ZB // 4].astype(np.int16) for f in grays[:N]]  # header and thread only
+    dif = [99.0] + [float(np.abs(ga[k] - ga[k - 1]).mean()) for k in range(1, N)]
+    still = [d < 0.35 for d in dif]
+    keep, run = [], 0
+    for k in range(N):
+        run = run + 1 if still[k] else 0
+        lone = 0 < k < N - 1 and still[k] and dif[k - 1] > 1.0 and dif[k + 1] > 1.0
+        if lone or (MAXSTILL and run > MAXSTILL): continue
+        keep.append(k)
+    if len(keep) < N:
+        S = S[keep]
+        grays = [grays[k] for k in keep]
+        print(f'{ID}: cut {N - len(keep)} still or repeated frames')
+        N = len(keep)
+    keepset = set(keep)
+
+    # the disclosure's path: sightings (full scale rows), carried between them by the content offset
+    seen = []
+    for f in grays[:N]:
+        b = bands(f)
+        seen.append(b)
+    disc = [None] * N
+    first = next((k for k in range(N) if seen[k]), None)
+    if first is not None:
+        t0, b0 = seen[first][0][0] * 4, (seen[first][0][1] + 1) * 4
+        tall = b0 - t0
+        anchor = (first, t0)
+        for k in range(first, N):
+            pred = anchor[1] - (S[k] - S[anchor[0]])
+            hit = [c[0] * 4 for c in seen[k] if abs(c[0] * 4 - pred) <= 20]
+            if hit:
+                y = min(hit, key=lambda v: abs(v - pred))
+                anchor = (k, y)
+                disc[k] = float(y)
             else:
-                ok = [c for c in b if c[0] <= prev[0] + 40]
-                pick = max(ok, key=lambda c: c[0]) if ok else None
-        if pick: prev = pick
-        track.append([pick] if pick else [])
-    found = track
+                disc[k] = float(pred)
+        for k in range(first - 1, -1, -1):
+            disc[k] = disc[first] - (S[k] - S[first])
+    else:
+        tall = 0
+    # the take's last frame runs on for EASE frames (counted out of the hold), so a glide in flight lands before the hold
+    N0 = N
+    S = np.concatenate([S, np.full(EASE, S[-1])])
+    disc = disc + [disc[-1]] * EASE
+    N = N0 + EASE
 
-    # the window's top, frame by frame: pinned under the disclosure line while the thread fits, else following
-    # (a 5-frame median rides over a stray detection or a missed one mid-scroll)
-    follow = ZB - HW
-    raw = [(b[0][1] + 1) * 4 + GAP if b else None for b in found]
-    med = []
-    for i in range(len(raw)):
-        win = [v for v in raw[max(0, i - 2):i + 3]]
-        vals = sorted(v for v in win if v is not None)
-        med.append(vals[len(vals) // 2] if len(vals) * 2 > len(win) else None)
-    tops, cur = [], None
-    for pinned in med:
-        t = follow if pinned is None else max(follow, pinned)
-        cur = t if cur is None else min(cur, t)  # the thread only moves up
-        tops.append(cur)
+    # the ideal window top, then eased in content space
+    def ideal(hw):
+        follow = ZB - hw
+        return np.array([max(follow, disc[k] + tall + GAP) if disc[k] is not None else follow for k in range(N)], float)
 
-    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', cut, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    hw = HW
+    if FIT:
+        t_end = ideal(HW)[-1]
+        if t_end > ZB - HW:
+            hw = int(ZB - t_end) // 2 * 2  # even, for the encoder
+    top_ideal = ideal(hw)
+    Wc = top_ideal + S  # where the window's top sits in content space
+    pad = np.concatenate([np.full(EASE, Wc[0]), Wc, np.full(EASE, Wc[-1])])
+    kern = 0.5 - 0.5 * np.cos(2 * np.pi * (np.arange(EASE) + 1) / (EASE + 1))
+    kern /= kern.sum()
+    fwd = np.array([np.dot(kern, pad[EASE + k:EASE + k + EASE]) for k in range(N)])
+    bwd = np.array([np.dot(kern[::-1], pad[EASE + k - EASE + 1:EASE + k + 1]) for k in range(N)])
+    Ws = np.maximum(fwd, bwd)
+    tops = np.maximum(Ws - S, HEAD[1]).round().astype(int)
+    OUT_H = (HEAD[1] - HEAD[0]) + hw
+    if TRACE:
+        for k in range(N):
+            print(k, round(float(S[k]), 1), None if disc[k] is None else round(disc[k]), int(round(top_ideal[k])), int(tops[k]))
+
+    if REST is not None:
+        g1 = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(REST), '-i', RAW, '-frames:v', '1', '-vf', f'scale={FW}:{FH}:flags=lanczos',
+                             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+        rest = np.frombuffer(g1, np.uint8).reshape(FH, FW, 3)
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', cut, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL)
     master = os.path.join(tmp, 'm.mp4')
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{FW}x{OUT_H}', '-r', '30',
                             '-i', '-', '-c:v', 'libx264', '-crf', '8', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', master],
                            stdin=subprocess.PIPE)
-    row = FW * 3
     n, last, masked = 0, None, 0
-    black = bytes(row)
-    while True:
-        buf = dec.stdout.read(FW * FH * 3)
-        if len(buf) < FW * FH * 3: break
-        fr = bytearray(buf)
-        for (y0, y1) in (found[n] if n < len(found) else []):
-            t, b = max(0, y0 * 4 - 8), min(FH, (y1 + 1) * 4 + 8)
-            fr[t * row:b * row] = bytes((b - t) * row); masked += 1
-        cx, cy, cw, ch = CHIP
-        for y in range(cy, cy + ch):
-            fr[y * row + cx * 3:y * row + (cx + cw) * 3] = bytes(cw * 3)
-        top = tops[min(n, len(tops) - 1)]
-        out = bytearray(fr[HEAD[0] * row:HEAD[1] * row])
-        for y in range(top, top + HW):
-            out += fr[y * row:(y + 1) * row] if y < ZB else black
-        last = bytes(out)
+    src, i = None, 0
+    while n < N:
+        if n < N0:
+            while True:
+                buf = dec.stdout.read(FW * FH * 3)
+                i += 1
+                if len(buf) < FW * FH * 3 or (i - 1) in keepset: break
+            if len(buf) < FW * FH * 3: break
+            src = buf
+        fr = np.frombuffer(src, np.uint8).reshape(FH, FW, 3).copy()
+        if disc[n] is not None:
+            t, b = int(disc[n]) - 10, int(disc[n]) + tall + 10
+            t, b = max(HEAD[1], t), min(FH, b)
+            hit = False
+            for y in range(t, b):
+                # safety: a row with bright content (white text) or a long grey run (a bubble or card ground) is never
+                # blacked out, so the mask can only ever remove the dim disclosure line on the black ground
+                lum = fr[y].max(axis=1)
+                if lum.max() > 200: continue  # the disclosure's glyphs peak near 155; white text is 255
+                grey = (lum >= 14) & (lum <= 60)
+                run = best = 0
+                for v in grey:
+                    run = run + 1 if v else 0
+                    best = max(best, run)
+                if best > 120: continue
+                fr[y] = 0; hit = True
+            masked += hit
+        top = int(tops[n])
+        out = np.zeros((OUT_H, FW, 3), np.uint8)
+        # the header on a clean black plate: only the title, the status line and the menu key are taken from the take,
+        # so nothing the app scrolls under its faded header (the foot of the Today pill or of the disclosure, in the
+        # header's last rows) shows through; the quota chip is left out
+        for (y0, y1, x0, x1) in HDR_KEEP:
+            out[y0 - HEAD[0]:y1 - HEAD[0], x0:x1] = fr[y0:y1, x0:x1]
+        lo, hi = top, min(top + hw, ZB)
+        if hi > lo:
+            out[HEAD[1] - HEAD[0]:HEAD[1] - HEAD[0] + (hi - lo)] = fr[lo:hi]
+        if REST is not None and n >= N0:
+            # the take ends mid-way through the status line's own crossfade: over the run-on's first 6 frames it
+            # finishes, to the settled status line taken from the same take at REST seconds
+            y0, y1, x0, x1 = HDR_KEEP[1]
+            al = min(1.0, (n - N0 + 1) / 6)
+            out[y0 - HEAD[0]:y1 - HEAD[0], x0:x1] = (out[y0 - HEAD[0]:y1 - HEAD[0], x0:x1] * (1 - al) + rest[y0:y1, x0:x1] * al).astype(np.uint8)
+        # the window's top edge fades in over FADE rows, as the app fades lines under its header, so a line cut by
+        # the window's edge reads as passing under the header, not as a sliced line
+        out[HEAD[1] - HEAD[0]:HEAD[1] - HEAD[0] + FADE] = (out[HEAD[1] - HEAD[0]:HEAD[1] - HEAD[0] + FADE]
+                                                           * RAMP[:, None, None]).astype(np.uint8)
+        last = out.tobytes()
+        if n == 0:
+            for _ in range(LEAD): enc.stdin.write(last)  # the loop's cut lands on a beat of stillness
         enc.stdin.write(last); n += 1
+    dec.stdout.close(); dec.wait()
     held = [last]
     if SETTLE:
+        row = FW * 3
         # the bottom SETTLE text lines of the last frame (rows with any lit pixel, grouped)
         lit = [max(last[y * row:(y + 1) * row]) > 60 for y in range(OUT_H)]
         lines, y = [], OUT_H - 1
@@ -149,15 +299,16 @@ with tempfile.TemporaryDirectory() as tmp:
         held = []
         for k in range(1, 7):
             fr = bytearray(last)
-            for (a, b, x0, x1, g) in words:
-                gain = 1 + (g - 1) * k / 6
+            for (a, b, x0, x1, gn) in words:
+                gain = 1 + (gn - 1) * k / 6
                 for y in range(a, b):
                     i0, i1 = y * row + x0 * 3, y * row + x1 * 3
                     fr[i0:i1] = bytes(min(255, int(v * gain)) for v in fr[i0:i1])
             held.append(bytes(fr))
         print(f'{ID}: settled {len(words)} fading words')
-    for i in range(round(HOLD * 30)):
+    for i in range(max(0, round(HOLD * 30) - EASE)):
         enc.stdin.write(held[min(i, len(held) - 1)])
-    enc.stdin.close(); enc.wait(); dec.wait()
-    print(f'{ID}: {n} frames + {round(HOLD * 30)} hold, {OUT_H} tall, window top {tops[0]} -> {tops[-1]}, masked {masked} bands')
+    enc.stdin.close(); enc.wait()
+    print(f'{ID}: {n} frames + {max(0, round(HOLD * 30) - EASE)} hold, {FW} x {OUT_H}, window top {tops[0]} -> {tops[-1]}, '
+          f'disclosure masked on {masked} frames (first sighting at frame {first})')
     subprocess.run([os.path.join(ROOT, 'scripts', 'video', 'pack.sh'), ID, master, '18'], check=True)
