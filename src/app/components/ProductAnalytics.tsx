@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { askFirst, CHOICE_KEY, decide, type Choice } from "./analyticsConsent";
 
 /**
@@ -17,6 +17,8 @@ const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 
 type PH = typeof import("posthog-js").default;
+let loading = false;
+let shared: PH | null = null;
 
 function ctaOf(el: Element | null): { cta: string; target: string } | null {
   const a = el?.closest("a,button,[data-cta]");
@@ -46,14 +48,15 @@ function refusalSignal(): boolean {
 
 export default function ProductAnalytics() {
   const [asking, setAsking] = useState(false);
-  const ph = useRef<PH | null>(null);
-  const stopClicks = useRef<() => void>(() => {});
 
   const start = () => {
-    if (!KEY || ph.current) {
-      ph.current?.opt_in_capturing();
+    if (!KEY) return;
+    if (loading) {
+      shared?.opt_in_capturing();
       return;
     }
+    // one client per page load (a remount, React's dev double effect, never makes a second)
+    loading = true;
     import("posthog-js").then(({ default: posthog }) => {
       posthog.init(KEY, {
         api_host: HOST,
@@ -65,6 +68,14 @@ export default function ProductAnalytics() {
         disable_surveys: true,
         respect_dnt: true,
         person_profiles: "identified_only",
+        // nothing fetched but the event endpoint: no flags or remote config, no extra scripts, no heatmaps
+        advanced_disable_flags: true,
+        disable_external_dependency_loading: true,
+        disable_web_experiments: true,
+        capture_dead_clicks: false,
+        capture_exceptions: false,
+        capture_performance: false,
+        enable_heatmaps: false,
         sanitize_properties: (props) => {
           for (const k of ["$current_url", "$referrer", "$initial_current_url"]) {
             const v = props[k];
@@ -74,17 +85,16 @@ export default function ProductAnalytics() {
         },
       });
       posthog.register({ client: "website" });
-      ph.current = posthog;
+      shared = posthog;
       const onClick = (e: MouseEvent) => {
         const c = ctaOf(e.target as Element | null);
-        if (c && ph.current) ph.current.capture("cta_click", { ...c, path: location.pathname });
+        if (c && shared) shared.capture("cta_click", { ...c, path: location.pathname });
       };
       document.addEventListener("click", onClick, { capture: true });
-      stopClicks.current = () => document.removeEventListener("click", onClick, { capture: true });
     }).catch(() => {});
   };
   const stop = () => {
-    if (ph.current) { ph.current.opt_out_capturing(); ph.current.reset(); }
+    if (shared) { shared.opt_out_capturing(); shared.reset(); }
   };
 
   useEffect(() => {
@@ -101,10 +111,7 @@ export default function ProductAnalytics() {
       setAsking(true);
     };
     document.addEventListener("click", onChoices);
-    return () => {
-      document.removeEventListener("click", onChoices);
-      stopClicks.current();
-    };
+    return () => document.removeEventListener("click", onChoices);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
