@@ -41,8 +41,8 @@ export default function Support() {
 
           <h2>Apple Health and steps</h2>
           <ul>
-            <li>Allow Awekn in the Health app: Sharing, Apps, Awekn, turn on Steps and the rest.</li>
-            <li>Steps can lag a few minutes behind the Health app; opening Awekn refreshes them.</li>
+            <li>Allow Awekn in the Apple Health app: Sharing, Apps, Awekn, turn on Steps and the rest.</li>
+            <li>Steps can lag a few minutes behind the Apple Health app; opening Awekn refreshes them.</li>
           </ul>
 
           <h2>Privacy</h2>
