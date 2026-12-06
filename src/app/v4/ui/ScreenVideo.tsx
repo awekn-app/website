@@ -27,6 +27,9 @@ import styles from "./ScreenVideo.module.css";
  */
 export type ScreenFrame = "phone" | "desktop" | "none";
 
+/** where a sequence clip starts (the sources carry the same #t=0.05 media fragment) */
+const SEQ_START = 0.05;
+
 export function ScreenVideo({
   id,
   ids,
@@ -75,10 +78,16 @@ export function ScreenVideo({
   const activeRef = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [manual, setManual] = useState(false);
+  const mediaRef = useRef(media);
+  const startedRef = useRef(new Set<number>());
+  const handingRef = useRef(false);
 
   useEffect(() => {
     activeRef.current = active;
   }, [active]);
+  useEffect(() => {
+    mediaRef.current = media;
+  });
 
   useEffect(() => {
     const root = rootRef.current;
@@ -88,13 +97,24 @@ export function ScreenVideo({
     const player: DirectedPlayer = {
       el: root,
       play: () => {
-        const v = current();
-        if (!v) return;
+        const i = activeRef.current;
+        const v = videoRefs.current[i];
+        if (!v || handingRef.current) return;
         if (v.preload !== "auto") v.preload = "auto";
+        // the first play of a clip starts on its poster's own frame, so the poster never cuts to another state
+        // (a clip whose poster is its finished end state plays that hold first, then loops to its opening)
+        const m = mediaRef.current[i];
+        if (!startedRef.current.has(i)) {
+          startedRef.current.add(i);
+          if (m && m.posterAt > 0.1 && v.currentTime < 0.1) v.currentTime = m.posterAt;
+        }
         v.play().catch(() => undefined);
+        // a sequence buffers its next clip and parks it on its opening frame, ready for the handover
+        if (mediaRef.current.length > 1) park((i + 1) % mediaRef.current.length);
       },
       pause: () => current()?.pause(),
       isPlaying: () => {
+        if (handingRef.current) return true;
         const v = current();
         return !!v && !v.paused && !v.ended;
       },
@@ -114,17 +134,43 @@ export function ScreenVideo({
     };
   }, [ready, still, priority]);
 
+  // park a sequence clip on its opening frame with its data loaded, so a handover never shows its poster
+  const park = (j: number) => {
+    const v = videoRefs.current[j];
+    if (!v) return;
+    startedRef.current.add(j);
+    if (v.preload !== "auto") v.preload = "auto";
+    if (Math.abs(v.currentTime - SEQ_START) > 0.02) v.currentTime = SEQ_START;
+  };
+
+  // a sequence hands over only once the next clip has its opening frame decoded: until then the outgoing clip holds
+  // its last frame, then the dip runs (150 ms out, 150 ms in)
   const onEnded = (i: number) => {
-    if (!sequence || i !== activeRef.current) return;
+    if (!sequence || i !== activeRef.current || handingRef.current) return;
     const next = (i + 1) % media.length;
     const v = videoRefs.current[next];
-    activeRef.current = next;
-    setActive(next);
-    if (v) {
-      v.currentTime = 0.05;
-      if (v.preload !== "auto") v.preload = "auto";
+    if (!v) return;
+    handingRef.current = true;
+    const go = () => {
+      handingRef.current = false;
+      activeRef.current = next;
+      setActive(next);
       v.play().catch(() => undefined);
-    }
+      park((next + 1) % media.length);
+    };
+    const ready = () => v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - SEQ_START) <= 0.02;
+    if (ready()) return go();
+    park(next);
+    const check = () => {
+      if (!ready()) return;
+      v.removeEventListener("seeked", check);
+      v.removeEventListener("loadeddata", check);
+      v.removeEventListener("canplay", check);
+      go();
+    };
+    v.addEventListener("seeked", check);
+    v.addEventListener("loadeddata", check);
+    v.addEventListener("canplay", check);
   };
 
   const toggle = () => {
@@ -182,15 +228,15 @@ export function ScreenVideo({
                 fetchPriority={priority ? "high" : undefined}
               />
             )
-            : media.map((m, i) => {
-              const video = (
+            : (() => {
+              const videos = media.map((m, i) => (
               <video
                 key={m.id}
                 ref={(el) => {
                   videoRefs.current[i] = el;
                 }}
-                className={`${styles.media} ${sequence && !mixed ? styles.clip : ""}`}
-                data-active={sequence && !mixed ? String(i === active) : undefined}
+                className={`${mixed ? styles.fitted : styles.media} ${sequence ? styles.clip : ""}`}
+                data-active={sequence ? String(i === active) : undefined}
                 width={m.w}
                 height={m.h}
                 poster={poster(m)}
@@ -209,18 +255,17 @@ export function ScreenVideo({
                 <source src={`${m.webm}#t=0.05`} type='video/webm; codecs="vp9"' />
                 <source src={`${m.mp4}#t=0.05`} type="video/mp4" />
               </video>
-              );
-              return mixed ? (
-                <div
-                  key={m.id}
-                  className={`${styles.frame} ${styles.clip}`}
-                  data-active={String(i === active)}
-                  style={{ aspectRatio: `${m.w} / ${m.h}`, borderRadius: corner(m.w, m.h) }}
-                >
-                  {video}
+              ));
+              if (!mixed) return videos;
+              // clips of different heights share one screen frame, whose height eases to the active clip's during
+              // the dip (300 ms), so the tray never jumps between a tall and a short window
+              const m = media[active];
+              return (
+                <div className={styles.frame} style={{ height: `${((m.h / m.w) / (tallest.h / tallest.w)) * 100}%` }}>
+                  {videos}
                 </div>
-              ) : video;
-            })
+              );
+            })()
           : fallback
             ? (
               // eslint-disable-next-line @next/next/no-img-element

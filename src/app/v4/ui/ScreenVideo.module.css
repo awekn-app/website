@@ -39,8 +39,9 @@
 .clip { transition: opacity 150ms var(--ease-micro); }
 .clip[data-active="true"] { transition-delay: 150ms; }
 .clip[data-active="false"] { opacity: 0; }
-/* a sequence of clips of different heights: the box is bare, and each clip has its own screen frame, centred in it */
-.stage { background: transparent; }
+/* a sequence of clips of different heights: the box is bare and one screen frame sits centred in it; its height
+   eases to the active clip's during the dip, its corner stays the phone's (12.22% of the width, both ways) */
+.stage { background: transparent; container-type: inline-size; }
 .stage::after { content: none; }
 .frame {
   position: absolute;
@@ -49,8 +50,10 @@
   top: 50%;
   transform: translateY(-50%);
   overflow: hidden;
+  border-radius: 12.22cqw;
   background: var(--card);
   isolation: isolate;
+  transition: height 300ms var(--ease-height);
 }
 .frame::after {
   content: "";
@@ -61,6 +64,8 @@
   pointer-events: none;
   z-index: 2;
 }
+/* each clip at its own proportion from the frame's top edge (the frame clips it while its height eases) */
+.fitted { position: absolute; top: 0; left: 0; width: 100%; height: auto; display: block; }
 
 /* the pause / play key (WCAG 2.2.2): 32 px, bottom right; on hover, focus, always on touch */
 .key {

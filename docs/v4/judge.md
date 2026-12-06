@@ -768,3 +768,112 @@ recognition over every frame. No re-recording needed: the raw takes are clean; t
 - /download: AppStoreBadge renders Apple's official badge artwork, unaltered, 56 px tall with quarter-height clear
   space, as soon as Apple's file is at public/v4/brand/app-store-badge.svg; it is not downloaded here (Apple's
   artwork comes from Apple's marketing tools by hand), so until then the brand pill stays.
+
+# Final judge, round 10 (v4 @ afd7c0f), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0, `next start --port 3620` (stopped by port after; worktree
+clean apart from this entry). Playwright (Chrome headless) at 390x844 and 1440x900 over 19 routes (/, /zeno, /features,
+all 9 deep pages, /plans, /plans/upper-lower-4, /pricing, /science, /web, /download, /support), currentTime sampled
+twice per screen; the home Zeno tray screenshotted every ~0.2 to 0.5 s through five V07, V06, V08 handovers at 1440
+and 390 (90 samples each); the first V07 to V06 handover captured densely on localhost and again under a throttled
+network (6 Mbps, 150 ms latency); the /zeno rows (V06, V08, V07, V09) at both widths. Every clip (mp4, and webm for the
+Zeno set) measured frame by frame with fresh numpy scripts (seam, head and tail holds, motion stutter, jumps, orange,
+gold, green and blue pixel counts); a 2D per-frame vertical-shift trace over V06 V07 V08 V09; the clipped-line
+disclosure template match (tools/zcheck.py, whole, top half, bottom half, contrast x3) over every frame of V06 V07 V08
+V09 mp4 and webm; on-device text recognition (plain and gamma-boosted) over every frame of V06 V07 V08 V09 V29 (mp4 and
+webm, 3,464 frames) and all 54 posters; battery strip across 21 status-bar clips; poster versus opening frame for all
+27 clips. Results: 0 console errors, 0 media errors, 0 broken images, no horizontal overflow, at most 2 videos playing
+per screen. Rendered text, alt text, title, meta and OG description of all 19 routes: no em or en dashes, no vendor
+names, no slop words, no exclamation marks, no emoji, no "AI", no "AI coach". Headline plus "Smart enough to cite its
+sources." in title, meta and OG.
+Evidence: /private/tmp/w1206-site/judge10/ (build.log, report-a.json, report-b.json, text.json, shots/, zt/,
+zt-h1440-a.png, zt-h390-a.png, hand/, hand-throttled.png, hand-throttled2.png, zeno1440.png, zeno390.png,
+home1440-sheet.png, download.png, vid/stats.jsonl, vid/shift.txt, vid/zcheck.jsonl, vid/sheet-V06..V09.png,
+vid/V08-hdr-38-47.png, vid/V09-head.png, vid/V07-last-top.png, vid/V01-select.png, vid/V15-blue.png,
+vid/battery.png, vid/posters.png, ocr/, vstats.py, shift2.py, hand.cjs, single.cjs).
+
+## Verification of "Fixes after round 9"
+
+- Zeno window path: VERIFIED. 2D shift trace: V06 moves in two eased glides (frames 50 to 62, about 176 px; frames
+  68 to 79, about 228 px; steps rise 2, 4, 10 ... 42 and fall back to 2), V07 one eased glide (frames 95 to 105, about
+  130 px), V08 and V09 never move. No one-frame snap, no reversal (zcheck: reversals none in all eight files). By eye
+  (vid/sheet-V06.png, vid/sheet-V07.png) lines pass under the header through the fade, never cut hard.
+- Disclosure: VERIFIED. Template match (whole, top half, bottom half, contrast x3): no hit in V06 V07 V08 V09, mp4 or
+  webm. Text recognition over every frame and every poster: no "AI", "reads your logs" or "truth".
+- V06 ends before "Show more", on the full reply with sources and "Make that change": VERIFIED. V07 "yes" wait cut:
+  VERIFIED. V08 status line finishes its crossfade: VERIFIED, but the crossfade itself is a 6-frame double exposure
+  (item 3).
+- V08 cut to its thread (720 x 630): VERIFIED; no black band. It creates a new shape problem in the tray (item 2).
+- Home tray dip (150 ms out, 150 ms in): VERIFIED on localhost (outgoing opacity 0.67, 0.06, 0; incoming 0.32, 0.87,
+  1; never two screens at once). Under a real network the incoming clip fades in as its poster (item 1).
+- V09 poster from the settled hold: VERIFIED (vid/posters.png).
+- Stutter: VERIFIED. Motion-stutter test (a held frame between moving frames): 0 in all 27 clips. zcheck's "lone
+  repeats" (V06 40, V07 90, V08 20, V09 19, 22) are pauses between streamed words, not motion holds.
+- Zeno clips open on a 0.3 s still and every loop cut lands on stillness: VERIFIED (head holds 9 to 13 frames, tail
+  holds 91 to 105). V09's opening still is a mid-animation frame (item 4).
+- Orange: VERIFIED. App-orange pixels are 0 on every frame of every clip except the live workout (V01 to V04). V10's
+  "Start a workout with it" is grey.
+- Battery: VERIFIED. One full battery glyph on all 21 status-bar clips (vid/battery.png).
+- Copy: VERIFIED ("shows which numbers it used, and anything it changes comes with Undo"; V07 row "It asks before it
+  logs a meal."; /zeno meta without "asks before it writes").
+- /download badge: the code path exists, but public/v4/brand/app-store-badge.svg is absent, so the brand pill still
+  shows (carried).
+
+## Verdict: 8.5 / 10. Not a pass.
+
+The round 9 Major is fixed properly: the Zeno thread now scrolls in eased glides, never snaps, and no frame (whole or
+clipped) shows the disclosure, by template match, text recognition and eye. Laws, copy, facts, order and system all
+hold. What still stops a 9 is in the player, not the footage: the new dip hands over to a clip that is not loaded, so
+on a real connection the flagship tray shows the incoming answer before the question, then snaps.
+
+## Blocking
+
+None.
+
+## Major
+
+1. **Home Zeno tray hands over to the next clip's poster, then snaps to its opening.** ScreenVideo's sequence keeps
+   every clip at preload="none"; onEnded sets preload, seeks to 0.05 and plays, and the dip fades the incoming frame in
+   after 150 ms whether or not it has decoded. Every Zeno poster is the clip's settled end state (poster vs opening
+   frame difference: V06 18.9, V08 15.1, V09 14.6, V29 16.1; near 0 is a match). Throttled to 6 Mbps / 150 ms, the first
+   V07 to V06 handover fades in V06's finished reply with its sources (readyState 1, opacity 0.87), holds it about
+   0.3 s, then snaps to the empty thread with "Thinking it through" (hand-throttled.png, hand-throttled2.png panels 5
+   to 9). The answer is shown before the question, then a hard cut: the exact thing the dip was built to avoid. The
+   same applies at V06 to V08 on the first cycle. On localhost it does not show (readyState 4 within one sample).
+   Fix: when a sequence starts, set preload="auto" on the next clip (or all three; they total about 1.4 MB webm) and
+   gate the fade-in on the incoming clip's `seeked`/`canplay` after the seek, holding the dip until then; and give the
+   non-first clips of a sequence a poster of their own opening frame (0.05 s), keeping the settled poster only for
+   still and reduced-motion use.
+
+## Minor
+
+2. **The tray changes shape mid-sequence.** V08 (720 x 630) sits centred in a box sized for V06/V07 (720 x 1180), so
+   every cycle the phone window shrinks to a floating card with about a quarter of the tray empty above and below
+   (zt/h1440-025.png), then grows back. On /zeno the V08 row is a short card in a tall tray (zeno1440.png). Fix: size
+   the tray to the active clip with an eased height change during the dip, or give V08 the same window height with the
+   thread anchored at the top and the composer at the bottom.
+3. **V08 header status double-exposes.** Frames 40 to 45 (1.33 to 1.5 s) draw "Thinking it through" and "your training
+   companion" on top of each other (vid/V08-hdr-38-47.png). The header is rebuilt on a plate, so cut it: switch the
+   status line on one frame, or fade out then in.
+4. **V09 opens on a ghost.** The 0.3 s opening still (frames 0 to 9) is a mid-send frame: the "What's a good high
+   protein dinner" bubble half transparent, 120 px below its resting place, then it slides up (vid/V09-head.png). Every
+   loop returns to that ghost. Start on the settled bubble, or before it appears.
+5. **V07 rests with the reply's first line in the header fade.** For the 3.5 s hold (frames 105 to 210) "Chicken
+   breast at 200 g is about 296 kcal and 64" sits dimmed under the fade (vid/V07-last-top.png). End the glide 30 to 40 px
+   lower so the settled screen is fully legible.
+6. **Blue iOS chrome in footage.** V01 (the hero, media #1) frames 8 to 46 and V27 frames 118 to 158: blue text-selection
+   handles around "110" (vid/V01-select.png); V15 frames 0 to 126: the blue keyboard Search key and an "EN HI" language
+   label (vid/V15-blue.png). Real, but the only saturated colour outside the heat accent, gold and the tick, and "EN HI"
+   reads as one market. Grade the blue to grey like the orange, and recrop or regrade the language label.
+7. Single clips share item 1's cause: V04 V14 V15 V18 V20 V23 also have an end-state poster (difference 10 to 30), so a
+   first play cuts from the end screen to the opening. It was not visible in my /zeno capture (the director starts
+   clips early), but the same opening-frame poster rule removes the risk.
+8. Carried, by decision: /download brand pill until Apple's badge file is added; V01 counter reset at the loop; hard
+   loop cuts on stillness.
+
+## What makes it a 9
+
+Preload the next clip in a sequence and fade it in only once it has seeked, with opening-frame posters for sequence
+clips (1); match the tray to each clip's height or give V08 the full window (2). Then rerun the throttled handover
+capture (hand.cjs with throttle) at both widths. Items 3 to 6 are small re-cuts in zeno-frame.py and finish.py; the
+footage and the window path are now right.

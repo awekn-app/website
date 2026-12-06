@@ -29,8 +29,8 @@ usage: scripts/video/zeno-frame.py <ID> <raw.mp4> <start-s> <end-s> [hold-s=3] [
             hold, the bottom <lines> lines of text finish that fade to full white, so the hold rests on settled text.
   --fit     a short exchange that ends with the question still pinned: the window is cut to the settled thread's
             height, so no black band is left under the reply (the clip is shorter than 1180).
-  --rest-status <s>  the take ends mid-way through the status line's crossfade: the hold finishes it, to the status
-            line of the raw take at <s> seconds.
+  --rest-status <s>  the status line's last change switches in one frame (no two lines crossfading) to the status
+            line of the raw take at <s> seconds, which the clip then holds.
   --max-still <frames>  a wait in the take (nothing on screen changes) is cut to this many frames.
   --trace   print the per-frame content offset, disclosure row and window top.
 """
@@ -52,7 +52,8 @@ HW = 1060                     # window height; the clip is 720 x (120 + 1060)
 HDR_KEEP = [(118, 175, 28, 184), (169, 200, 86, 352), (114, 204, 606, 692)]  # header boxes kept (y0, y1, x0, x1):
                               # the logo and "Zeno", the status line, the menu key; the quota chip (x 475-576) is not
 GAP = 30                      # pinned: the window's top sits this far under the disclosure line
-FADE = 36                     # the window's top edge fades in over this many rows
+REST_DROP = 48                # the most the window settles lower at the end to rest its top edge between lines
+FADE = 18                     # the window's top edge fades in over this many rows (fits a gap between lines)
 RAMP = (0.5 - 0.5 * np.cos(np.pi * (np.arange(FADE) + 0.5) / FADE)).astype(np.float32)
 LEAD = 9                      # the first frame holds 0.3 s, so the loop's hard cut lands on stillness
 EASE = 12                     # frames over which a scroll snap is eased (0.4 s)
@@ -192,6 +193,21 @@ with tempfile.TemporaryDirectory() as tmp:
             hw = int(ZB - t_end) // 2 * 2  # even, for the encoder
     top_ideal = ideal(hw)
     Wc = top_ideal + S  # where the window's top sits in content space
+    follow = ZB - hw
+    if abs(top_ideal[-1] - follow) < 1:
+        # the thread ends taller than the window: after its last scroll the window settles up to REST_DROP px lower,
+        # where its top edge (the fade) falls in the gap between two lines, so no line rests dimmed in the fade
+        k_src = keep[-1]
+        g1 = subprocess.run(['ffmpeg', '-v', 'error', '-i', cut, '-vf', f'select=eq(n\\,{k_src}),format=gray', '-frames:v', '1',
+                             '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
+        lastg = np.frombuffer(g1, np.uint8).reshape(FH, FW).astype(np.float32)
+        ink = (lastg[:, 30:690] > 60).sum(axis=1).astype(np.float32)
+        cost = [float(ink[follow + dd - 2:follow + dd + FADE + 2].sum()) + 0.01 * dd for dd in range(0, REST_DROP + 1)]
+        drop = int(np.argmin(cost))
+        moved = [k for k in range(1, N) if abs(S[k] - S[k - 1]) > 0.5]
+        kc = moved[-1] if moved else 0
+        Wc[kc:] += drop
+        print(f'{ID}: settles {drop} px lower after frame {kc}')
     pad = np.concatenate([np.full(EASE, Wc[0]), Wc, np.full(EASE, Wc[-1])])
     kern = 0.5 - 0.5 * np.cos(2 * np.pi * (np.arange(EASE) + 1) / (EASE + 1))
     kern /= kern.sum()
@@ -208,6 +224,14 @@ with tempfile.TemporaryDirectory() as tmp:
         g1 = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(REST), '-i', RAW, '-frames:v', '1', '-vf', f'scale={FW}:{FH}:flags=lanczos',
                              '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
         rest = np.frombuffer(g1, np.uint8).reshape(FH, FW, 3)
+        # the status line's last change in the take (the app crossfades it over about 6 frames): from that change's
+        # first frame on, the settled line is shown, so it switches in one frame instead of two lines overlapping
+        st = [np.frombuffer(f, np.uint8).reshape(H, W)[42:50, 21:88].astype(np.int16) for f in grays]
+        d = [0.0] + [float(np.abs(st[k] - st[k - 1]).mean()) for k in range(1, len(st))]
+        moving = [k for k in range(len(d)) if d[k] > 1.0]
+        SWITCH = moving[-1] if moving else N0
+        while SWITCH - 1 in moving: SWITCH -= 1
+        print(f'{ID}: status line switches at frame {SWITCH} of {N0}')
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', cut, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE,
                            stderr=subprocess.DEVNULL)
     master = os.path.join(tmp, 'm.mp4')
@@ -252,12 +276,9 @@ with tempfile.TemporaryDirectory() as tmp:
         lo, hi = top, min(top + hw, ZB)
         if hi > lo:
             out[HEAD[1] - HEAD[0]:HEAD[1] - HEAD[0] + (hi - lo)] = fr[lo:hi]
-        if REST is not None and n >= N0:
-            # the take ends mid-way through the status line's own crossfade: over the run-on's first 6 frames it
-            # finishes, to the settled status line taken from the same take at REST seconds
+        if REST is not None and n >= SWITCH:
             y0, y1, x0, x1 = HDR_KEEP[1]
-            al = min(1.0, (n - N0 + 1) / 6)
-            out[y0 - HEAD[0]:y1 - HEAD[0], x0:x1] = (out[y0 - HEAD[0]:y1 - HEAD[0], x0:x1] * (1 - al) + rest[y0:y1, x0:x1] * al).astype(np.uint8)
+            out[y0 - HEAD[0]:y1 - HEAD[0], x0:x1] = rest[y0:y1, x0:x1]
         # the window's top edge fades in over FADE rows, as the app fades lines under its header, so a line cut by
         # the window's edge reads as passing under the header, not as a sliced line
         out[HEAD[1] - HEAD[0]:HEAD[1] - HEAD[0] + FADE] = (out[HEAD[1] - HEAD[0]:HEAD[1] - HEAD[0] + FADE]
