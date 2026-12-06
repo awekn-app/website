@@ -1,0 +1,512 @@
+# v4 final judge, 2026-12-06
+
+Independent judge (did not build it). Branch v4 @ 57077ef, worktree ~/awekn-website/.claude/worktrees/v4.
+`npm run build` clean (exit 0), `next start --port 3431` (stopped after). Playwright (Chrome) at 390x844 and 1440x900,
+every screen of /, /zeno, /features, /features/{workout-tracker,runs,analytics,nutrition}, /plans, /plans/upper-lower-4,
+/pricing, /science, /web, /download, /support. Video probe: currentTime sampled twice per screen.
+Evidence (scratch): /private/tmp/claude-501/-Users-areeb-Desktop-VenexLabs-awekn-all/844ef4e2-8044-458c-bcfa-969de416c301/scratchpad/judge/ (shots/, sheets/, report-*.json).
+
+## Verdict: 7.5 / 10. Not a pass.
+
+The system is right: black ground, Hanken Grotesk at Mobbin's scale, 1045 px content column, the sticky scroller,
+pill buttons, rounded closing sheet over the giant wordmark footer, quiet nav. Real app footage plays on every page
+(17 videos on home, 0 media errors, 0 console errors, no horizontal overflow at either width). Copy is honest and
+tight; laws mostly held (no em dashes, no vendor names, no slop words, no "AI coach"; the green set tick in footage
+is the app's founder-approved exception, constants/setTick.ts). Most QA-round findings were fixed: the hero line now
+says what the app does, the food count is 15,052 / 1,912, the Zeno free limit is stated as 3, Strava is answered
+honestly, the runner stacks now show runs.
+
+It is not yet indistinguishable from Mobbin. A top designer would flag the items below, the first three on sight.
+
+## Blocking issues
+
+1. **/zeno hero is an empty phone.** At 1440 the first frame of the flagship page shows the Zeno header and a black
+   screen ("your training companion" and nothing else) above the fold. Same in the home Zeno tray before the reply
+   scrolls in. Start the clip mid-reply or use a poster with the answer on screen. (QA H2, still open.)
+2. **Runners, the second audience, get the weakest section.** Home "Run too?" has no video, only two fans of tiny
+   stills; at 390 the stills are about 70 px wide and unreadable. It sits after analytics, and the fans are full of
+   orange Share keys. Give runners one real playing tray (V17 activity, V18 replay) at full size like the tracker
+   and Zeno get.
+3. **/web contradicts itself.** The still shows an orange "Log workout" button in the web sidebar while the FAQ says
+   "Can I log a workout on the web? No." The still is also dated "Friday, October 2" while every other screen is
+   December. No V24 video (plan 4.6). Re-shoot the current web app, or crop the sidebar out.
+
+## Major
+
+4. **The finish proof reads fake.** "A finish worth reading" plays a report with "Total lifted 12,540 kg, 1 min,
+   13 sets". A lifter sees a one-minute 12.5 t session and stops trusting the numbers. Re-record with a real-length session.
+5. **Footage repeats.** On home, V01 plays in the hero and again as tracker row 1. On /features/workout-tracker, V01
+   plays twice. On /features/runs, V16 plays twice, and on /features/nutrition V15 plays twice. Mobbin never shows the
+   same frame twice.
+6. **Analytics trays crop the money shot.** At 1440 the carousel trays cut each phone to a short strip, so the e1RM
+   chart (the lifter's favourite screen) is small and sliced. Let the tray be taller or crop to the chart.
+7. **Heat discipline in footage.** The hero tray's in-app orange "Finish" sits directly under the heat "Get Awekn".
+   The runner fans and the /web still add more orange keys next to the nav pill. It is real app footage, but pick
+   frames where the app's orange is not the loudest thing in the viewport.
+
+## Minor
+
+8. Large dead bands at 1440 after the Zeno caption and after "Ask Zeno what it noticed" (about 300 px of black, then
+   the next heading). These follow Mobbin's 160 px padding, but with no tray edge or hairline they read as empty.
+9. The demo name in the footage is "Ravi" on the finish and "Alex" on web. The plan said one persona ("Sam"). This is harmless, but it is not one story.
+10. Under `next start`, the analytics endpoints `/_vercel/*` return 404. This is expected off Vercel and is noise only.
+
+## What would make it a 9
+
+Fix 1 to 4 (one re-record session covers the Zeno hero, the finish, the web still, and a runner hero clip). Then
+remove the duplicate clips (5) and retune the analytics tray crop (6). The rest of the craft is already at the bar.
+
+## Fix round (v4 @ dec2a03, not pushed)
+
+1. Zeno hero: V06 re-cut from the re-recorded raw2/z06-row, the answer fills the top in every frame. Fixed.
+2. Runners: moved after Zeno; one full-size tray plays V18 (route replay) then V17 (splits, pace, best efforts). Fans removed. Fixed.
+3. /web: stale still retired (no contradiction, no October date); words only until V24 is recorded. Partly fixed: V24 is still to record.
+4. Finish: V05 is a close crop of the report head, no session length in shot. Fixed without a re-record; a real-length session is still better.
+5. Repeats: 0 duplicate clips on every page (curl check). Tracker row 1 is a new close-up (V27). Fixed.
+6. Analytics trays: per-slide crop to the number and chart. Fixed.
+7. Heat: home hero screen cut under the in-app header; fans and web still gone. Fixed.
+8. Dead bands: text-ending sections drop their bottom padding. Fixed. 9. Persona: Ravi only now (Alex was the web still).
+Gate: tsc clean, media:check ok, next build exit 0, Playwright 390/1440 shots: 0 media errors, no overflow.
+
+---
+
+# Final judge, round 2 (v4 @ dec2a03), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0 (102 static pages), `next start --port 3431` (stopped after).
+Playwright (Chrome) at 390x844 and 1440x900 over /, /zeno, /features, all 9 deep feature pages, /plans,
+/plans/upper-lower-4, /pricing, /science, /web, /download, /support, /privacy; currentTime sampled per screen;
+reduced-motion pass; mobile menu; OG image. 0 console errors, 0 media errors, 0 broken images, no horizontal overflow.
+Evidence: /private/tmp/claude-501/-Users-areeb-Desktop-VenexLabs-awekn-all/844ef4e2-8044-458c-bcfa-969de416c301/scratchpad/judge2/ (shots/, sheets/, vid/ contact strips, og.png, report-*.json).
+
+## Verdict: 7.5 / 10. Not a pass.
+
+Round 1 fixes landed: the /zeno hero now opens on the answer, runners have a real playing tray right after Zeno, no
+repeated clips, the analytics crops read, the finish no longer shows a 1-minute session, dead bands mostly gone.
+The system (type, black, trays, scroller, curtain footer, pricing table, plan pages with DOIs) is close to Mobbin.
+Facts checked against ~/awekn: 15,052 foods / 1,912 branded (awekn-foods.db), 60-day window, Zeno free = 3
+(paywallModel.ts), Save 58% (7.99 x 12 vs 39.99). Laws grep clean (no em dashes, slop words, vendor names outside
+legal). Reduced motion: 0 videos play.
+
+## Blocking
+
+1. **Founder HARD rule 7 is broken.** The headline must always travel with one science companion line (hero, meta
+   description, OG). The hero, closing sheet, OG image and meta now carry "Log every set in a tap, ask Zeno why the
+   bar moved..." with no science. Only /download still says "Smart enough to cite its sources." Fix: keep the
+   what-it-does line if wanted, but the line directly under the headline must be the science line, everywhere.
+2. **/features/import shows the wrong footage, glitched.** Its hero plays V12 (Tracker / consistency) frozen
+   mid-scroll with the large title ghosting over "29 of the last 30 days". Nothing about importing. The /features
+   hub "Import" card uses the same clip and the "Web app" card is an empty tray. Record V23 (import) or use a still
+   of the import screen; give Web app a real still or drop the media slot.
+3. **Zeno, media #2, does not move.** V06 is 4.5 s of one static reply (contact strip: identical frames), and on home
+   the crop hides the question so the tray reads as a wall of 12 px text. The reply opens with "The audit doesn't
+   find a single main cause" and "the most-hit stimulus factor": not the curiosity hook the brief asks for. Record a
+   clip where the question is asked and the answer streams in, and pick an answer whose first line lands.
+
+## Major
+
+4. **Six videos play at once** in the home "Everything else" grid at 1440 (V15, V16, V19, V20, V21, V22), against
+   plan rule 6.2 (two at most) and Mobbin's one-thing-moving. The phones inside those cards are ~150 px wide and
+   unreadable: Mobbin's card media is big and bleeds off the bottom edge.
+5. **Hero side posters are empty at the fold** (1440): left and right show a status bar over black. First impression
+   is two blank phones flanking the hero.
+6. **Text-only uniform tiles.** "More in Awekn" on every deep page is four identical text cards with a big empty
+   middle (the uniform-tiles tell), and /web has no visual at all.
+7. **Orphan links and awkward copy on deep pages.** /features/runs floats "See every source" and "Meet Zeno" alone at
+   the far right of the column; "Run too? It is all here." reads clumsy next to the home line.
+8. **Dead band after the home tracker scroller**: about 450 px of black under "A finish worth reading" at 1440.
+
+## Minor
+
+9. One persona, inconsistent numbers: hero record bench 115 kg x 5, analytics e1RM 174 kg from 150 x 5, hero side
+   still "New record 102.5 x 3". A lifter notices.
+10. Some deep pages borrow unrelated clips (Steps plays a run recording V16, Powerlifting plays the e1RM V10).
+11. Footer link "Import from Hevy" omits Strong; home plan references are numbered 4, 5, 7, 10, 13 (global /science
+    ids), which reads as gaps without context.
+12. Mobile nav hides "Get the app" while the hero CTA is in view (plan 2 says always on mobile); defensible by the
+    one-heat rule, flagging only for the record.
+
+## What makes it a 9
+
+Restore the science companion line (1). Re-record three clips in one sim session: Zeno ask-and-stream (3), Hevy
+import V23 (2), and use a real web still. Cap the director at two playing videos and enlarge the library card media
+(4). Replace the hero side posters with frames that have content at the top (5). Give "More in Awekn" real stills (6).
+
+## Fix round 2 (v4, after round 2 judge; not pushed)
+
+1. Science line: COMPANION is "Smart enough to cite its sources." again, directly under the headline in the hero,
+   closing sheet, OG card, meta and twitter description, footer tagline and every OG alt; the what-it-does line sits
+   under it in the hero only (copy.ts WHAT_IT_DOES). Fixed.
+2. Import: V23 is the real recorded import (loops-v2 V23, masked, starts on "Your history is here"); /features/import,
+   the hub card and a new playing tray in home Switch use it. Web app: a current app.awekn.com Splits still
+   (6 Dec, cropped to sidebar and active split, no account row, no orange key) as STILLS.V24 on /web, the hub card
+   and More in Awekn. Fixed.
+3. Zeno: V06 is now the streaming "upper back lagging" reply with its sources and "Make that change" (loops-v2 V06b);
+   the home sequence opens on V07 (meal told, Zeno asks, yes, the Logged card with Undo), and the Zeno tray phone is
+   larger (60%). /zeno OG screen updated. Fixed.
+4. Two clips play at most on every screen (VideoDirector). Library is two across with large, focus-cropped screens
+   and a line per card. Fixed. 5. Hero sides: home screen (V28) and a Zeno week reply (V29), cut under the status bar;
+   no community still (the 102.5 x 3 conflict is gone). Fixed.
+6. More in Awekn: each card shows its feature's real screen. 7. Runs: links sit under their lines; H2 "Every run, on
+   the record."; text blocks no longer stack 320 px gaps. 8. Tracker ends on its last tray (no 450 px band).
+9. Analytics caption names the deadlift (174 kg from 150 x 5). 10. Steps and Powerlifting rows without their own
+   recording are statements, not borrowed clips. 11. Footer "Import from Hevy and Strong"; home references are set
+   with their years, newest first. 12. Mobile nav pill "Get the app" always shows under 900 px.
+Gate: tsc clean, media:check ok (27 clips), next build exit 0; Playwright sweep 19 routes x 390/1440: 0 overflow,
+0 media errors, 0 broken images, 0 console errors, max 2 videos playing, no clip twice on a page.
+
+---
+
+# Final judge, round 3 (v4 @ 0e963c8), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0, `next start --port 3431` (stopped after). Playwright
+(Chrome) at 390x844 and 1440x900 over 19 routes (/, /zeno, /features, all 9 deep pages, /plans, /plans/upper-lower-4,
+/pricing, /science, /web, /download, /support); currentTime sampled twice per screen; every clip's last 0.9 s and
+full run cut to contact strips with ffmpeg. 0 console errors, 0 media errors, 0 broken images, no horizontal overflow,
+at most 2 videos playing on any screen. Laws grep over the rendered text of all routes: no em dashes, no vendor
+names, no slop words, no "AI coach". Spot facts: Free = 3 splits (lib/freemiumLimits.ts), 60-day window, Zeno 3 a month,
+15,052 / 1,912 foods, 25 sources for 28 plans.
+Evidence: /private/tmp/claude-501/-Users-areeb-Desktop-VenexLabs-awekn-all/844ef4e2-8044-458c-bcfa-969de416c301/scratchpad/judge3/ (shots/, sheets/, vid/, report-all.json).
+
+## Verdict: 8 / 10. Not a pass.
+
+All round 2 items landed: the science line sits under the headline everywhere, Zeno asks and streams, two clips
+at most, the library is two up with large screens, hero sides have content, More in Awekn has real screens, /web has
+a current still. The system, type and order (tracker, Zeno, runs, analytics, plans, the rest) are right. What is left
+is video craft, which is the one place the brief says to beat Mobbin, and a top designer would see it.
+
+## Blocking
+
+1. **Every loop ghosts at its seam.** scripts/video/encode.sh bakes a 300 ms crossfade of the head onto the tail. When
+   head and tail differ, the seam is a double exposure, every 4 to 5 s: V05 dissolves "12,540 kg" into a "Finish with
+   sets not ticked?" dialog, V19 (Steps hero) stacks two different scroll positions with "Cardio" over both,
+   V23 dissolves the picker into the import screen, V10 and V01 also blend. Mobbin loops are hard cuts or true
+   seamless loops. Fix: cut each clip so its last frame matches its first (or hold a still on both ends) and drop the
+   dissolve; keep the fade only where head and tail are the same frame.
+2. **/features/import is mostly the iOS file picker.** About 5 s of V23's 17.7 s is the system sheet: "No Recents",
+   "On My iPhone", blue iOS chrome, a lone file icon. At 1440 the tray reads as an empty grey panel in two of three
+   frames. Cut V23 to the Awekn screens (Bring your whole training history, Reading your export count-up, Your
+   history is here) and lose the picker.
+
+## Major
+
+3. **Hero side screens are sliced, not composed.** Left phone reads "norning, Ravi", the right Zeno reply is cut mid
+   word ("wor", "reco") at the tray edge. Mobbin's flanking screens bleed at a clean edge. Crop the side frames so no
+   word is cut, or shift them so the edge falls in padding.
+4. **Dead bands at 1440 remain on home.** The fact row is three small grey lines in about 350 px of black between the
+   hero tray and the tracker; "Ask Zeno what it noticed" sits alone with about 250 px under it; the plans block leaves
+   the right half empty above the references and about 250 px of black after its tray. Tighten or give the fact row
+   weight (larger type, hairlines).
+5. **Steps hero shows the app header blur with an orange smear** at the top right ("Cardio" bar over a scrolled
+   chart). It reads like a glow, which the laws forbid. Start the clip on the steps card at rest.
+
+## Minor
+
+6. Mobile first view has two orange pills (nav "Get the app" and hero "Get Awekn"). The plan chose this; noted only.
+7. Food card at 390: the keyboard covers half the list and the search field is cut at the top.
+8. V10 (analytics) ends on a full-width orange "Start a workout with it"; V23 on "Open history": app orange is the
+   loudest thing in those trays.
+
+## What makes it a 9
+
+Re-encode the loops without the seam dissolve (1), recut V23 to Awekn screens only (2), recrop the hero side frames (3)
+and the Steps head (5), and close the three home bands (4). No re-recording needed except possibly V19.
+
+---
+
+# Fixes after round 3 (v4 @ a86c792), 2026-12-06
+
+1. Loop seams: the head-onto-tail dissolve is gone. V01 V02 V04 V05 V06 V12 V13 V14 V15 V18 V27 V29 drop their
+   dissolve frames, hold the last clean frame 0.6 s and hard-cut back (scripts/video/deblend.sh); encode.sh and
+   closeup.sh hold the tail instead of blending. 2. V23 recut from raw with no system file picker
+   (scripts/video/splice.sh). 3. Home hero side screens sit whole inside the tray, sized to the room (shown from
+   1000 px). 4. Fact row is a hairline band of three cells at reading size, tight under the tray; plans is one
+   spread (clip left, head and references right); desktop section rhythm 128 px. 5. V19 opens on the steps card at
+   rest; the header strip is desaturated so no orange shows through its blur. 7. Food card opens on the search field
+   and list, above the keyboard.
+Gate: tsc clean, media:check ok, build exit 0; sweep 19 routes x 390/1440: 0 overflow, 0 errors, at most 2 playing.
+
+---
+
+# Final judge, round 4 (v4 @ a86c792), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0, `next start --port 3491` (stopped after). Playwright
+(Chrome) at 390x844 and 1440x900 over 19 routes (/, /zeno, /features, all 9 deep pages, /plans, /plans/upper-lower-4,
+/pricing, /science, /web, /download, /support); currentTime sampled twice per screen. Every clip in public/v4/video
+measured frame by frame (mean luma difference per frame, last frame against first) and cut to 1.5 fps contact strips;
+suspect frames pulled at full size. 0 console errors, 0 media errors, 0 broken images, no horizontal overflow, at most
+2 videos playing on any screen. Rendered text of all 19 routes: no em dashes, no vendor names, no slop words, no
+exclamation marks, no "AI coach". Meta, OG and twitter descriptions carry the headline plus "Smart enough to cite its
+sources." Gold only in the RecordCoin tokens; no green in site CSS.
+Evidence: /private/tmp/claude-501/-Users-areeb-Desktop-VenexLabs-awekn-all/844ef4e2-8044-458c-bcfa-969de416c301/scratchpad/judge4/ (shots/, sheets/, vid/ strips and frames, seam.py, report-a.json, report-b.json).
+
+## Verdict: 8 / 10. Not a pass.
+
+Round 3 landed where it was aimed: the 12 deblended clips (V01 V02 V04 V05 V06 V12 V13 V14 V15 V18 V27 V29) now hold a
+clean last frame and hard cut back, V23 has no system file picker, V19 opens on the card, the hero sides are whole, and
+the home fact row and plans spread close the bands. The page system, type, order and copy are at the bar. But the
+same seam defect still lives in the three Zeno clips that were not in the deblend list, and Zeno is media #2.
+
+## Blocking
+
+1. **V07, V08 and V09 still ghost, now in the middle of the clip.** Each was rotated so it opens on its end state, which
+   moved the old 300 ms head-onto-tail dissolve inside the loop: frames 102 to 111 (about 3.4 s in) are a double
+   exposure. V07 (home Zeno section, /zeno, /features/nutrition) stacks the "Logged to Lunch" card and its Undo over the
+   empty chat and "I ate 200 g chicken breast for lunch"; V08 (/zeno) stacks the back-work reply over the empty thread;
+   V09 (/zeno, /features/nutrition) prints the soya chunks reply over a second copy of the vegetarian message. Frames:
+   vid/mid106.png, vid/mid100.png. V29 has the same 8-frame overlap at frames 84 to 90 (vid/V29-87.png); it is shown
+   only as a still today, but the file ships. Fix: run deblend (or recut from raw) so each of V07, V08, V09 is one
+   continuous take that starts at the ask and ends on the answer, hold the last frame, hard cut.
+2. **The site shows "Zeno is an AI."** The app's empty thread line "Zeno is an AI. It reads your logs and tells you the
+   truth." is legible on home at 1440 in the Zeno tray (shots/home-1440-06.png) and on /zeno in the V08 and V09 trays,
+   for about 3 s of each loop. The brief positions Zeno as a coach that knows your training, never an AI coach. Fix:
+   start those clips after the first message has pushed that line off screen, or crop it out.
+
+## Major
+
+3. **V05 opens on the "Finish with 9 sets not ticked?" dialog** ("They are filled in but not ticked, so they do not
+   count", Finish anyway) for the first 0.6 s of every loop, under the line "A finish worth reading." on home and
+   /features/workout-tracker. A lifter reads it as a session that did not count. Fix: cut V05 to start on "Held the
+   line, Ravi." (frame 26 onward).
+4. **V14 opens mid push transition** (plans section on home, /plans, /features hub): the first 8 frames are the Workout
+   screen sliding out with its orange "Start workout" key, and the loop hard cuts from the Push Pull Legs 3x detail
+   back into that half slide. Fix: trim the first 8 frames so it starts on Plans at rest.
+5. **Footage orange beside the heat pill.** At 1440 the home "Everything else" grid shows the Steps bar, the Body "Log"
+   key and the Supplements "Take" key, all app orange, in one viewport with the nav "Get Awekn". Real footage, but pick
+   frames or crops where the app's orange is not the loudest mark.
+
+## Minor
+
+6. /web still shows "Push pull legs, 859 workouts, Dec 7, 2021 to Dec 4, 2024" while the import clip gives Ravi 42
+   workouts from Aug 2026: one persona, two histories.
+7. /features/import says "Then ask Zeno what it sees in your last year of training" over a clip that imports four months.
+8. V23 frame grabs mid count-up show half-rolled digits (home Switch tray at 390 and 1440); the app's own roll, fine in
+   motion, but the poster should be the only frame a slow connection sees.
+9. Mobile first view still has two heat pills (nav and hero); plan's choice, noted only.
+
+## What makes it a 9
+
+Deblend or recut V07, V08, V09 (and V29) so no frame is a double exposure, start them past the "Zeno is an AI" line, trim
+V05 to the report and V14 to Plans at rest. No re-recording needed. Then this is a pass.
+
+---
+
+# Fixes after round 4 (v4 @ 8f03c9a), 2026-12-06
+
+1. V07 V08 V09 (and V29): the mid-loop dissolve is dropped (hard cut), and the disclosure line under "Today" is
+   blacked out on every frame it shows (scripts/video/zeno-fix.py). 2. Same clips: no disclosure on screen.
+3. V05 recut from raw2/V05-finish: opens on the report as its total counts up; no dialog. 4. V14 opens on Plans at
+   rest. 5. Body card poster is its trend chart, not the Log key (Steps' orange bar and Supplements' Take key are
+   the app's own marks and stay). 6. /web still: previous splits painted out. 7. /features/import copy: "your
+   imported history". 8. V23 shows the export read settled.
+Gate: tsc clean, media:check ok, build exit 0; sweep 19 routes x 390/1440: 0 overflow, 0 errors, at most 2 playing.
+
+---
+
+# Final judge, round 5 (v4 @ 8f03c9a), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0, `next start --port 3492` (stopped by port after). Playwright
+(Chrome) at 390x844 and 1440x900 over 19 routes (/, /zeno, /features, all 9 deep pages, /plans, /plans/upper-lower-4,
+/pricing, /science, /web, /download, /support), currentTime sampled twice per screen, plus a reduced-motion pass on
+/zeno. Every clip in public/v4/video measured frame by frame (mean luma difference per frame, last frame against first,
+and a lerp test for cross-dissolve runs) and cut to 2 fps contact strips; suspect frames pulled at full size; every
+Zeno poster inspected. Results: 0 console errors, 0 media errors, 0 broken images, no horizontal overflow, at most 2
+videos playing on any screen. Rendered text of all 19 routes: no em or en dashes, no vendor names, no slop words, no
+exclamation marks, no "AI". Meta, OG and twitter descriptions carry the headline plus "Smart enough to cite its
+sources." Food counts (15,052 / 1,912) recounted from ~/awekn/assets/food/awekn-foods.db; 3 free splits from
+lib/freemiumLimits.ts; save 58% checks against 7.99 x 12 vs 39.99.
+Evidence: /private/tmp/claude-501/-Users-areeb-Desktop-VenexLabs-awekn-all/844ef4e2-8044-458c-bcfa-969de416c301/scratchpad/judge5/
+(shots/, sheets/, vid/ strips, posters.png, posters2.png, zeno-rm-V08.png, V20-head.png, V05-key.png, seam.py, blend.py).
+
+## Verdict: 8.5 / 10. Not a pass.
+
+Round 4's blocking items are fixed in the video files: V07, V08, V09 and V29 have no double exposure (no blend-like run
+in any of the 27 clips), the disclosure line is gone from every video frame, V05 no longer shows the "not ticked"
+dialog and V14 opens on Plans at rest. The page system, type, order, copy and facts hold the bar. But the "Zeno is an
+AI" line survived in the poster that ships with V08, and one more clip carries the orange header glow that was fixed on
+V19 in round 3.
+
+## Blocking
+
+1. **V08 poster still says "Zeno is an AI. It reads your logs and tells you the truth."** The fix masked the video
+   frames only; public/v4/poster/V08.webp and V08-360.webp still carry the line (vid/posters.png, vid/posters2.png).
+   ScreenVideo shows the poster before playback starts, on slow connections, under Save-Data and under reduced
+   motion. Reproduced on /zeno at 1440 with reduced motion: the "It does the work." tray shows the line in full
+   (vid/zeno-rm-V08.png). The home Zeno sequence (V07, V06, V08) also loads this poster. Fix: regenerate V08 posters
+   (both sizes) from a masked frame, ideally the settled reply, and re-run the poster step for every clip that went
+   through zeno-fix.py.
+
+## Major
+
+2. **V20 (Body) glows orange under the header.** Frames about 40 to 70 (1.3 to 2.3 s) scroll the orange "Log" key under
+   the blurred nav, which smears into a soft orange glow in the top right (vid/V20-head.png); the poster has the same
+   haze. Visible on home "Everything else" Body card at 1440 and 390 (the crop also cuts through the "Body weight"
+   input row), the /features hub Body card, /features/body hero and the More in Awekn Body cards. Same defect class as
+   V19 in round 3. Fix: desaturate the header strip as was done on V19, or start the clip below the Log row, and
+   regenerate its poster.
+3. **V05 restarts from "00,000 kg" every 4.8 s.** The clip is 0.5 s of the app's digit roll (00,000, then 20,000,
+   99,961, settling on 12,540) and 4.3 s static; each loop hard cuts back to the leading-zero reading, which looks like
+   a glitch under "A finish worth reading." on home and /features/workout-tracker (vid/V05-key.png). Fix: start on the
+   settled 12,540 and let the body map or a short scroll carry the motion, or hold the settled report for a longer
+   tail so the roll plays rarely.
+
+## Minor
+
+4. Mobile (390): the nav "Get the app" pill stays while in-page heat CTAs are on screen (home hero, /zeno hero, every
+   deep page hero, closing CTA), so two heat pills share the viewport, against law 2 as written in PLAN section 0.
+5. V01 opens at "0 kg, 0 of 17 sets" with both warm-ups already ticked and hard cuts back from "1,125 kg, 2 of 17";
+   honest but the counter jump is visible on every loop of the hero.
+6. /zeno at 1440: "More in Awekn" cards hold phone screens too small to read; a tall empty band follows before the
+   closing CTA.
+
+## What makes it a 9
+
+Regenerate the V08 posters without the disclosure (1), clean V20's header glow and its poster (2), and start V05 on the
+settled total (3). No re-recording needed.
+
+---
+
+# Fixes after round 5 (v4 @ db903ab), 2026-12-06
+
+1. V07 V08 V09 posters regenerated from the masked clips: no disclosure line before playback or under reduced
+   motion. 2. V20: header strip desaturated, so the Log key never smears orange under the blur; poster on the trend
+   chart. 3. V05: the settled report, then a scroll to its share card (Legs A, 53 min, 13 sets); no count reset.
+4. Nav heat pill follows law 2 at every width; on a phone it takes over once the page's own key scrolls away.
+5. V01 counter reset: left as is (any take of sets being ticked resets its running total when it loops).
+6. More in Awekn: two across with screens at reading size; the section ends on its cards.
+Gate: tsc clean, media:check ok, build exit 0; sweep 19 routes x 390/1440: 0 overflow, 0 errors, at most 2 playing.
+
+---
+
+# Final judge, round 6 (v4 @ db903ab), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0, `next start --port 3493` (stopped by port after). Playwright
+(Chrome) at 390x844 and 1440x900 over 19 routes (/, /zeno, /features, all 9 deep pages, /plans, /plans/upper-lower-4,
+/pricing, /science, /web, /download, /support), currentTime sampled twice per screen. Every clip in public/v4/video
+measured frame by frame (seam, blend-run and stutter tests), contact strips cut, and every frame of the Zeno clips
+(V06 V07 V08 V09 V29, mp4 and webm) and every poster run through on-device text recognition looking for the
+disclosure line. Results: 0 console errors, 0 media errors, 0 broken images, no horizontal overflow, at most 2 videos
+playing on any screen. Rendered text of all 19 routes: no em or en dashes, no vendor names, no slop words, no
+exclamation marks, no "AI". Title, meta, OG carry the headline plus "Smart enough to cite its sources."
+Evidence: /private/tmp/claude-501/-Users-areeb-Desktop-VenexLabs-awekn-all/844ef4e2-8044-458c-bcfa-969de416c301/scratchpad/judge6/
+(shots/, sheets/, vid/V07-tail.png, vid/V07-ai.png, vid/V20-head.png, vid/V05-strip.png, f7/ f7w/ frames, ocr, judder.py).
+
+## Verdict: 8.5 / 10. Not a pass.
+
+Round 5 items are fixed: the V07 V08 V09 posters carry no disclosure (text recognition on all 54 posters: none),
+V20's Log key now slides under a clean header edge with no orange smear (vid/V20-head.png), V05 holds the settled
+12,540 and scrolls to its share card with no count reset, More in Awekn is two across at reading size, and the
+phone nav pill stands down while a page key is on screen (home pricing teaser and closing sheet at 390 checked).
+The system, order, type and copy hold the bar. Two things still stop a 9.
+
+## Blocking
+
+1. **"Zeno is an AI. It reads your logs and tells you the truth." is still in V07.** Frames 258 to 264 (8.6 to 8.8 s,
+   both V07.mp4 and V07.webm) re-lay the thread after the Logged card: the list shifts down, the disclosure line
+   moves out of the masked band and prints legibly under a "Thinking" header (vid/V07-ai.png, f7/V07-258.png to
+   V07-264.png). V07 is the first Zeno clip on home, and plays on /zeno and /features/nutrition, every 9.6 s. The
+   header label also flickers Thinking, Logging your food, Thinking, your training companion across that splice.
+   Fix: drop frames about 250 to 266 (hold the settled Logged card instead), or track the mask with the line; then
+   re-run text recognition over every frame of every Zeno clip, not only the fixed band.
+
+## Major
+
+2. **/zeno claims usage the app cannot have yet.** "These are the questions it gets every day." (src/app/zeno/page.tsx
+   line 81) under "Ask it anything about your training." The app is pre-launch; no one asks it anything daily. Every
+   claim must be true. Fix: "Questions like these" or "Try asking it", keep "It answers from your own sets, meals
+   and weigh-ins."
+3. **/features hub "Everything else" grid at 1440 is eight uniform centred tiles with phones about 180 px wide**
+   (shots/features-1440-03.png): screen text is unreadable, the Food tile shows the keyboard, and the centred
+   title plus line plus tiny phone repeated eight times is the uniform-tile tell. Home already solved this (two across,
+   focus-cropped). Fix: two across with focus crops, as on home, or a list of rows.
+
+## Minor
+
+4. Scroll judder from capture: duplicate frames every 3 to 5 frames during scrolls in V25 (16), V28 (18, a hero side
+   screen), V17 (15), V12 (9), V19 (7). Fine at a glance, visible to a motion designer. Re-time those scroll
+   segments (frame-blend-free retime or drop duplicates and re-encode at the effective rate).
+5. 1440 home: about 250 px of black between "Open the web app" and "Your data stays yours.", and again after the
+   pricing teaser, before the FAQ. Tighten text-ending sections as was done elsewhere.
+6. /zeno FAQ head reads "Questions" while home reads "Questions, answered."; pick one.
+7. /download uses an orange "Get Awekn on the App Store" pill rather than the official store badge Hevy uses.
+8. V01 counter reset at the loop (0 kg, 0 of 17 back from 1,125 kg) remains; accepted as is by the builder.
+
+## What makes it a 9
+
+Cut V07's re-layout splice so no frame shows the disclosure (1), fix the /zeno claim (2), and give the /features
+hub grid the home treatment (3). No re-recording needed.
+
+## Fixes after round 6 (v4 @ ace7c16)
+
+- BLOCKING V07: the clip is re-ordered to question, answer, then the payoff hold (frames 102-228 then 0-101), so the faint disclosure tail under the header (frames 258-264) is gone; 7.63 s, 272 KB mp4. Frame scan finds no disclosure line.
+- /zeno lead no longer claims "questions it gets every day"; it now reads "Try questions like these. It answers from your own sets, meals and weigh-ins."
+- /features hub: two across with 480 px cards at >= 1100, larger screens, left-aligned copy (was 8 small tiles).
+- Home rhythm: Switch and the pricing teaser end on text, so the gaps after them are tightened.
+- FAQ default title is "Questions, answered." everywhere.
+- Not changed: scroll-capture duplicate-frame judder (V25, V28, V17, V12, V19) needs re-capture; /download keeps the brand pill instead of the official badge; V01 counter resets at the loop (accepted).
+- Gates: tsc, media:check (27 clips), build all pass; sweep 38 route-widths, 0 bad.
+
+---
+
+# Final judge, round 7 (v4 @ ace7c16), 2026-12-06
+
+Independent judge (did not build it). `npm run build` exit 0, `next start --port 3494` (stopped by port after; worktree
+clean). Playwright (Chrome) at 390x844 and 1440x900 over 19 routes (/, /zeno, /features, all 9 deep pages, /plans,
+/plans/upper-lower-4, /pricing, /science, /web, /download, /support), currentTime sampled twice per screen; full-page
+captures of /, /zeno, /features at both widths; the home Zeno tray and the /zeno V08 row screenshotted every 0.5 s
+through a full V07, V06, V08 cycle. Every clip measured frame by frame (seam, stutter, jump tests); every frame of
+V06 V07 V08 V09 V29 (mp4 and webm, 10 fps) and all 54 posters run through on-device text recognition.
+Results: 0 console errors, 0 media errors, 0 broken images, no horizontal overflow, at most 2 videos playing per
+screen. Rendered text of all 19 routes: no em or en dashes, no vendor names, no slop words, no exclamation marks, no
+"AI". Title, meta, OG description and the OG image carry the headline plus "Smart enough to cite its sources."
+Evidence: /private/tmp/claude-501/-Users-areeb-Desktop-VenexLabs-awekn-all/844ef4e2-8044-458c-bcfa-969de416c301/scratchpad/judge7/
+(shots/, sheets/, fp2/, zt-h1440.png, zt-h390.png, zt-z1440.png, zt-pick.png, vid/V07-strip.png, vid/V07-splice.png,
+vid/V08-strip.png, vid/seamA.png, vid/seamB.png, vid/V07-ocr.txt).
+
+## Verdict: 8.5 / 10. Not a pass.
+
+Round 6 items are fixed: no frame or poster of any Zeno clip carries the disclosure line (text recognition: none),
+/zeno now says "Try questions like these.", the /features hub is two across at reading size with left-aligned copy,
+the home gaps after Switch and pricing are tightened, and the FAQ title is "Questions, answered." everywhere. The
+system, order, type, copy and facts hold the bar. What stops a 9 is now how Zeno, media #2, actually looks while it
+plays.
+
+## Blocking
+
+None.
+
+## Major
+
+1. **The Zeno trays show an empty black phone for close to half of every cycle.** The masked disclosure band left the
+   top half of every Zeno thread black, and the trays crop the phone to its top 60 percent. Home at 1440 (zt-h1440.png,
+   zt-pick.png): V07 opens on "Thinking" with only "Today" and the question at the tray's bottom edge for about 2.5 s;
+   V08 shows its settled reply for 3 s, then cuts back to an empty screen with "I want more back work" at the bottom
+   for about 4 s while it thinks, and when the reply lands it is cut mid sentence ("Keep...") by the tray edge. About
+   16 of 34 half-second samples in one V07, V06, V08 cycle show no Zeno words at all. Same at 390 (zt-h390.png), and on
+   /zeno "It does the work." (V08) and "It asks before it writes." (V07) rows at 1440 (zt-z1440.png). A top designer
+   would flag the product's signature feature reading as a blank screen. Fix: re-crop V07 and V08 (and the masked
+   head of V06) so the thread sits at the top of the frame (crop off the dead band and pan the clip up, or set
+   object-position so the reply is in the tray window), start V07 at the answer streaming in rather than on "Thinking",
+   and trim V08's think pause to under 1 s; regenerate posters.
+
+## Minor
+
+2. V07 splice at frame 127 (4.2 s): "yes", "Got it", "Thinking" then a hard cut to the scrolled Logged card, with the
+   header jumping from "Thinking" to "your training companion" (vid/V07-splice.png). Bridge it with a 6 to 8 frame
+   hold or a short cross-cut on a still frame.
+3. Status bar continuity in the Zeno sequence: V07 and V08 show a charging battery, V06 a full battery, so the icon
+   flips at each clip change in the same tray. Paint one status bar across the three clips.
+4. V08 alt text says Zeno "changes the split: two more row sets on each pull day", but the clip only shows the
+   recommendation ("I'd add 2 sets"), no change card. Make the alt say it recommends the change, or use a take that
+   shows the change being made, since /zeno pairs it with "It does the work."
+5. Scroll-capture judder (duplicate frames every 3 to 6 frames) remains in V25 (16), V28 (18), V17 (15), V12 (9),
+   V19 (7), V06 (5), V14 (5). Re-time those segments.
+6. Hard loop seams (end state back to start) on V05 (30), V15 (30), V27 (25), V14 (24), V23 (22), V12 (21), V02 (20).
+   Each reads as a restart, acceptable for app demos, but none fades or holds; a 6 frame hold on the last frame would
+   soften every one.
+7. /download keeps an orange "Get Awekn on the App Store" pill instead of the official store badge (carried).
+8. V01 counter reset at the loop (accepted by the builder; carried).
+
+## What makes it a 9
+
+Re-frame the Zeno clips so words are on screen in the tray for nearly the whole cycle (1), and bridge the V07 splice
+(2). No re-recording needed.
