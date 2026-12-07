@@ -58,7 +58,7 @@ export const FEATURES: Feature[] = [
     page: {
       metaTitle: "Workout tracker",
       description:
-        "Log a set in one tap. Last time's weights already filled in, a rest timer that rings with the phone locked, records caught live, plate maths and a finish worth reading.",
+        "Log a set in one tap. Last time's weights filled in, a rest timer that rings with the phone locked, records caught live, plate maths and a finish worth reading.",
       h1: "Log a set in one tap.",
       line: "Last time filled in, rest that rings, records caught live, plates worked out.",
       clip: "V01",
@@ -143,7 +143,7 @@ export const FEATURES: Feature[] = [
     page: {
       metaTitle: "Running tracker for lifters",
       description:
-        "Your runs, next to your lifts: free GPS recording for runs, walks and rides, best efforts, route replay and GPX export in the same app as your training. Pro adds splits, grade-adjusted pace and route planning.",
+        "Free GPS recording for runs, walks and rides next to your lifts, with route replay and GPX export. Pro adds grade-adjusted pace and route planning.",
       h1: "Your runs, next to your lifts.",
       line: "Record runs, walks and rides with GPS for free, in the same record as your training, and replay any route. Pro adds splits, grade-adjusted pace and route planning.",
       clip: "V18",
@@ -188,7 +188,7 @@ export const FEATURES: Feature[] = [
     page: {
       metaTitle: "Calorie and macro tracker",
       description:
-        "Food data you can trace: 15,052 foods searched offline, in human portions. Brand products come from their printed labels, the rest from national nutrient databases. With meal plans, saved meals and Zeno to log for you.",
+        "Food data you can trace: 15,052 foods searched offline, in human portions, from printed labels and national databases. Meal plans, saved meals and Zeno.",
       h1: "Food data you can trace.",
       line: "15,052 foods searched offline, in human portions. Brand products come from their labels, the rest from national nutrient databases.",
       clip: "V15",

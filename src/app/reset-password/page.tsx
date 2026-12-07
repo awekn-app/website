@@ -185,6 +185,6 @@ const S: Record<string, React.CSSProperties> = {
     color: 'var(--chrome-ink, #050506)', fontSize: 16, fontWeight: 700, border: 'none', cursor: 'pointer', textDecoration: 'none', textAlign: 'center',
   },
   ghost: { display: 'inline-block', marginTop: 8, color: 'var(--champagne, #E9EAF0)', fontSize: 14, textDecoration: 'none', borderBottom: '1px solid var(--border, rgba(255,255,255,0.2))', paddingBottom: 2 },
-  check: { fontSize: 40, color: 'var(--done, #30D158)', marginBottom: 8, lineHeight: 1 },
+  check: { fontSize: 40, color: 'var(--text, #F5F5F7)', marginBottom: 8, lineHeight: 1 },
   error: { color: '#E0855A', fontSize: 13.5, lineHeight: 1.5, textAlign: 'left', margin: '0 0 14px' },
 };

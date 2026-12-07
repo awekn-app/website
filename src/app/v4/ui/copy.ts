@@ -11,5 +11,5 @@ export const COMPANION = "Smart enough to cite its sources.";
 /** What the app does in one read (the 5-second test, qa-story.md #1), set under the companion line in the hero only. */
 export const WHAT_IT_DOES = "Log every set in a tap, ask Zeno why the bar moved, and keep your food and runs in the same app.";
 export const META_DESCRIPTION =
-  "The World's Smartest Gym and Fitness App. Smart enough to cite its sources. Log every set in a tap, ask Zeno about your training, run research-backed plans, and track food, runs and steps in one place.";
+  "Smart enough to cite its sources. Log every set in a tap, ask Zeno about your training, run research-backed plans and track food, runs and steps.";
 export const STORE_CAPTION = "Free on iPhone. Android is coming.";

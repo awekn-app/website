@@ -9,7 +9,7 @@ import s from "../v4/pages/Hub.module.css";
 export const metadata = pageMeta({
   title: "Features",
   description:
-    "Everything in Awekn, the World's Smartest Gym and Fitness App, smart enough to cite its sources: the workout tracker, Zeno, 28 cited plans, analytics, food, runs, steps, body, powerlifting, community, import and the web app.",
+    "Everything in Awekn: the workout tracker, Zeno, 28 cited plans, analytics, food, runs, steps, body, powerlifting, community, import and the web app.",
   path: "/features",
 });
 

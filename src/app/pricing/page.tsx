@@ -14,7 +14,7 @@ const { pro, freeCaps: caps, freeWindowDays: W } = limits;
 
 export const metadata = pageMeta({
   title: "Pricing",
-  description: `Awekn is free to log, for as long as you lift. Pro is US$${pro.monthly} a month or US$${pro.yearly} a year and adds your full history, deeper analytics, route planning, powerlifting tools and more Zeno.`,
+  description: `Free to log, for as long as you lift. Pro is US$${pro.monthly} a month or US$${pro.yearly} a year: your full history, deeper analytics, route planning and more Zeno.`,
   path: "/pricing",
 });
 

@@ -8,7 +8,7 @@ import s from "../v4/pages/Science.module.css";
 
 export const metadata = pageMeta({
   title: "Sports science you can check",
-  description: `Every source behind Awekn's plans and maths, numbered and in full: the RPE chart for estimated maxes, the food data, the WHO activity guideline and the ${SOURCES.length} references the built-in plans are written from.`,
+  description: `Every source behind Awekn's plans and maths, in full: the RPE chart, the food data, the WHO activity guideline and the ${SOURCES.length} references behind the plans.`,
   path: "/science",
 });
 

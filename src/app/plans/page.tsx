@@ -10,7 +10,7 @@ import s from "../v4/pages/Plans.module.css";
 
 export const metadata = pageMeta({
   title: "Workout plans that cite their sources",
-  description: `${PLAN_COUNT} free built-in workout plans: push pull legs, upper lower, full body, bring up a muscle, glute focus and plans for busy weeks. Every one lists the research it is built on.`,
+  description: `${PLAN_COUNT} free built-in workout plans: push pull legs, upper lower, full body, bring up a muscle, glute focus and busy weeks. Each lists its research.`,
   path: "/plans",
 });
 

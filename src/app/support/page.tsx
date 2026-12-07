@@ -36,13 +36,13 @@ export default function Support() {
           <h2>My data</h2>
           <ul>
             <li><strong>It is on your phone first</strong>, and syncs to your account when you are online. Sign in on a new phone and it comes back.</li>
-            <li><strong>Export everything</strong>: in Awekn, Settings, Export your data.</li>
+            <li><strong>Export everything</strong>: in Awekn, open Settings, then Export your data.</li>
             <li><strong>Delete your account</strong>: see <a href="/delete-account">how to delete your account</a>. It removes your data from the phone and our servers.</li>
           </ul>
 
           <h2>Apple Health and steps</h2>
           <ul>
-            <li>Allow Awekn in the Health app: tap your profile picture, then Apps, then Awekn, and turn on Steps and Walking + Running Distance.</li>
+            <li>Allow Awekn in the Health app: tap your profile picture, then Apps, then Awekn, and tap Turn On All.</li>
             <li>Steps can lag a few minutes behind the Health app; opening Awekn refreshes them.</li>
           </ul>
 

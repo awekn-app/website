@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ key: stri
   if (!p) return {};
   return pageMeta({
     title: `${p.name} workout plan`,
-    description: `${p.pitch} ${daysLine(p)}, ${minutesLine(p)} a session, every set listed, with the research behind it.`,
+    description: planDescription(p),
     path: `/plans/${p.key}`,
   });
 }
@@ -181,4 +181,15 @@ export default async function PlanPage({ params }: { params: Promise<{ key: stri
       <MoreInAwekn after="plans" />
     </Shell>
   );
+}
+
+/** The plan's meta description, kept to 160 characters so search shows it whole: the pitch, then as much of the
+ *  schedule line as fits. */
+function planDescription(p: SitePlan) {
+  const tries = [
+    `${p.pitch} ${daysLine(p)}, ${minutesLine(p)} a session, with every set and its sources.`,
+    `${p.pitch} ${daysLine(p)}, ${minutesLine(p)} a session.`,
+    p.pitch,
+  ];
+  return tries.find((t) => t.length <= 160) ?? p.pitch;
 }
