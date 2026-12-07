@@ -24,7 +24,7 @@ const FREE = [
   `${caps.splits} splits`,
   `${caps.customExercises} custom exercises`,
   `${caps.mealPlans} meal plan`,
-  `${ZENO_FREE_ANSWERS} Zeno answers a month`,
+  `${ZENO_FREE_ANSWERS} ready-made Zeno answers a month`,
   "Export, always",
 ];
 const PRO = [

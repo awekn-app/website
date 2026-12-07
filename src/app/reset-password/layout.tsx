@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SITE } from "../lib/links";
 
-// The password-recovery landing page is for a link in an email, never for search: noindex (robots.txt also
-// disallows it), with its own canonical instead of the home page's.
+// The password-recovery landing page is for a link in an email, never for search: noindex (left crawlable in
+// robots.txt so the noindex is seen), with its own canonical instead of the home page's.
 export const metadata: Metadata = {
   title: "Reset your password",
   description: "Set a new password for your Awekn account.",

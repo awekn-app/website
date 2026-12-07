@@ -2,8 +2,8 @@ import { PageShell } from "../v4/ui/PageShell";
 import { pageMeta } from "../v4/pages/kit/seo";
 
 export const metadata = pageMeta({
-  title: "Delete Your Account",
-  description: "How to delete your Awekn account and the data that goes with it.",
+  title: "Delete your account",
+  description: "How to delete your Awekn account in the app or by email, what is erased and what is kept, and how to cancel a subscription.",
   path: "/delete-account",
   homeCard: true,
 });
@@ -50,7 +50,7 @@ export default function DeleteAccount() {
             <li>All personal records (PRs)</li>
             <li>All body weight logs and body measurements</li>
             <li>All cardio logs</li>
-            <li>All progress pictures (removed from both local storage and our AWS S3 bucket)</li>
+            <li>All progress pictures (removed from both local storage and our cloud storage)</li>
             <li>All notes you have written</li>
             <li>All calorie and food tracking logs</li>
             <li>All powerlifting data (maxes, meets, attempts, readiness logs, lift setup profiles)</li>
