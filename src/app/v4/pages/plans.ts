@@ -27,10 +27,11 @@ const MUSCLE: Record<string, string> = {
 };
 export const muscleName = (m: string) => MUSCLE[m] ?? m;
 
-/** "3 days a week" (a rolling cycle averages: "5.2 days a week") */
+/** "3 days a week"; a rolling cycle averages a fraction (5.25), said as "About 5 days a week", never "5.2 days" */
 export function daysLine(p: SitePlan) {
-  const d = Number.isInteger(p.daysPerWeek) ? String(p.daysPerWeek) : p.daysPerWeek.toFixed(1);
-  return `${d} ${p.daysPerWeek === 1 ? "day" : "days"} a week`;
+  const n = p.daysPerWeek;
+  if (!Number.isInteger(n)) return `About ${Math.round(n)} days a week`;
+  return `${n} ${n === 1 ? "day" : "days"} a week`;
 }
 
 export function minutesLine(p: SitePlan) {

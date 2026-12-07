@@ -5,6 +5,7 @@ export const metadata = pageMeta({
   title: "Privacy Policy",
   description: "Privacy Policy for Awekn. How we collect, use, store and protect your data, including what Zeno reads.",
   path: "/privacy",
+  homeCard: true,
 });
 
 /**

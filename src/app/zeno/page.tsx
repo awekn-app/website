@@ -12,7 +12,7 @@ import k from "../v4/pages/kit/kit.module.css";
 import s from "../v4/pages/Zeno.module.css";
 
 export const metadata = pageMeta({
-  title: "Zeno, a coach that knows your training",
+  title: "Zeno, your training companion",
   description:
     "Zeno reads every set, meal and weigh-in before it answers. It logs, builds splits and sets goals with Undo, and asks about pain before it touches your plan.",
   path: "/zeno",
@@ -31,7 +31,7 @@ export default function ZenoPage() {
       <PageHero
         big
         title="Zeno"
-        line="A coach that knows your training."
+        line="Your training companion. It knows every set."
         clip="V06"
         placement="/zeno"
         caption={`On the free plan, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions a month.`}
@@ -51,14 +51,14 @@ export default function ZenoPage() {
         <div className={k.frame}>
           <div className={k.content}>
             <StickyScroller
-              title={<h2 className={k.h2} data-reveal="heading">Watch it coach.</h2>}
+              title={<h2 className={k.h2} data-reveal="heading">Watch it work.</h2>}
               items={ROWS.map((r) => ({ id: `zeno-${r.clip}`, heading: r.title, line: r.line, media: <PhoneTray id={r.clip} /> }))}
             />
           </div>
         </div>
       </section>
 
-      <section className={k.section} style={{ paddingTop: 0 }} aria-label="How Zeno coaches">
+      <section className={k.section} style={{ paddingTop: 0 }} aria-label="How Zeno thinks">
         <div className={k.frame}>
           <div className={`${k.content} ${s.pair}`}>
             <div className={s.pairItem}>

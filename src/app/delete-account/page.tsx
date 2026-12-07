@@ -5,6 +5,7 @@ export const metadata = pageMeta({
   title: "Delete Your Account",
   description: "How to delete your Awekn account and the data that goes with it.",
   path: "/delete-account",
+  homeCard: true,
 });
 
 export default function DeleteAccount() {
@@ -56,7 +57,7 @@ export default function DeleteAccount() {
             <li>All cardio routes and GPS tracks, and any planned routes</li>
             <li>All Regimen entries (compounds, doses, schedules and injection sites) and supplement logs</li>
             <li>Everything in the community: your posts and their photos, comments, reactions, follows in both directions, direct messages and group messages you sent, group memberships, blocks, mutes and notifications</li>
-            <li>All of Zeno, the AI coach: your chats, their summaries, what Zeno remembers, replies you reported, and your Zeno settings</li>
+            <li>All of Zeno, your training companion: your chats, their summaries, what Zeno remembers, replies you reported, and your Zeno settings</li>
             <li>Your help and feedback requests, our replies and any screenshots you attached</li>
             <li>Your consent records and your app settings</li>
             <li>Your authentication credentials</li>

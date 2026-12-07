@@ -90,7 +90,7 @@ export const FEATURES: Feature[] = [
     slug: "zeno",
     href: "/zeno",
     word: "Zeno",
-    tile: "A coach that knows your training.",
+    tile: "Your training companion. It knows every set.",
     hubTitle: "Zeno",
     hubLine: "It reads your sets, meals and weigh-ins before it answers, shows which numbers it used, and anything it changes comes with Undo.",
     hubClip: "V06",

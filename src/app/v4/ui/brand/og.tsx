@@ -9,7 +9,7 @@ import { flatMarkSvg, dataUri } from "./svgString";
  * bottom edge (og-screens/: the clip posters as JPEG, which the renderer reads). Flat: no gradient, no glow. Use from any opengraph-image.tsx:
  *
  *   export const size = OG_SIZE; export const contentType = "image/png";
- *   export default function Image() { return ogImage({ title: "Zeno", line: "A coach that knows your training." }); }
+ *   export default function Image() { return ogImage({ title: "Zeno", line: "Your training companion. It knows every set." }); }
  */
 export const OG_SIZE = { width: 1200, height: 630 };
 

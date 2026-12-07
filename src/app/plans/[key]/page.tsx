@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ key: stri
   if (!p) return {};
   return pageMeta({
     title: `${p.name} workout plan`,
-    description: `${p.pitch} ${daysLine(p)}, ${minutesLine(p)} a session, with every lift, set, rep and rest, and the research it is built on.`,
+    description: `${p.pitch} ${daysLine(p)}, ${minutesLine(p)} a session, every set listed, with the research behind it.`,
     path: `/plans/${p.key}`,
   });
 }

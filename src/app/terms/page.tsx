@@ -5,6 +5,7 @@ export const metadata = pageMeta({
   title: "Terms of Service",
   description: "Terms of Service for Awekn. The rules for using the app, your subscription, and our responsibilities to each other.",
   path: "/terms",
+  homeCard: true,
 });
 
 export default function TermsOfService() {

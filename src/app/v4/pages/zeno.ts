@@ -9,8 +9,8 @@ export const ZENO_PROMPTS = [
 ];
 
 /**
- * The free plan's Zeno, said plainly (the app's own line, ~/awekn lib/experience/paywallModel.ts FREE_ZENO_LINE,
- * FREE_ZENO_MONTHLY_ANSWERS = 3). Free picks from ready-made questions; typing your own is Pro.
+ * The free plan's Zeno, said plainly (the app's own line, ~/awekn lib/pro/upgradeModel.ts
+ * ZENO_FREE_MONTHLY_ANSWERS = 3). Free picks from ready-made questions; typing your own is Pro.
  */
 export const ZENO_FREE_ANSWERS = 3;
 export const ZENO_PLAN_LINE = `On the free plan, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions on your own training each month. On Pro, ask anything in your own words.`;
