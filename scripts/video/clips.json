@@ -41,7 +41,7 @@
     "h": 1180,
     "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header on a clean plate (no quota chip); the window follows the app's measured scroll, eased so lines glide instead of snapping; the disclosure line is tracked on every frame and never shown",
     "alt": "Zeno is asked why the upper back lags behind the chest and arms, and answers as it streams from four weeks of workouts, the split, calories and weight, then lists those sources and offers to make the change.",
-    "source": "raw2/z10-backlag.mp4 4.05 to 6.733 s (ends before the reply folds to Show more), --max-still 15, plus a 3 s hold",
+    "source": "raw2/z10-backlag.mp4 4.05 to 6.733 s (ends before the reply folds to Show more), --max-still 15, plus a 3 s hold; --settle-actions 7.1: over the hold's first 0.4 s the action row takes its settled place under \"How Zeno decided\" (measured after the app's relayout) and rests 54 px clear of the foot",
     "posterAt": 3.6
   },
   "V07": {
@@ -50,8 +50,9 @@
     "h": 1180,
     "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header on a clean plate (no quota chip); the window follows the app's measured scroll, eased so lines glide instead of snapping; the disclosure line is tracked on every frame and never shown",
     "alt": "Zeno answers a lunch of 200 g chicken breast with its calories and protein and asks how it was cooked; on yes it logs it to Lunch with an Undo.",
-    "source": "raw2/z07-chicken.mp4 5.4 to 10.44 s in one take, the wait while yes is typed cut to 0.5 s (--max-still 15), plus a 3 s hold",
-    "posterAt": 1.7
+    "source": "raw2/z07-chicken.mp4 5.4 to 10.44 s in one take, the wait while yes is typed cut to 0.5 s (--max-still 15), plus a 3 s hold; --snap-status: each status line change switches in one frame",
+    "posterAt": 1.7,
+    "posterOpen": "0.05 s (poster.sh V07 0.05 open): the home sequence opens V07 on the question sent and plays it from there"
   },
   "V08": {
     "priority": "P0",
@@ -67,7 +68,7 @@
     "w": 720,
     "h": 1180,
     "alt": "Zeno remembers the lifter is vegetarian and answers a high-protein dinner question against their 110 g protein goal.",
-    "source": "raw2/z09-veg.mp4 5.36 to 6.44 s (opens on the settled question: the take holds a mid-send frame from 4.23 to 5.23 s), plus a 3 s hold; --settle 3 finishes the last words fade in the hold",
+    "source": "raw2/z09-veg.mp4 5.57 to 6.44 s (opens on the settled question: the take holds a mid-send frame from 4.23 to 5.23 s), plus a 3 s hold; --settle 3 finishes the last words fade in the hold; --snap-status: each status line change switches in one frame (it opens where the header and the thread both read \"Thinking it through\")",
     "posterAt": 3.0,
     "framing": "scripts/video/zeno-frame.py: status bar and tab bar cropped off, header on a clean plate (no quota chip); the window follows the app's measured scroll, eased so lines glide instead of snapping; the disclosure line is tracked on every frame and never shown"
   },

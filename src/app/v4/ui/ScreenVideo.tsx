@@ -106,7 +106,10 @@ export function ScreenVideo({
         const m = mediaRef.current[i];
         if (!startedRef.current.has(i)) {
           startedRef.current.add(i);
-          if (m && m.posterAt > 0.1 && v.currentTime < 0.1) v.currentTime = m.posterAt;
+          // a sequence's first clip with an opening poster plays from its opening, so a first visit sees it stream
+          // (with autoplay off the tray rests on the answered poster instead, so a tap plays on from there)
+          const opens = mediaRef.current.length > 1 && i === 0 && !!m?.open && autoplayAllowed();
+          if (m && !opens && m.posterAt > 0.1 && v.currentTime < 0.1) v.currentTime = m.posterAt;
         }
         v.play().catch(() => undefined);
         // a sequence buffers its next clip and parks it on its opening frame, ready for the handover
@@ -193,9 +196,12 @@ export function ScreenVideo({
   const corner = (w: number, h: number) => `12.22% / ${((12.22 * w) / h).toFixed(3)}%`;
   const ratio = box ? `${box.w} / ${box.h}` : "720 / 1566";
   const poster = (m: (typeof media)[number]) => (smallPoster ? m.poster360 : m.poster);
+  // a sequence's first clip shows its opening poster when it has one and autoplay is on (it plays from there, see play())
+  const seqPoster = (m: (typeof media)[number], i: number) =>
+    sequence && i === 0 && m.open && !manual ? (smallPoster ? m.open.poster360 : m.open.poster) : poster(m);
   const captionId = useId();
   // a hero's first frame is its LCP: fetch the poster at high priority on every page that has one, not only home
-  if (priority && first) preload(poster(first), { as: "image", fetchPriority: "high" });
+  if (priority && first) preload(still ? poster(first) : seqPoster(first, 0), { as: "image", fetchPriority: "high" });
 
   return (
     <figure
@@ -239,7 +245,7 @@ export function ScreenVideo({
                 data-active={sequence ? String(i === active) : undefined}
                 width={m.w}
                 height={m.h}
-                poster={poster(m)}
+                poster={seqPoster(m, i)}
                 muted
                 playsInline
                 loop={!sequence}

@@ -25,10 +25,13 @@ const entries = ids.map((id) => {
   const mp4 = `/v4/video/${id}.mp4`;
   const poster = `/v4/poster/${id}.webp`;
   const poster360 = `/v4/poster/${id}-360.webp`;
+  // a clip that opens a sequence may carry an opening poster (poster.sh <ID> 0.05 open): the sequence starts it there
+  const open = [`/v4/poster/${id}-open.webp`, `/v4/poster/${id}-open-360.webp`].every((p) => existsSync(pub(p)))
+    ? { poster: `/v4/poster/${id}-open.webp`, poster360: `/v4/poster/${id}-open-360.webp` } : null;
   const ready = [webm, mp4, poster, poster360].every((p) => existsSync(pub(p)));
   return {
     id, w: c.w, h: c.h, chat: Boolean(c.framing && c.framing.includes('zeno-frame')), posterAt: c.posterAt ?? 0, dur: ready ? duration(mp4) : 0, ready,
-    webm, mp4, poster, poster360, alt: c.alt,
+    webm, mp4, poster, poster360, open, alt: c.alt,
     bytes: { webm: size(webm), mp4: size(mp4) },
   };
 });
@@ -50,6 +53,8 @@ export type Media = {
   mp4: string;
   poster: string;
   poster360: string;
+  /** the opening frame's posters, for a clip that opens a sequence: its first play then starts at the opening */
+  open: { poster: string; poster360: string } | null;
   alt: string;
   bytes: { webm: number; mp4: number };
 };

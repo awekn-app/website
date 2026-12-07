@@ -22,7 +22,7 @@ The last frame holds, then the loop hard-cuts to the first, which holds 0.3 s be
 
 Needs numpy (any python3 with it, e.g. `uv run --with numpy scripts/video/zeno-frame.py ...`).
 
-usage: scripts/video/zeno-frame.py <ID> <raw.mp4> <start-s> <end-s> [hold-s=3] [--settle <lines>] [--fit] [--max-still <frames>] [--rest-status <s>] [--trace]
+usage: scripts/video/zeno-frame.py <ID> <raw.mp4> <start-s> <end-s> [hold-s=3] [--settle <lines>] [--fit] [--max-still <frames>] [--rest-status <s>] [--settle-actions <s>] [--snap-status] [--trace]
   start/end are decoded seconds in the raw take. Writes public/v4/video/<ID>.mp4 + .webm (pack.sh); posters are
   cut after with poster.sh.
   --settle  for a take that ends while the reply's last words are still fading in: over the first 6 frames of the
@@ -31,6 +31,15 @@ usage: scripts/video/zeno-frame.py <ID> <raw.mp4> <start-s> <end-s> [hold-s=3] [
             height, so no black band is left under the reply (the clip is shorter than 1180).
   --rest-status <s>  the status line's last change switches in one frame (no two lines crossfading) to the status
             line of the raw take at <s> seconds, which the clip then holds.
+  --settle-actions <s>  for a take that ends on the app's one-frame relayout, where the action row ("Make that change")
+            is still pinned over the composer and the line above it has run down onto it: over the first EASE frames of
+            the hold the action row takes its settled distance under that line (measured in the raw take at <s>
+            seconds, after the relayout) and the thread glides up, so the hold rests with the row ACT_M px clear of
+            the clip's foot and the window's top edge in a gap between lines.
+  --snap-status  every change of the header's status line ("Thinking", "Got it", "Logging your food") switches in
+            one frame: the app crossfades each change over a few frames, which reads as two lines double-exposed; the
+            frames of each short change (8 frames at most; two changes 3 frames apart or less count as one) show the
+            line it leaves, then from its midpoint the line it lands on (in step with the thread's own status line).
   --max-still <frames>  a wait in the take (nothing on screen changes) is cut to this many frames.
   --trace   print the per-frame content offset, disclosure row and window top.
 """
@@ -42,6 +51,9 @@ HOLD = float(sys.argv[5]) if len(sys.argv) > 5 and not sys.argv[5].startswith('-
 SETTLE = int(sys.argv[sys.argv.index('--settle') + 1]) if '--settle' in sys.argv else 0
 FIT = '--fit' in sys.argv
 REST = float(sys.argv[sys.argv.index('--rest-status') + 1]) if '--rest-status' in sys.argv else None
+SNAP = '--snap-status' in sys.argv
+ACTS = float(sys.argv[sys.argv.index('--settle-actions') + 1]) if '--settle-actions' in sys.argv else None
+ACT_M = (24, 64)              # --settle-actions: the action row rests this far (px, range) above the clip's foot
 MAXSTILL = int(sys.argv[sys.argv.index('--max-still') + 1]) if '--max-still' in sys.argv else 0
 TRACE = '--trace' in sys.argv
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -150,6 +162,31 @@ with tempfile.TemporaryDirectory() as tmp:
         print(f'{ID}: cut {N - len(keep)} still or repeated frames')
         N = len(keep)
     keepset = set(keep)
+    snap = {}
+    if SNAP:
+        y0, y1, x0, x1 = HDR_KEEP[1]
+        cb = subprocess.run(['ffmpeg', '-v', 'error', '-i', cut, '-vf', f'format=rgb24,crop={x1 - x0}:{y1 - y0}:{x0}:{y0}', '-f', 'rawvideo',
+                             '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+        sz = (y1 - y0) * (x1 - x0) * 3
+        crops = [np.frombuffer(cb[k * sz:(k + 1) * sz], np.uint8).reshape(y1 - y0, x1 - x0, 3) for k in keep]
+        sd = [0.0] + [float(np.abs(crops[k].astype(np.int16) - crops[k - 1]).mean()) for k in range(1, len(crops))]
+        k, runs = 1, []
+        while k < len(crops):
+            if sd[k] > 1.5:
+                a = k
+                while k < len(crops) and sd[k] > 1.5: k += 1
+                if k - a <= 8 and k < len(crops): runs.append((a, k))
+            k += 1
+        merged = []  # two changes a few frames apart (a status shown for a beat, never settling) are one change
+        for a, b in runs:
+            if merged and a - merged[-1][1] <= 3 and b - merged[-1][0] <= 12: merged[-1] = (merged[-1][0], b)
+            else: merged.append((a, b))
+        runs = merged
+        if runs and runs[0][0] == 1: runs[0] = (0, runs[0][1])  # a take that opens mid-change opens on the line it lands on
+        for a, b in runs:  # the first half of a change holds the line it leaves, the second half the line it lands on
+            mid = (a + b) // 2 if a > 0 else 0
+            for j in range(a, b): snap[j] = crops[a - 1] if j < mid else crops[b]
+        print(f'{ID}: status line snaps on {len(snap)} frames ({len(runs)} changes: {runs})')
 
     # the disclosure's path: sightings (full scale rows), carried between them by the content offset
     seen = []
@@ -276,6 +313,9 @@ with tempfile.TemporaryDirectory() as tmp:
         lo, hi = top, min(top + hw, ZB)
         if hi > lo:
             out[HEAD[1] - HEAD[0]:HEAD[1] - HEAD[0] + (hi - lo)] = fr[lo:hi]
+        if n in snap:
+            y0, y1, x0, x1 = HDR_KEEP[1]
+            out[y0 - HEAD[0]:y1 - HEAD[0], x0:x1] = snap[n]
         if REST is not None and n >= SWITCH:
             y0, y1, x0, x1 = HDR_KEEP[1]
             out[y0 - HEAD[0]:y1 - HEAD[0], x0:x1] = rest[y0:y1, x0:x1]
@@ -327,6 +367,53 @@ with tempfile.TemporaryDirectory() as tmp:
                     fr[i0:i1] = bytes(min(255, int(v * gain)) for v in fr[i0:i1])
             held.append(bytes(fr))
         print(f'{ID}: settled {len(words)} fading words')
+    if ACTS is not None:
+        def textbands(g, y0, y1):  # bright text bands (rows with a pixel over 90) in rows y0..y1
+            lit = (g[y0:y1, 30:690] > 90).any(axis=1)
+            res, y = [], 0
+            while y < len(lit):
+                if lit[y]:
+                    a = y
+                    while y < len(lit) and lit[y]: y += 1
+                    res.append((y0 + a, y0 + y))
+                y += 1
+            return res
+        lastf = np.frombuffer(held[-1], np.uint8).reshape(OUT_H, FW, 3)
+        lg = lastf.max(axis=2)
+        tb = textbands(lg, HEAD[1] - HEAD[0], OUT_H)
+        (l0, l1), (b0, _) = tb[-2], tb[-1]          # the line above the row, and the row's labels
+        g1 = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(ACTS), '-i', RAW, '-frames:v', '1', '-vf',
+                             f'scale={FW}:{FH}:flags=lanczos,format=gray', '-f', 'rawvideo', '-'],
+                            capture_output=True, check=True).stdout
+        sg = np.frombuffer(g1, np.uint8).reshape(FH, FW)
+        stb = textbands(sg, HEAD[1], ZB)
+        (s0, _), (t0, _) = stb[-2], stb[-1]
+        delta = (t0 - s0) - (b0 - l0)               # how much further under that line the row sits once settled
+        split = l1 + 2                              # rows from here down are the action row
+        dim = np.nonzero((lg[split:, 30:690] > 25).any(axis=1))[0]
+        foot = split + int(dim[-1]) + 1             # the row's last lit row (its borders)
+        ink = (lg[:, 30:690] > 60).sum(axis=1).astype(np.float32)
+        top0 = HEAD[1] - HEAD[0]
+        best = None
+        for m in range(ACT_M[0], ACT_M[1] + 1):
+            extra = m - (OUT_H - foot)
+            c = delta + extra
+            cost = float(ink[top0 + c - 2:top0 + c + FADE + 2].sum()) + 0.01 * abs(m - 32)
+            if best is None or cost < best[0]: best = (cost, m, extra, c)
+        _, m, extra, c = best
+        glide = []
+        for k in range(1, EASE + 1):
+            e = 0.5 - 0.5 * np.cos(np.pi * k / EASE)
+            dc, db = int(round(c * e)), int(round(extra * e))
+            out = np.zeros_like(lastf)
+            out[:top0] = lastf[:top0]                # the header plate stays
+            out[top0:split - dc] = lastf[top0 + dc:split]
+            out[split - db:OUT_H - db] = np.maximum(out[split - db:OUT_H - db], lastf[split:OUT_H])
+            out[top0:top0 + FADE] = (out[top0:top0 + FADE] * RAMP[:, None, None]).astype(np.uint8)
+            glide.append(out.tobytes())
+        held = glide
+        print(f'{ID}: action row settles {delta} px further under the line above it, the thread rises {c} px, '
+              f'the row rests {m} px over the foot')
     for i in range(max(0, round(HOLD * 30) - EASE)):
         enc.stdin.write(held[min(i, len(held) - 1)])
     enc.stdin.close(); enc.wait()
