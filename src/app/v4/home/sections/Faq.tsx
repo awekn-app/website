@@ -12,7 +12,7 @@ export const HOME_FAQ: FaqItem[] = [
   { q: "Does it work without signal?", a: "Yes. Everything is saved on your phone first and syncs when you are back online." },
   { q: "Does it track runs?", a: "Yes. Runs, walks and rides with GPS, splits, pace and elevation, next to your lifting." },
   { q: "Is it on Android?", a: "Not yet. Awekn is on iPhone today, and Android is coming." },
-  { q: "What happens to my data if I stop paying?", a: "Nothing is deleted. Older history is hidden on the free plan and comes back when you return to Pro. Export is always free." },
+  { q: "What happens to my data if I stop paying?", a: "Nothing is deleted. Older history is hidden on the free plan and comes back when you return to Pro. You can still export it every 30 days." },
 ];
 
 export function Faq() {

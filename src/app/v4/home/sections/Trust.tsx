@@ -13,7 +13,7 @@ export function Trust() {
               id="trust-h"
               parts={[
                 { text: "Your data stays yours.", tone: "white" },
-                { text: "No ads and nothing sold. Stop paying and your history is hidden, never deleted, and export stays free.", tone: "grey" },
+                { text: "No ads and nothing sold. Stop paying and your history is hidden, never deleted, and you can still export it.", tone: "grey" },
               ]}
             />
           </div>

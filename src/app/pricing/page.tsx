@@ -25,7 +25,7 @@ const FREE = [
   `${caps.customExercises} custom exercises`,
   `${caps.mealPlans} meal plan`,
   `${ZENO_FREE_ANSWERS} ready-made Zeno answers a month`,
-  "Export, always",
+  "Export your data every 30 days",
 ];
 const PRO = [
   "Your full history",
@@ -101,7 +101,8 @@ const GROUPS: Array<{ name: string; rows: Array<[string, Cell, Cell]> }> = [
   {
     name: "Data",
     rows: [
-      ["Export to PDF, CSV and JSON", true, true],
+      ["Your whole account as a file (JSON)", "Every 30 days", "Anytime"],
+      ["PDF report and CSV export", false, true],
       ["Works with no signal", true, true],
       ["Nothing deleted when you stop paying", true, true],
       ["No ads", true, true],
@@ -171,7 +172,7 @@ export default function PricingPage() {
         items={[
           { q: "Is there a free trial?", a: "No. The free plan has no time limit, so you can use Awekn as long as you like before you decide on Pro." },
           { q: "Can I cancel any time?", a: "Yes. Cancel in your App Store subscriptions. Pro stays on until the end of the period you paid for." },
-          { q: "What happens to my data if I cancel?", a: `Nothing is deleted. History older than ${W} days is hidden on the free plan and comes back when you return to Pro. Export stays free.` },
+          { q: "What happens to my data if I cancel?", a: `Nothing is deleted. History older than ${W} days is hidden on the free plan and comes back when you return to Pro. You can still export it every 30 days.` },
           { q: "Is there a family plan?", a: "No. Pro is for one account." },
           { q: "Why do prices differ by country?", a: "Each App Store country has its own price, shown in your currency before you subscribe." },
         ]}

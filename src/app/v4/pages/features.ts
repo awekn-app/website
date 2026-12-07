@@ -127,7 +127,7 @@ export const FEATURES: Feature[] = [
       faq: [
         { q: "What is an estimated max?", a: "The most you could lift for one rep, worked out from a set you did. Awekn reads it from the RPE chart at your reps plus the reps you had left." },
         { q: "How far back can I see?", a: `The free plan shows your last ${W} days. Pro shows your full history. Nothing older is deleted; it is hidden until you return to Pro.` },
-        { q: "Can I export my data?", a: "Yes. Export to PDF, CSV or JSON at any time, on any plan." },
+        { q: "Can I export my data?", a: "Yes. On the free plan, your whole account as a file every 30 days. Pro exports any time, as a PDF report, CSV or the full file." },
         { q: "Do rest days break my streak?", a: "No. Rest days in your split count as kept." },
       ],
     },

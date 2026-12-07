@@ -14,16 +14,16 @@ export default function DeleteAccount() {
 
       <div className="legal-container">
         <a href="/" className="legal-back">&larr; Back to home</a>
-        <h1 className="legal-title">Delete Your Account</h1>
+        <h1 className="legal-title">Delete your account</h1>
         <p className="legal-updated">Last updated: November 26, 2026</p>
 
         <div className="legal-content">
-          <h2>How to Delete Your Awekn Account</h2>
+          <h2>How to delete your Awekn account</h2>
           <p>
             You can delete your Awekn account and all associated data directly from within the app. This removes your data from both your device and our cloud servers. The deletion is permanent and cannot be undone.
           </p>
 
-          <h2>Option 1: Delete from the App (recommended)</h2>
+          <h2>Option 1: delete in the app (recommended)</h2>
           <ol>
             <li>Open the Awekn app on your phone</li>
             <li>On <strong>Home</strong>, tap the <strong>Settings</strong> gear at the top right</li>
@@ -35,14 +35,14 @@ export default function DeleteAccount() {
             Your account and all data will be deleted immediately.
           </p>
 
-          <h2>Option 2: Request Deletion by Email</h2>
+          <h2>Option 2: ask by email</h2>
           <p>
             If you cannot access the app, send an email to{" "}
             <a href="mailto:support@awekn.com?subject=Account%20Deletion%20Request">support@awekn.com</a>{" "}
             with the subject line &quot;Account Deletion Request&quot; and include the email address associated with your Awekn account. We will process your request within 7 business days.
           </p>
 
-          <h2>What Data Gets Deleted</h2>
+          <h2>What is deleted</h2>
           <p>Deleting your account permanently removes all of the following:</p>
           <ul>
             <li>Your profile (email, name, date of birth, height, training preferences)</li>
@@ -63,7 +63,7 @@ export default function DeleteAccount() {
             <li>Your authentication credentials</li>
           </ul>
 
-          <h2>What Data Is Kept</h2>
+          <h2>What is kept</h2>
           <p>A few records are kept after deletion, each for a stated reason and time:</p>
           <ul>
             <li><strong>Reports you filed</strong> about other users&rsquo; content are kept without your identity or the words you wrote (only the reported item and the reason) as a moderation record, and are deleted two years after they were filed.</li>
@@ -78,7 +78,7 @@ export default function DeleteAccount() {
             <a href="/privacy">Privacy Policy</a> (Section 7) explains each retention period.
           </p>
 
-          <h2>Canceling Your Subscription</h2>
+          <h2>Cancelling your subscription</h2>
           <p>
             If you have an active subscription, cancel it through your app store before deleting your account:
           </p>
