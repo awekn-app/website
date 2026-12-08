@@ -1,4 +1,6 @@
-import { StoreCTA } from "../ui/StoreCTA";
+import { AppStoreBadge } from "../ui/AppStoreBadge";
+import { ScreenVideo } from "../ui/ScreenVideo";
+import type { MediaId } from "../media.generated";
 import { Door, DeskQr, doorStyles as s } from "./Door";
 import t from "../patterns/type.module.css";
 import { appPath, sharedUrl, sharedWords, type SharedKind } from "../../lib/shared";
@@ -6,9 +8,13 @@ import { appPath, sharedUrl, sharedWords, type SharedKind } from "../../lib/shar
 /**
  * A shared profile, post or routine for someone the link did not take into the app. With Awekn installed the
  * universal link usually opened the app before this page loaded, so whoever reads it most likely has not got it:
- * the App Store key comes first, then "Already have Awekn? Open it" for a mail or chat app's own browser that kept
- * the link. On a laptop: a code that opens this same link on the phone.
+ * Apple's own App Store badge comes first (official service marks, as on /download), then "Already have Awekn? Open
+ * it" for a mail or chat app's own browser that kept the link, and under the note a real app screen that matches the
+ * link (the feed, a session report, the plans library), still and in place. On a laptop: a code that opens this
+ * same link on the phone.
  */
+const STILL: Record<SharedKind, MediaId> = { u: "V25", p: "V05", r: "V14" };
+
 export function SharedLanding({ kind, keyPart, handle }: { kind: SharedKind; keyPart: string; handle?: string | null }) {
   const w = sharedWords(kind, handle);
   return (
@@ -17,7 +23,7 @@ export function SharedLanding({ kind, keyPart, handle }: { kind: SharedKind; key
       <p className={`${t.lead} ${s.line} ${s.deskText}`}>{w.desk}</p>
       <div className={s.actions}>
         <span className={s.phoneOnly}>
-          <StoreCTA placement={`shared:${kind}`} label="Get Awekn on the App Store" />
+          <AppStoreBadge placement={`shared:${kind}`} />
           <a className={s.quiet} href={appPath(kind, keyPart)}>Already have Awekn? Open it</a>
         </span>
         <DeskQr text={sharedUrl(kind, keyPart)} line="Scan with your phone to open it in Awekn" />
@@ -25,6 +31,9 @@ export function SharedLanding({ kind, keyPart, handle }: { kind: SharedKind; key
       <p className={`${t.caption} ${s.note}`}>
         Awekn is the training log for people who lift. <a href="/">See what it does</a>
       </p>
+      <div className={s.phoneStill}>
+        <ScreenVideo id={STILL[kind]} still className={s.still} />
+      </div>
     </Door>
   );
 }

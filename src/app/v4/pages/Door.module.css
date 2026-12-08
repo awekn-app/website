@@ -22,11 +22,15 @@ p.note { margin: 56px auto 0; max-width: 520px; }
 
 /* a phone acts on the page; a laptop scans a code (or goes to the web) instead, with words that fit it */
 .phoneOnly { display: contents; }
+/* a phone fills the rest of its screen with a real app still under the note (no entrance: it is there on load) */
+.phoneStill { margin-top: 48px; display: flex; justify-content: center; width: 100%; }
+.still { width: min(280px, 72vw); }
 .deskOnly { display: none; }
 .deskText { display: none; }
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
   .phoneOnly { display: none; }
   .deskOnly { display: block; }
+  .phoneStill { display: none; }
   .phoneText { display: none; }
   p.deskText { display: block; }
 }
