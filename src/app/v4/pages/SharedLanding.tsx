@@ -13,7 +13,16 @@ import { appPath, sharedUrl, sharedWords, type SharedKind } from "../../lib/shar
  * link (the feed, a session report, the plans library), still and in place. On a laptop: a code that opens this
  * same link on the phone.
  */
-const STILL: Record<SharedKind, MediaId> = { u: "V25", p: "V05", r: "V14" };
+const STILL: Record<SharedKind, { id: MediaId; label: string; src?: { src: string; small: string } }> = {
+  u: { id: "V25", label: "The community feed in Awekn: a training post with its time, weight lifted, sets, a new record and the top set of each lift." },
+  p: { id: "V05", label: "A session report in Awekn: the muscles worked, the hard sets per muscle and the total lifted." },
+  // the plans library's own header (the clip's poster is a frame further down the list)
+  r: {
+    id: "V14",
+    label: "The plans library in Awekn: Full Body 3x, Upper / Lower 4x and Push Pull Legs 3x, each with its training week.",
+    src: { src: "/v4/still/plans-library.webp", small: "/v4/still/plans-library-360.webp" },
+  },
+};
 
 export function SharedLanding({ kind, keyPart, handle }: { kind: SharedKind; keyPart: string; handle?: string | null }) {
   const w = sharedWords(kind, handle);
@@ -32,7 +41,7 @@ export function SharedLanding({ kind, keyPart, handle }: { kind: SharedKind; key
         Awekn is the training log for people who lift. <a href="/">See what it does</a>
       </p>
       <div className={s.phoneStill}>
-        <ScreenVideo id={STILL[kind]} still className={s.still} />
+        <ScreenVideo id={STILL[kind].id} still stillSrc={STILL[kind].src} label={STILL[kind].label} sizes="280px" className={s.still} />
       </div>
     </Door>
   );

@@ -52,7 +52,8 @@ const nextConfig: NextConfig = {
   // the shared links' cards are drawn per request (a handle is in the card): their function needs the card's fonts
   // and screens, which ui/brand/og reads from disk
   outputFileTracingIncludes: {
-    "/u/[key]/opengraph-image": ["./src/app/v4/ui/brand/fonts/**", "./src/app/v4/ui/brand/og-screens/**"],
+    // /u names its card (generateImageMetadata: the alt carries the handle), so its route has an id segment
+    "/u/[key]/opengraph-image/[__metadata_id__]": ["./src/app/v4/ui/brand/fonts/**", "./src/app/v4/ui/brand/og-screens/**"],
     "/p/[key]/opengraph-image": ["./src/app/v4/ui/brand/fonts/**", "./src/app/v4/ui/brand/og-screens/**"],
     "/r/[key]/opengraph-image": ["./src/app/v4/ui/brand/fonts/**", "./src/app/v4/ui/brand/og-screens/**"],
   },

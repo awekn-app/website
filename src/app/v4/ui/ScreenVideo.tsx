@@ -39,6 +39,8 @@ export function ScreenVideo({
   smallPoster = false,
   label,
   pauseKey = true,
+  sizes,
+  stillSrc,
   className,
   style,
 }: {
@@ -54,6 +56,10 @@ export function ScreenVideo({
   label?: string;
   /** false inside a link or button (no nested interactive); the clip still pauses off screen */
   pauseKey?: boolean;
+  /** with `still`: the img sizes, when the still shows at a known width (default: about 400 css px at most) */
+  sizes?: string;
+  /** with `still`: another frame of the same clip, cut to public/v4/still (full width and a 360 px cut) */
+  stillSrc?: { src: string; small: string };
   className?: string;
   style?: React.CSSProperties;
 }) {
@@ -201,7 +207,7 @@ export function ScreenVideo({
     sequence && i === 0 && m.open && !manual ? (smallPoster ? m.open.poster360 : m.open.poster) : poster(m);
   const captionId = useId();
   // a hero's first frame is its LCP: fetch the poster at high priority on every page that has one, not only home
-  if (priority && first) preload(still ? poster(first) : seqPoster(first, 0), { as: "image", fetchPriority: "high" });
+  if (priority && first) preload(still ? (stillSrc ? (smallPoster ? stillSrc.small : stillSrc.src) : poster(first)) : seqPoster(first, 0), { as: "image", fetchPriority: "high" });
 
   return (
     <figure
@@ -221,10 +227,10 @@ export function ScreenVideo({
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 className={styles.media}
-                src={poster(first)}
+                src={stillSrc ? (smallPoster ? stillSrc.small : stillSrc.src) : poster(first)}
                 // a still never shows wider than about 400 css px: phones take the 360 px cut, retina desktops the 720
-                srcSet={smallPoster ? undefined : `${first.poster360} 360w, ${first.poster} ${first.w}w`}
-                sizes={smallPoster ? undefined : "(max-width: 767px) 45vw, 400px"}
+                srcSet={smallPoster ? undefined : `${stillSrc?.small ?? first.poster360} 360w, ${stillSrc?.src ?? first.poster} ${first.w}w`}
+                sizes={smallPoster ? undefined : (sizes ?? "(max-width: 767px) 45vw, 400px")}
                 width={first.w}
                 height={first.h}
                 alt=""

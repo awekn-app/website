@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { StoreCTA } from "../v4/ui/StoreCTA";
+import { AppStoreBadge } from "../v4/ui/AppStoreBadge";
 import { Door, DeskQr, doorStyles as s } from "../v4/pages/Door";
 import { pageMeta } from "../v4/pages/kit/seo";
 import t from "../v4/patterns/type.module.css";
@@ -20,7 +20,7 @@ export async function generateMetadata({ searchParams }: P): Promise<Metadata> {
 
 /**
  * Where awekn.com/paywall lands when the phone did not open the app (lib/paywallLink): from the web app's Pro page
- * and the come-back email. On a phone the App Store comes first: this page shows mostly because Awekn is not on this
+ * and the come-back email. On a phone Apple's own App Store badge comes first (official service marks, as on /download): this page shows mostly because Awekn is not on this
  * phone, where awekn:// is Safari's "address is invalid", and the App Store page itself says Open when Awekn is
  * installed. "Open it" stays as the quiet second way. On a laptop: a code that opens this same link on the phone.
  */
@@ -33,7 +33,7 @@ export default async function PaywallDoor({ searchParams }: P) {
       <p className={`${t.lead} ${s.line} ${s.deskText}`}>{w.desk}</p>
       <div className={s.actions}>
         <span className={s.phoneOnly}>
-          <StoreCTA placement="paywall" label="Get Awekn on the App Store" />
+          <AppStoreBadge placement="paywall" />
           <a className={s.quiet} href={paywallAppPath(p)}>Already have Awekn? Open it</a>
         </span>
         <DeskQr text={paywallUrl(p)} line="Scan with your phone to continue in Awekn" />
