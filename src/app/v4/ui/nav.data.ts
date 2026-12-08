@@ -56,7 +56,11 @@ export const FOOTER_GROUPS = [
 ] as const;
 
 export const MENU_GROUPS = [
-  { title: "Product", links: [...NAV_LINKS, { href: "/web", label: "Web app" }] },
+  // the research is the site's recurring signature (founder brief 2), so the phone menu reaches it in one tap
+  {
+    title: "Product",
+    links: [...NAV_LINKS.slice(0, 3), { href: "/science", label: "The science" }, ...NAV_LINKS.slice(3), { href: "/web", label: "Web app" }],
+  },
   {
     title: "More",
     links: [
