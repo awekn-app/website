@@ -98,6 +98,10 @@
   .zenoTray { aspect-ratio: 350 / 500; }
   .zenoTray > figure { width: 82%; top: 50%; }
 }
+/* a short chat window: the tray takes its height plus even room, so the reply never floats in empty tray */
+.zenoTray.zenoShort { aspect-ratio: auto; padding-block: 12%; }
+.zenoTray.zenoShort > figure { position: relative; left: auto; top: auto; transform: none; margin-inline: auto; }
+@media (max-width: 767px) { .zenoTray.zenoShort { aspect-ratio: auto; padding-block: 9%; } }
 /* a close-up: the square detail centred in the tray, with room round it */
 .detailTray > figure { width: 84%; top: 50%; transform: translate(-50%, -50%); }
 @media (max-width: 767px) { .detailTray > figure { width: 86%; top: 50%; } }

@@ -39,16 +39,16 @@
 .clip { transition: opacity 150ms var(--ease-micro); }
 .clip[data-active="true"] { transition-delay: 150ms; }
 .clip[data-active="false"] { opacity: 0; }
-/* a sequence of clips of different heights: the box is bare and one screen frame sits centred in it; its height
-   eases to the active clip's during the dip, its corner stays the phone's (12.22% of the width, both ways) */
+/* a sequence of clips of different heights: the box is bare and one screen frame sits at its top edge, the way the
+   app's own thread hangs from the header; its height eases to the active clip's during the dip (only the bottom edge
+   moves, so nothing on screen slides), its corner stays the phone's (12.22% of the width, both ways) */
 .stage { background: transparent; container-type: inline-size; }
 .stage::after { content: none; }
 .frame {
   position: absolute;
   left: 0;
   right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
   overflow: hidden;
   border-radius: 12.22cqw;
   background: var(--card);

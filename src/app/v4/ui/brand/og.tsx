@@ -24,7 +24,8 @@ export async function ogImage({ title, line, screen = "V01" }: { title: string; 
     readFile(join(fontDir, "HankenGrotesk_400Regular.ttf")),
     readFile(join(screenDir, `${screen}.jpg`)),
   ]);
-  const long = title.length > 24;
+  // three sizes so a mid-length title (a plan name like "Upper / Lower 4x") sets on one line, never orphaning a word
+  const size = title.length > 24 ? 72 : title.length > 12 ? 84 : 104;
   const shotUri = `data:image/jpeg;base64,${shot.toString("base64")}`;
   return new ImageResponse(
     (
@@ -45,7 +46,7 @@ export async function ogImage({ title, line, screen = "V01" }: { title: string; 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={dataUri(flatMarkSvg())} alt="" width={92} height={72} />
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 700 }}>
-          <div style={{ fontSize: long ? 72 : 104, fontWeight: 600, lineHeight: 1, letterSpacing: long ? -2 : -3.5 }}>
+          <div style={{ fontSize: size, fontWeight: 600, lineHeight: 1, letterSpacing: size === 104 ? -3.5 : size === 84 ? -2.5 : -2 }}>
             {title}
           </div>
           <div style={{ display: "flex", marginTop: 28, fontSize: 30, lineHeight: 1.3, fontWeight: 400, color: "#A1A1A8" }}>{line}</div>

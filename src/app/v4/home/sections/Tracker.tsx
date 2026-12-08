@@ -20,7 +20,7 @@ export function Tracker() {
       <div className={t.frame}>
         <div className={t.content}>
           <StickyScroller
-            title={<Reveal as="h2" id="tracker-h" className={t.h2}>The fastest way to log a set.</Reveal>}
+            title={<Reveal as="h2" id="tracker-h" className={t.h2}>Made for the middle of a set.</Reveal>}
             items={ITEMS}
             caption={
               <p className={`${t.caption} ${s.trackerCaption}`}>
