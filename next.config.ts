@@ -49,6 +49,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  // the shared links' cards are drawn per request (a handle is in the card): their function needs the card's fonts
+  // and screens, which ui/brand/og reads from disk
+  outputFileTracingIncludes: {
+    "/u/[key]/opengraph-image": ["./src/app/v4/ui/brand/fonts/**", "./src/app/v4/ui/brand/og-screens/**"],
+    "/p/[key]/opengraph-image": ["./src/app/v4/ui/brand/fonts/**", "./src/app/v4/ui/brand/og-screens/**"],
+    "/r/[key]/opengraph-image": ["./src/app/v4/ui/brand/fonts/**", "./src/app/v4/ui/brand/og-screens/**"],
+  },
   async headers() {
     // the app clips, posters and stills: their names carry no hash (a re-cut keeps its name), so they are not
     // immutable; fresh for a day, then served while a background revalidate runs for a week. Before this every

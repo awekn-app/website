@@ -1,0 +1,41 @@
+/* A door page (pages/Door.tsx): one centred column on the black sheet. Flat: no gradient, no glow, no entrance. */
+.wrap { padding: var(--hero-top) 0 var(--section-y); min-height: 80svh; }
+.col { max-width: 640px; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
+p.kicker { margin-bottom: 20px; }
+.title { overflow-wrap: anywhere; }
+
+p.line { margin: 20px auto 0; max-width: 520px; }
+.line b { color: var(--text); font-weight: 600; }
+p.error { margin: 16px auto 0; max-width: 520px; color: var(--text); }
+
+.actions { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.quiet {
+  font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text-2); text-decoration: none;
+  border-bottom: 1px solid var(--hairline-strong); padding-bottom: 2px;
+  transition: color 150ms var(--ease-micro), border-color 150ms var(--ease-micro);
+}
+@media (hover: hover) and (pointer: fine) { .quiet:hover { color: var(--text); border-color: var(--text-3); } }
+
+p.note { margin: 56px auto 0; max-width: 520px; }
+.note a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--hairline-strong); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .note a:hover { color: var(--text); } }
+
+/* a phone acts on the page; a laptop scans a code (or goes to the web) instead, with words that fit it */
+.phoneOnly { display: contents; }
+.deskOnly { display: none; }
+.deskText { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .phoneOnly { display: none; }
+  .deskOnly { display: block; }
+  .phoneText { display: none; }
+  p.deskText { display: block; }
+}
+
+.qr { width: max-content; margin: 0 auto; padding: 24px; border-radius: var(--r-card); background: var(--tray); box-shadow: 0 0 0 1px var(--hairline); }
+.qr svg { width: 180px; height: 180px; display: block; border-radius: 12px; }
+.qr p { margin-top: 16px; }
+
+.done {
+  width: 52px; height: 52px; margin: 0 auto 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--text); color: var(--ground);
+}

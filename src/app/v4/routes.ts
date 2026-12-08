@@ -29,6 +29,13 @@ export const LEGAL: SiteRoute[] = [
   { path: "/delete-account", priority: 0.2, changeFrequency: "yearly" },
 ];
 
+/**
+ * The door pages are NOT in the sitemap: each is for a person holding a link, never for search, and each says noindex
+ * (pages/Door): the shared links /u/<handle>, /p/<id> and /r/<id>, /paywall, /auth/confirm and /unsubscribe, and
+ * /reset-password. The app's link files under /.well-known are not pages at all.
+ */
+export const DOORS = ["/u/", "/p/", "/r/", "/paywall", "/auth/confirm", "/unsubscribe", "/reset-password"] as const;
+
 /** later: one entry per post */
 export const BLOG: SiteRoute[] = [];
 
