@@ -36,15 +36,17 @@ export default function FeaturesHub() {
       <section className={k.section} aria-label="The core">
         <div className={k.frame}>
           <ul className={`${k.content} ${s.rows}`} role="list">
-            {lead.map((f) => (
+            {lead.map((f, i) => (
               <li key={f.slug} className={s.row}>
                 <div className={s.rowCopy}>
                   <h2 className={k.h3}>{f.hubTitle}</h2>
                   <p className={k.body}>{f.hubLine}</p>
                   <a href={f.href} className={`${k.link} ${s.rowLink}`}>{cta(f.slug, f.hubTitle)}</a>
                 </div>
-                <div className={s.rowMedia} data-reveal="tray">
-                  <div className={s.rowScreen}><ScreenVideo id={f.hubClip} /></div>
+                {/* the first row's tray is on screen at load on a phone (the page's LCP): it shows at once, its poster
+                    fetched at high priority, never waiting on the reveal script */}
+                <div className={s.rowMedia} data-reveal={i === 0 ? undefined : "tray"}>
+                  <div className={s.rowScreen}><ScreenVideo id={f.hubClip} priority={i === 0} /></div>
                 </div>
               </li>
             ))}
