@@ -5,6 +5,10 @@
    ================================================================== */
 @import "./v4/ui/tokens.css";
 
+/* the analytics consent banner is in the server HTML; it shows only when the head script asked for it
+   (components/analyticsConsent.ts consentBootScript sets html[data-consent="ask"]) */
+html:not([data-consent="ask"]) .consent-banner { display: none; }
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {

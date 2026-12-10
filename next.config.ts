@@ -37,8 +37,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  // the app screens (public/app, real captures at 3x): AVIF first, WebP after, at 90 so the UI's
-  // hairlines and small type stay crisp on a retina phone
+  // next/image output: AVIF first, WebP after, at 90 so an app screen's hairlines and small type stay crisp on a
+  // retina phone
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90],
@@ -77,8 +77,8 @@ const nextConfig: NextConfig = {
       { source: "/login", destination: `${app}/sign-in`, permanent: false },
       { source: "/signin", destination: `${app}/sign-in`, permanent: false },
       { source: "/sign-in", destination: `${app}/sign-in`, permanent: false },
-      // only the bare /app: the site's own screenshots live under /app/*.webp (public/app), and a
-      // /app/:path* redirect sent every one of them to the web app (the wall went blank, 2026-10-01)
+      // only the bare /app (kept narrow since 2026-10-01, when a /app/:path* redirect blanked the site's own
+      // screenshots under /app; those old stills are gone since 2026-12-10, the v4 media live under /v4)
       { source: "/app", destination: app, permanent: false },
     ];
   },

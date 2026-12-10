@@ -40,6 +40,23 @@ const vendored = readFileSync(join(here, "cmp-v2-sections-2-3.md"), "utf8");
 const failures = [];
 const fail = (msg) => failures.push(msg);
 
+// RENAME: the founder's naming rule for Zeno (site-scout c1d9496 and 76424bf, 2026-12: Zeno is the training companion,
+// never "the AI coach"; the AI is still disclosed in the same sentence, and the Settings path is the app's own, Settings,
+// Zeno). Applied, in this order, to the pack's prose before any comparison, so every other word of every paragraph and
+// fragment is still checked byte for byte. Each rename must still match the pack (else it is stale: delete it once the
+// pack is re-vendored with the new name), and the old name must be absent from both pages (pages.*.absent, "AI coach").
+// Owed back to COMPLIANCE_PACK.md sections 3.1 and 3.2, then re-vendor.
+const RENAME = [
+  ["3A. Zeno, the AI coach", "3A. Zeno, your training companion"],
+  ["6A. Zeno, the AI coach", "6A. Zeno, your training companion"],
+  ["Zeno, the AI coach (optional)", "Zeno, your training companion (optional)"],
+  ["Zeno, the AI coach", "Zeno, the training companion"],
+  ["Zeno is an AI coach inside Awekn.", "Zeno is an AI training companion inside Awekn."],
+  ["Zeno is an optional AI coach inside Awekn.", "Zeno is an optional training companion inside Awekn, and it is AI."],
+  ["Settings, AI coach", "Settings, Zeno"],
+];
+const renamed = (text) => RENAME.reduce((t, [from, to]) => t.split(from).join(to), text);
+
 const cmpPath = argOf("--cmp");
 if (cmpPath) {
   const full = readFileSync(cmpPath, "utf8");
@@ -56,10 +73,16 @@ const s31 = s3.slice(s3.indexOf("### 3.1 "), s3.indexOf("### 3.2 "));
 const s32 = s3.slice(s3.indexOf("### 3.2 "), s3.indexOf("### 3.3 "));
 
 // The pack's prose with its hard wraps joined, so a quoted line can be found whole.
-const joined = vendored.replace(/\n[ \t]*(?:> ?)?(?=\S)/g, (m, off) => {
+const joinedRaw = vendored.replace(/\n[ \t]*(?:> ?)?(?=\S)/g, (m, off) => {
   const prev = vendored[off - 1];
   return prev === "\n" ? m : " ";
 });
+// a rename that no longer matches the pack is stale (each is checked on the prose with its earlier renames applied)
+RENAME.reduce((t, [from, to]) => {
+  if (!t.includes(from)) fail(`RENAME is stale, the pack no longer reads: ${from}`);
+  return t.split(from).join(to);
+}, joinedRaw);
+const joined = renamed(joinedRaw);
 
 function blockquotes(md) {
   const out = [];
@@ -74,7 +97,7 @@ function blockquotes(md) {
     if (line === ">") flush();
   }
   flush();
-  return out.map((p) => p.replace(/\*\*/g, ""));
+  return out.map((p) => renamed(p.replace(/\*\*/g, "")));
 }
 
 const EN = String.fromCharCode(0x2013);
@@ -119,6 +142,10 @@ const unsettledLeft = [];
 const PLACEHOLDER = /\[\d+\]/;
 // The pack's note on 3.2 A: the renewal line is kept "only if the founder confirms it".
 const packWaits = /only if the founder confirms/.test(vendored.replace(/\s+/g, " "));
+// the privacy page's import flag (src/app/privacy/page.tsx), read from the source in both modes
+const IMPORT_AI_CHOICE_LIVE = /const IMPORT_AI_CHOICE_LIVE = true;/.test(
+  readFileSync(join(root, "src", "app", "privacy", "page.tsx"), "utf8"),
+);
 const read = (page) =>
   htmlDir ? readFileSync(join(htmlDir, `${page}.html`), "utf8") : readFileSync(join(root, "src", "app", page, "page.tsx"), "utf8");
 
@@ -188,19 +215,19 @@ const pages = {
     paragraphs: amended("privacy", blockquotes(s31)),
     fragments: [
       // 3.1 C
-      "and, if you turn it on, to run Zeno, the AI coach (Section 3A)",
+      "and, if you turn it on, to run Zeno, the training companion (Section 3A)",
       "This includes our AI provider, Anthropic, whose terms do not allow it to train models on what we send.",
       // 3.1 D
-      "when you turn on Zeno, the AI coach (Section 3A), and when you turn on Help improve Zeno",
+      "when you turn on Zeno, the training companion (Section 3A), and when you turn on Help improve Zeno",
       "keeping a record of Zeno's activity without the content of your messages, for security, abuse prevention and our own accounts",
       // 3.1 E
       "a local database on your phone, protected by your phone's own encryption",
       // 3.1 H
-      "Settings, AI coach turns off Zeno and withdraws its consent, as easily as you gave it.",
+      "Settings, Zeno turns off Zeno and withdraws its consent, as easily as you gave it.",
       "The export includes your Zeno history, except the model's internal working notes and anti-abuse counters, which the export names and explains.",
-      "You can see, correct and delete what Zeno remembers in Settings, AI coach, delete a day of Zeno chat or all of it, and choose how long chats are kept.",
+      "You can see, correct and delete what Zeno remembers in Settings, Zeno, delete a day of Zeno chat or all of it, and choose how long chats are kept.",
       // 3.1 I and J
-      "Zeno, the AI coach, is only for people aged 18 or over. We check the date of birth on your profile before every Zeno message, and Zeno pauses if a message says you are under 18.",
+      "Zeno, the training companion, is only for people aged 18 or over. We check the date of birth on your profile before every Zeno message, and Zeno pauses if a message says you are under 18.",
       "Zeno's AI key is held only on our server, never in the app, and requests to our AI provider carry a code instead of your account identifier.",
       // 3.1 F: the changed rows of 2.3
       "Zeno conversations, summaries, what Zeno remembers and Zeno's action log",
@@ -244,19 +271,26 @@ const pages = {
       "Not yet offered",
       "trial flag",
       "reads your steps, distance, and active calories burned",
+      // RENAME: the old name never returns
+      "AI coach",
+      // Apple Health is named as Apple asks (88fce74)
+      "HealthKit",
     ],
     // 3.1 K has no CMP words: the lead's wording (DECISIONS), Anthropic on SCCs, never on a transfer impact assessment
     // (the DPIA leaves the US TIA to counsel, Q2), and the geography the Anthropic row states.
     contains: [
       // Zeno ships in the store builds (awekn docs/zeno/build/DECISIONS.md 2026-11-21 "Zeno ships in the store builds",
       // lib/zeno/ui/visibility.ts RELEASE_BUILD), so the Variant A "Not yet offered" paragraph is gone (absent below).
-      "Last updated: December 6, 2026",
+      // the maps processors (Apple Maps, Google Maps) joined the provider table on 2026-12-10
+      "Last updated: December 10, 2026",
       // gap-legal P1: the free JSON export, the analytics switch, the refund-usage switch, the import's AI choice and
       // the founder's alert channel, each as the app builds it (awekn wip/gap-legal)
       "It is free for every account, once every 30 days (with Awekn Pro, at any time), and covers everything you have logged, however old.",
       "You can turn product analytics off at any time in Settings, Privacy",
       "We answer only if you turned on “Share my usage if I ask for a refund” in Settings, Privacy (off unless you turn it on)",
-      "Matching exercise names with AI is optional and the app asks you first.",
+      // the "asks you first" import wording is published only while the page's IMPORT_AI_CHOICE_LIVE flag is true (the
+      // flag's other branch is the AMEND wording above); read from the source so a dead branch never passes this line
+      ...(IMPORT_AI_CHOICE_LIVE ? ["Matching exercise names with AI is optional and the app asks you first."] : []),
       "Telegram (internal operational alerts to the founder)",
       "Transfer Impact Assessments for the remainder (Supabase, RevenueCat), and on Standard Contractual Clauses with the UK and Swiss addenda for Anthropic (Section 6).",
       "our AI provider, Anthropic, stores data in the United States and may process it in other countries (Section 6)",
@@ -268,7 +302,8 @@ const pages = {
       "Earlier Android versions of Awekn also asked for active calories burned; that number stayed on your phone and was never saved or sent, and current versions no longer ask for it.",
       "Erased data can remain in our encrypted backups for up to 30 days until they are replaced",
       // Section 1's Apple and Google paragraphs: the 2.3 wording, with the source named before it.
-      "HealthKit reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs and, if you turn Zeno on, can be part of what Zeno reads.",
+      // Apple Health named as Apple asks, never HealthKit (88fce74)
+      "Reads from Apple Health happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs and, if you turn Zeno on, can be part of what Zeno reads.",
       "Health Connect reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs and, if you turn Zeno on, can be part of what Zeno reads.",
     ],
     // CMP 3.1 G: "[30]" holds until the founder and counsel settle the backup days.
@@ -277,12 +312,12 @@ const pages = {
   terms: {
     paragraphs: amended("terms", blockquotes(s32)),
     fragments: [
-      "Zeno, the AI coach in Section 6A, is only for users aged 18 or over.",
+      "Zeno, the training companion in Section 6A, is only for users aged 18 or over.",
       "(h) use Zeno against Section 6A",
       "Zeno does not read your Regimen entries, and they are never sent to our AI provider.",
     ],
     exact: [],
-    absent: ["7-day free trial", "you keep your current limits until your next renewal", "unlocks the full app", "(with awekn Pro) send direct messages", "Not yet offered"],
+    absent: ["7-day free trial", "you keep your current limits until your next renewal", "unlocks the full app", "(with awekn Pro) send direct messages", "Not yet offered", "AI coach"],
     // CMP 3.2 A: kept only if the founder confirms it.
     unsettled: ["you keep your current limits until your next renewal"],
     contains: [

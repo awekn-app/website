@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import RecoveryRedirect from "./components/RecoveryRedirect";
 import ProductAnalytics from "./components/ProductAnalytics";
+import { consentBootScript } from "./components/analyticsConsent";
 import { RevealObserver } from "./v4/ui/RevealObserver";
 import { HEADLINE, META_DESCRIPTION, COMPANION } from "./v4/ui/copy";
 import { SITE, APP_STORE, APP_STORE_ID, INSTAGRAM } from "./lib/links";
@@ -102,6 +103,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={hanken.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
+        {/* the analytics verdict before first paint: the consent banner (server HTML) shows with the page, or never */}
+        <script dangerouslySetInnerHTML={{ __html: consentBootScript() }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
