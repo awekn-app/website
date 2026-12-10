@@ -83,7 +83,8 @@ WB6 builds it and leaves it out until the founder says the condition holds.
 > supplements and goals, your age in years, sex and height); the earlier messages of the same conversation; the records
 > Zeno reads to answer you (for example the sets of one exercise or the food of one day); and the facts you asked Zeno to
 > remember. Daily steps that Awekn logs from Apple Health or Health Connect are part of that
-> summary, and distance can be part of what Zeno reads. We never send your name, email address, username, account identifier, date of birth, location or photos,
+> summary, and distance can be part of what Zeno reads. Weigh-ins and body fat you import from Apple Health or Health
+> Connect join your weight log, which is part of that summary too. We never send your name, email address, username, account identifier, date of birth, location or photos,
 > and Zeno never reads your Regimen entries. Anything you type in a message is sent as you typed it. Each request carries
 > a code made from your account identifier with a secret key, so Anthropic can detect abuse without knowing who you are.
 >

@@ -28,8 +28,12 @@ must("sent whether or not notifications are allowed", page.includes("whether or 
 must("Health Connect reads steps and distance only", page.includes("Awekn reads your steps and distance from Google Health Connect"));
 must("no current read of active calories", !page.includes("reads your steps, distance, and active calories burned"));
 must("no on-device-only claim", !/processed on-device only|is processed on your device|The data is processed on your device/.test(page));
-must("Apple Health totals sync", page.includes("reads from Apple Health happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs"));
+must("Apple Health totals sync", /[Rr]eads from Apple Health happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs/.test(page));
 must("Health Connect totals sync", page.includes("Health Connect reads happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs"));
+// ready audit 2026-12-11 P1-4: imported weigh-ins and body fat reach the server and Zeno (lib/bodyweight/healthBody.ts)
+must("Apple Health weigh-ins sync and reach Zeno", page.includes("The weigh-ins and body fat readings you import from Apple Health are saved to your Awekn weight log, which syncs to our servers like your other logs and, if you turn Zeno on, is part of what Zeno reads."));
+must("Health Connect weigh-ins sync and reach Zeno", page.includes("The weigh-ins and body fat readings you import from Health Connect are saved to your Awekn weight log, which syncs to our servers like your other logs and, if you turn Zeno on, is part of what Zeno reads."));
+must("3A names imported weigh-ins", page.includes("Weigh-ins and body fat you import from Apple Health or Health Connect join your weight log, which is part of that summary too."));
 // awekn gap hunt P1 review (2026-11-26): the import's AI step, the Telegram row and the export's name
 // defect 3: the "asks you first" wording only while IMPORT_AI_CHOICE_LIVE is true (the app's switch is released); the
 // row names Strong and no longer says the step is Hevy only

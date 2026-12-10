@@ -281,8 +281,9 @@ const pages = {
     contains: [
       // Zeno ships in the store builds (awekn docs/zeno/build/DECISIONS.md 2026-11-21 "Zeno ships in the store builds",
       // lib/zeno/ui/visibility.ts RELEASE_BUILD), so the Variant A "Not yet offered" paragraph is gone (absent below).
-      // the maps processors (Apple Maps, Google Maps) joined the provider table on 2026-12-10
-      "Last updated: December 10, 2026",
+      // the maps processors (Apple Maps, Google Maps) joined the provider table on 2026-12-10; imported weigh-ins and body
+      // fat (synced, read by Zeno) were added on 2026-12-11 (ready audit P1-4)
+      "Last updated: December 11, 2026",
       // gap-legal P1: the free JSON export, the analytics switch, the refund-usage switch, the import's AI choice and
       // the founder's alert channel, each as the app builds it (awekn wip/gap-legal)
       "It is free for every account, once every 30 days (with Awekn Pro, at any time), and covers everything you have logged, however old.",
