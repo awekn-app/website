@@ -7,6 +7,7 @@ import ProductAnalytics from "./components/ProductAnalytics";
 import { RevealObserver } from "./v4/ui/RevealObserver";
 import { HEADLINE, META_DESCRIPTION, COMPANION } from "./v4/ui/copy";
 import { SITE, APP_STORE, APP_STORE_ID, INSTAGRAM } from "./lib/links";
+import limits from "../content/limits.json";
 import "./globals.css";
 
 // The app's typeface (the whole iOS app is set in Hanken Grotesk), self-hosted, the full weight axis,
@@ -56,10 +57,22 @@ const jsonLd = [
     description: META_DESCRIPTION,
     url: SITE,
     downloadUrl: APP_STORE,
+    image: `${SITE}/opengraph-image`,
+    featureList: [
+      "Workout tracker with rest timer, records and plate maths",
+      "Zeno, the training companion that answers from your own data and logs on your yes, with Undo",
+      "Research-backed built-in training plans",
+      "Calorie, macro and water tracking",
+      "GPS runs, walks and rides",
+      "Steps, body weight, measurements and supplements",
+      "Powerlifting tools",
+      "Import from Hevy and Strong",
+    ],
+    // the US prices (content/limits.json; the App Store shows each country its own)
     offers: [
-      { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free to download and log." },
-      { "@type": "Offer", price: "7.99", priceCurrency: "USD", description: "Awekn Pro, monthly." },
-      { "@type": "Offer", price: "39.99", priceCurrency: "USD", description: "Awekn Pro, yearly." },
+      { "@type": "Offer", name: "Awekn", price: "0", priceCurrency: "USD", description: "Free to download and log." },
+      { "@type": "Offer", name: "Awekn Pro, monthly", price: limits.pro.monthly.toFixed(2), priceCurrency: "USD", description: "Awekn Pro, billed monthly." },
+      { "@type": "Offer", name: "Awekn Pro, yearly", price: limits.pro.yearly.toFixed(2), priceCurrency: "USD", description: "Awekn Pro, billed yearly." },
     ],
     publisher: { "@type": "Organization", name: "Awekn", url: SITE },
   },

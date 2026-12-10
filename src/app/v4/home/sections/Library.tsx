@@ -24,12 +24,14 @@ export function Library() {
         <div className={t.content}>
           <Head id="everything-h" className={t.headGap} title="Everything else, in the same record." />
           <ul className={s.library}>
-            {CARDS.map((c) => (
+            {CARDS.map((c, i) => (
               <li key={c.title}>
-                <Link className={s.card} href={c.href} aria-label={`${c.title}. ${c.line}`}>
+                {/* named by its own visible title and line (labelledby, so the name matches what is read on screen;
+                    the clip's hidden caption stays out of the link's name) */}
+                <Link className={s.card} href={c.href} aria-labelledby={`lib-${i}-t lib-${i}-l`}>
                   <span className={s.cardCopy}>
-                    <span className={s.cardTitle}>{c.title}</span>
-                    <span className={s.cardLine}>{c.line}</span>
+                    <span className={s.cardTitle} id={`lib-${i}-t`}>{c.title}</span>
+                    <span className={s.cardLine} id={`lib-${i}-l`}>{c.line}</span>
                   </span>
                   <span className={s.cardShot} style={{ "--focus": c.focus } as CSSProperties}>
                     <ScreenVideo id={c.id} pauseKey={false} />

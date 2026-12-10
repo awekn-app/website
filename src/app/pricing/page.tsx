@@ -6,7 +6,7 @@ import { pageMeta } from "../v4/pages/kit/seo";
 import limits from "../../content/limits.json";
 import { SITE } from "../lib/links";
 import { PLAN_COUNT } from "../v4/pages/plans";
-import { ZENO_FREE_ANSWERS } from "../v4/pages/zeno";
+import { ZENO_FREE_ANSWERS, ZENO_PRO_MESSAGES } from "../v4/pages/zeno";
 import k from "../v4/pages/kit/kit.module.css";
 import s from "../v4/pages/Pricing.module.css";
 
@@ -14,14 +14,14 @@ const { pro, freeCaps: caps, freeWindowDays: W } = limits;
 
 export const metadata = pageMeta({
   title: "Pricing",
-  description: `Free to log, for as long as you lift. Pro is US$${pro.monthly} a month or US$${pro.yearly} a year: your full history, deeper analytics, route planning and more Zeno.`,
+  description: `Free to log, for as long as you lift. Pro is US$${pro.monthly} a month or US$${pro.yearly} a year: your full history, deeper analytics, route planning and Zeno in your own words.`,
   path: "/pricing",
 });
 
 const FREE = [
   "Unlimited logging",
   `The last ${W} days of history`,
-  `${caps.splits} splits`,
+  `${caps.splits} splits you can create`,
   `${caps.customExercises} custom exercises`,
   `${caps.mealPlans} meal plan`,
   `${ZENO_FREE_ANSWERS} ready-made Zeno answers a month`,
@@ -33,7 +33,7 @@ const PRO = [
   "Route planning and run analysis",
   "Powerlifting tools",
   "Copy splits from the community",
-  "Ask Zeno anything, in your own words",
+  `Zeno in your own words, ${ZENO_PRO_MESSAGES} messages a month`,
 ];
 
 type Cell = boolean | string;
@@ -52,7 +52,7 @@ const GROUPS: Array<{ name: string; rows: Array<[string, Cell, Cell]> }> = [
     name: "Zeno",
     rows: [
       ["Ready-made questions about your own data", `${ZENO_FREE_ANSWERS} a month`, true],
-      ["Ask anything, in your own words", false, "A monthly allowance"],
+      ["Ask anything, in your own words", false, `${ZENO_PRO_MESSAGES} messages a month`],
     ],
   },
   {
@@ -70,6 +70,7 @@ const GROUPS: Array<{ name: string; rows: Array<[string, Cell, Cell]> }> = [
     rows: [
       ["Food search and logging", true, true],
       ["Meal plans", String(caps.mealPlans), "More"],
+      ["Food suggestions that fit what is left of your day", "1 a day", true],
       ["Food insights and your observed maintenance", false, true],
     ],
   },
@@ -88,6 +89,22 @@ const GROUPS: Array<{ name: string; rows: Array<[string, Cell, Cell]> }> = [
       ["Maxes, logging readiness and adding meets", true, true],
       ["Attempt board and meet day", false, true],
       ["Readiness history and insights", false, true],
+      ["Stimulus to fatigue breakdown", false, true],
+    ],
+  },
+  {
+    name: "Body",
+    rows: [
+      ["Weight, body fat and tape measurements", true, true],
+      ["Progress photos, side by side", true, true],
+      ["Proportions, ratios and the body fat trend", false, true],
+    ],
+  },
+  {
+    name: "Supplements",
+    rows: [
+      ["Logging every dose", true, true],
+      ["The 6-month view and insights", false, true],
     ],
   },
   {
