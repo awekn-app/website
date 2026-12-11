@@ -5,7 +5,7 @@ export const NAV_LINKS = [
   { href: "/features", label: "Features" },
   { href: "/zeno", label: "Zeno" },
   { href: "/plans", label: "Plans" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/pro", label: "Pro" },
 ] as const;
 
 export const CONTACT_EMAIL = "hello@awekn.com";
@@ -31,7 +31,7 @@ export const FOOTER_GROUPS = [
     links: [
       { href: "/plans", label: "Plans" },
       { href: "/science", label: "The science" },
-      { href: "/pricing", label: "Pricing" },
+      { href: "/pro", label: "Pro" },
       { href: "/download", label: "Download" },
       { href: "/web", label: "Web app" },
     ],

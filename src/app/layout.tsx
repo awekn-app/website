@@ -69,12 +69,7 @@ const jsonLd = [
       "Powerlifting tools",
       "Import from Hevy and Strong",
     ],
-    // the US prices (content/limits.json; the App Store shows each country its own)
-    offers: [
-      { "@type": "Offer", name: "Awekn", price: "0", priceCurrency: "USD", description: "Free to download and log." },
-      { "@type": "Offer", name: "Awekn Pro, monthly", price: limits.pro.monthly.toFixed(2), priceCurrency: "USD", description: "Awekn Pro, billed monthly." },
-      { "@type": "Offer", name: "Awekn Pro, yearly", price: limits.pro.yearly.toFixed(2), priceCurrency: "USD", description: "Awekn Pro, billed yearly." },
-    ],
+    // no offers: a price appears only on the mobile app's paywall (founder 2026-12-12)
     publisher: { "@type": "Organization", name: "Awekn", url: SITE },
   },
   {

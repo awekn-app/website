@@ -10,7 +10,7 @@ import { LOGIN, MENU_GROUPS, NAV_LINKS } from "./nav.data";
 import styles from "./Nav.module.css";
 
 /**
- * The nav (PLAN section 2 and 3.0). Desktop: the wordmark, Features, Zeno, Plans, Pricing, Log in
+ * The nav (PLAN section 2 and 3.0). Desktop: the wordmark, Features, Zeno, Plans, Pro, Log in
  * and the heat pill "Get Awekn". Mobile: the wordmark, the heat pill "Get the app" and the menu key.
  * At every width the pill shows only while no other heat key is on screen (law 2: one accent per screen): every
  * in-page StoreCTA carries data-heat, and one IntersectionObserver watches them. On a phone the pill takes over as

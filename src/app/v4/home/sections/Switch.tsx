@@ -19,7 +19,7 @@ export function Switch() {
                 <li className={s.step}>
                   <span className={s.chip}>Step 1</span>
                   <p className={s.stepText}>Download Awekn.</p>
-                  <p className={s.stepNote}>Free on iPhone, and logging stays free.</p>
+                  <p className={s.stepNote}>On iPhone, and logging has no limit.</p>
                 </li>
                 <li className={s.step}>
                   <span className={s.chip}>Step 2</span>

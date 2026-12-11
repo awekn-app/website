@@ -53,7 +53,7 @@ export function Footer() {
           </div>
           <div className={styles.legal}>
             <p>&copy; {year} Venex Labs</p>
-            <p>Free on iPhone. Android is coming.</p>
+            <p>On iPhone. Android is coming.</p>
           </div>
         </div>
       </div>

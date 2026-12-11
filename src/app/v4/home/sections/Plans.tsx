@@ -21,7 +21,7 @@ export function Plans() {
               id="plans-h"
               className={s.plansHead}
               title={`${PLAN_COUNT} plans. Every one cites its sources.`}
-              line="Push pull legs, upper lower, full body, bring up a muscle, glute focus, and plans for 45 minutes or two days a week. Apply one in a tap; on Free it uses one of your 3 splits."
+              line="Push pull legs, upper lower, full body, bring up a muscle, glute focus, and plans for 45 minutes or two days a week. Apply one in a tap; without Pro it uses one of your 3 splits."
               actions={<Button href="/plans">Browse the plans</Button>}
           />
             <Reveal kind="tray" className={s.plansMedia}>

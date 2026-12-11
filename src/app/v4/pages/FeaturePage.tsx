@@ -28,7 +28,7 @@ export default function FeaturePage({ feature }: { feature: Feature & { page: Pa
   return (
     <Shell placement={feature.href}>
       <Breadcrumbs trail={[{ name: "Features", path: "/features" }, { name: feature.hubTitle, path: feature.href }]} />
-      <PageHero title={p.h1} line={p.line} clip={p.clip} placement={feature.href} caption="Free on iPhone. Android is coming." />
+      <PageHero title={p.h1} line={p.line} clip={p.clip} placement={feature.href} caption="On iPhone. Android is coming." />
 
       {said.length ? (
         <section className={k.section}>

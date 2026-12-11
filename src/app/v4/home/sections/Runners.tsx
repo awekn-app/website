@@ -1,5 +1,5 @@
 // 3.9 Runners (the second audience, people who run with Strava), straight after Zeno: a question and its answer, the
-// reason to keep runs here (one record, and Zeno sees both), what is free and what is Pro, beside a full-size tray
+// reason to keep runs here (one record, and Zeno sees both), what is in Pro, beside a full-size tray
 // that plays a real run: the route replaying on the map (V18), then the same run's splits, pace and best efforts (V17).
 import { TwoTone } from "../../patterns/TwoTone";
 import { ScreenVideo } from "../../ui/ScreenVideo";
@@ -29,7 +29,7 @@ export function Runners() {
                 ]}
               />
               <Reveal as="p" kind="line" delay={120} className={t.lead}>
-                Record runs, walks and rides with GPS for free, in the same record as your training, so Zeno sees the
+                Record runs, walks and rides with GPS, in the same record as your training, so Zeno sees the
                 long run next to leg day. Replay any route on its map.
               </Reveal>
               <p className={`${t.caption} ${s.runnersPro}`}>

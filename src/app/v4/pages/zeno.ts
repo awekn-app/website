@@ -15,4 +15,4 @@ export const ZENO_PROMPTS = [
  */
 export const ZENO_FREE_ANSWERS = 3;
 export const ZENO_PRO_MESSAGES = 300;
-export const ZENO_PLAN_LINE = `On the free plan, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions on your own training each month. On Pro, ask anything in your own words, up to ${ZENO_PRO_MESSAGES} messages a month.`;
+export const ZENO_PLAN_LINE = `Without Pro, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions on your own training each month. On Pro, ask anything in your own words, up to ${ZENO_PRO_MESSAGES} messages a month.`;

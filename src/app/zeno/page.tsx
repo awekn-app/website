@@ -34,7 +34,7 @@ export default function ZenoPage() {
         line="Your training companion. It knows every set."
         clip="V06"
         placement="/zeno"
-        caption={`On the free plan, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions a month.`}
+        caption={`Without Pro, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions a month.`}
       />
 
       <section className={k.section}>
@@ -97,9 +97,9 @@ export default function ZenoPage() {
 
       <Faq
         items={[
-          { q: "Is Zeno free?", a: `On the free plan, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions about your own training each month. Pro lets you ask anything in your own words, up to ${ZENO_PRO_MESSAGES} messages a month.` },
+          { q: "Do I need Pro for Zeno?", a: `Without Pro, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions about your own training each month. Pro lets you ask anything in your own words, up to ${ZENO_PRO_MESSAGES} messages a month.` },
           { q: "What can Zeno change?", a: "It logs sets, past workouts and meals, builds and switches splits, sets goals and marks days. Every change has Undo, and when you only mention something, it asks before it logs it." },
-          { q: "Can I use Zeno today?", a: "Yes. Zeno is in the Awekn app now for everyone 18 and over, on the free plan and on Pro." },
+          { q: "Can I use Zeno today?", a: "Yes. Zeno is in the Awekn app now for everyone 18 and over, with or without Pro." },
           { q: "Can I see what Zeno remembers?", a: "Yes. Your injuries, goals and preferences are kept in Zeno memory in Settings, where you can read and edit them." },
           { q: "Does Zeno know my plan?", a: "Yes. It reads the plan you applied, along with your sets, food, weight, steps and supplements." },
           { q: "Is Zeno a doctor?", a: "No. With pain it asks questions first and adjusts your training carefully, and it tells you when something needs a professional." },

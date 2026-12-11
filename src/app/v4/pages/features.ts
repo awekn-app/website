@@ -81,8 +81,8 @@ export const FEATURES: Feature[] = [
         { q: "Does it work without signal?", a: "Yes. Every set is saved on your phone first and syncs when you are back online." },
         { q: "Does the rest timer ring when my phone is locked?", a: "Yes. It rings on time with the screen off, and the set and the rest show on your lock screen." },
         { q: "How are records worked out?", a: "Each set's estimated max is read from the RPE chart at the reps you did plus the reps you had left. Beat your best and the record mark lands on that set." },
-        { q: "Can I add my own exercises?", a: `Yes. The free plan includes ${limits.freeCaps.customExercises} custom exercises, each mapped to the muscles it trains. Pro raises the limit.` },
-        { q: "Is logging free?", a: "Yes. Logging has no limit on sets or workouts on the free plan." },
+        { q: "Can I add my own exercises?", a: `Yes. Without Pro you get ${limits.freeCaps.customExercises} custom exercises, each mapped to the muscles it trains. Pro raises the limit.` },
+        { q: "Do I need Pro to log?", a: "No. Logging has no limit on sets or workouts, with or without Pro." },
       ],
     },
   },
@@ -126,8 +126,8 @@ export const FEATURES: Feature[] = [
       ask: { lead: "Ask Zeno what it noticed about your last 4 weeks.", grey: "" },
       faq: [
         { q: "What is an estimated max?", a: "The most you could lift for one rep, worked out from a set you did. Awekn reads it from the RPE chart at your reps plus the reps you had left." },
-        { q: "How far back can I see?", a: `The free plan shows your last ${W} days. Pro shows your full history. Nothing older is deleted; it is hidden until you return to Pro.` },
-        { q: "Can I export my data?", a: "Yes. On the free plan, your whole account as a file every 30 days. Pro exports any time, as a PDF report, CSV or the full file." },
+        { q: "How far back can I see?", a: `Without Pro you see your last ${W} days. Pro shows your full history. Nothing older is deleted; it is hidden until you return to Pro.` },
+        { q: "Can I export my data?", a: "Yes. Without Pro, your whole account as a file every 30 days. Pro exports any time, as a PDF report, CSV or the full file." },
         { q: "Do rest days break my streak?", a: "No. Rest days in your split count as kept." },
       ],
     },
@@ -138,14 +138,14 @@ export const FEATURES: Feature[] = [
     word: "Runs",
     tile: "Your runs, next to your lifts.",
     hubTitle: "Runs",
-    hubLine: "Free GPS recording for runs, walks and rides, next to your lifts, so Zeno sees both. Pro adds splits, grade-adjusted pace and route planning.",
+    hubLine: "GPS recording for runs, walks and rides, next to your lifts, so Zeno sees both. Pro adds splits, grade-adjusted pace and route planning.",
     hubClip: "V18",
     page: {
       metaTitle: "Running tracker for lifters",
       description:
-        "Free GPS recording for runs, walks and rides next to your lifts, with route replay and GPX export. Pro adds grade-adjusted pace and route planning.",
+        "GPS recording for runs, walks and rides next to your lifts, with route replay and GPX export. Pro adds grade-adjusted pace and route planning.",
       h1: "Your runs, next to your lifts.",
-      line: "Record runs, walks and rides with GPS for free, in the same record as your training, and replay any route. Pro adds splits, grade-adjusted pace and route planning.",
+      line: "Record runs, walks and rides with GPS, in the same record as your training, and replay any route. Pro adds splits, grade-adjusted pace and route planning.",
       clip: "V18",
       rowsTitle: "Every run, on the record.",
       rows: [
@@ -162,7 +162,7 @@ export const FEATURES: Feature[] = [
       faq: [
         { q: "Does it record with GPS?", a: "Yes. Runs, walks and rides are recorded with GPS, with splits, pace and elevation." },
         { q: "Can I export a run?", a: "Yes. Export any recorded route as a GPX file and open it anywhere." },
-        { q: "Which run tools are on Pro?", a: "Recording is free. Grade-adjusted pace, the full splits analysis and route planning are on Pro." },
+        { q: "Which run tools are on Pro?", a: "Recording is for everyone. Grade-adjusted pace, the full splits analysis and route planning are on Pro." },
         { q: "Does it work with Apple Health?", a: "Yes. Awekn reads your steps and walking and running distance from Apple Health." },
         { q: "Can I bring my runs from Strava?", a: "Not yet. There is no Strava import today. Runs you record in Awekn export as GPX, which Strava and most running apps open." },
       ],
@@ -208,7 +208,7 @@ export const FEATURES: Feature[] = [
       faq: [
         { q: "How many foods are there?", a: "15,052. The 1,912 brand products are entered from their printed labels; the rest come from national nutrient databases, such as the USDA's." },
         { q: "Does food search need signal?", a: "No. The food database is on your phone, so search works offline." },
-        { q: "Can I plan meals?", a: `Yes. Save meals you eat often and build a meal plan. The free plan includes ${limits.freeCaps.mealPlans} meal plan; Pro raises the limit.` },
+        { q: "Can I plan meals?", a: `Yes. Save meals you eat often and build a meal plan. Without Pro you get ${limits.freeCaps.mealPlans} meal plan; Pro raises the limit.` },
         { q: "Does it work out my maintenance calories?", a: "Pro reads your logged food against your weight trend to show the maintenance your body actually runs on." },
       ],
     },
@@ -263,7 +263,7 @@ export const FEATURES: Feature[] = [
       faq: [
         { q: "Are my progress photos private?", a: "Yes. They are stored privately and shown only to you." },
         { q: "What can I measure?", a: "Bodyweight, body fat and tape measurements, each with its own history." },
-        { q: "Is logging my weight free?", a: "Yes. Logging is free. Pro adds deeper analysis like proportions and the body fat trend." },
+        { q: "Do I need Pro to log my weight?", a: "No. Logging is for everyone. Pro adds deeper analysis like proportions and the body fat trend." },
       ],
     },
   },
@@ -296,7 +296,7 @@ export const FEATURES: Feature[] = [
       faq: [
         { q: "Is there a powerlifting mode?", a: "Yes. Choose powerlifting and Awekn sets up around your maxes, programs and meets." },
         { q: "Does it score DOTS and Wilks?", a: "Yes. Your total is scored with both." },
-        { q: "Which powerlifting tools are on Pro?", a: "Logging, maxes and adding meets are free. The attempt board, meet day, readiness history and the deeper insights are on Pro." },
+        { q: "Which powerlifting tools are on Pro?", a: "Logging, maxes and adding meets are for everyone. The attempt board, meet day, readiness history and the deeper insights are on Pro." },
       ],
     },
   },
@@ -320,7 +320,7 @@ export const FEATURES: Feature[] = [
       ],
       ask: { lead: "Ask Zeno how your volume compares with your last block.", grey: "" },
       faq: [
-        { q: "Is the community free?", a: "Yes. Posting, following, groups and messages are free. Copying someone else's split is on Pro." },
+        { q: "Do I need Pro for the community?", a: "No. Posting, following, groups and messages are for everyone. Copying someone else's split is on Pro." },
         { q: "Can I keep my account private?", a: "Yes. Make your account private, choose who can message you, and block or mute anyone." },
         { q: "Is anything posted automatically?", a: "No. Nothing is shared unless you share it." },
       ],

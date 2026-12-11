@@ -1,5 +1,5 @@
 // 3.3 + 3.5 Zeno, in one section: the claim beside the sequenced clips, then what people ask it and, plainly,
-// what the free plan gets.
+// what you get without Pro.
 import { PromptGrid } from "../../patterns/PromptGrid";
 import { Head } from "./Head";
 import { ZenoSequence } from "./ZenoSequence";

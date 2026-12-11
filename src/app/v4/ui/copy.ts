@@ -12,4 +12,4 @@ export const COMPANION = "Smart enough to cite its sources.";
 export const WHAT_IT_DOES = "Log every set in a tap, ask Zeno why the bar moved, and keep your food and runs in the same app.";
 export const META_DESCRIPTION =
   "Smart enough to cite its sources. Log every set in a tap, ask Zeno about your training, run research-backed plans and track food, runs and steps.";
-export const STORE_CAPTION = "Free on iPhone. Android is coming.";
+export const STORE_CAPTION = "On iPhone. Android is coming.";

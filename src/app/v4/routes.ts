@@ -12,7 +12,7 @@ export const MAIN: SiteRoute[] = [
   { path: "/zeno", priority: 0.9, changeFrequency: "monthly" },
   { path: "/features", priority: 0.8, changeFrequency: "monthly" },
   { path: "/plans", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/pro", priority: 0.8, changeFrequency: "monthly" },
   { path: "/science", priority: 0.6, changeFrequency: "monthly" },
   { path: "/web", priority: 0.5, changeFrequency: "monthly" },
   { path: "/download", priority: 0.6, changeFrequency: "monthly" },

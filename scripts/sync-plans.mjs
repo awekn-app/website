@@ -5,7 +5,7 @@
  * Reads the app repo (default ~/awekn, or AWEKN_REPO) and writes:
  *   src/content/plans.json       the 28 built-in plans (lib/plans/catalog.data.ts), exactly as the app ships them
  *   src/content/references.json  the numbered sources for /science: 3 method notes, then every plan reference by use
- *   src/content/limits.json      the free caps and window (lib/freemiumLimits.ts) and the Pro prices
+ *   src/content/limits.json      the free caps and window (lib/freemiumLimits.ts); never a price
  *
  * The website never imports the app repo at build: run this by hand after the app's catalog or caps change, and
  * commit the JSON. `node scripts/sync-plans.mjs --check` exits 1 when the committed JSON is out of date.
@@ -129,10 +129,7 @@ const limits = {
     customExercises: num(/customExercises: (\d+)/),
     mealPlans: num(/mealPlans: (\d+)/),
   },
-  // App Store Connect, Awekn Pro (monthly raised to US$9.99 from 2026-12-13; yearly US$39.99 since 2026-10-05). The app
-  // reads prices from the store at run time, so the US price points live here; re-check in App Store Connect before a
-  // price change ships.
-  pro: { currency: "USD", monthly: 9.99, yearly: 39.99, trial: false, lifetime: false },
+  // no prices: a price appears only on the mobile app's paywall, read from the store (founder 2026-12-12)
 };
 for (const [k, v] of Object.entries({ ...limits.freeCaps, freeWindowDays: limits.freeWindowDays })) {
   if (!Number.isFinite(v)) throw new Error(`could not read ${k} from lib/freemiumLimits.ts`);

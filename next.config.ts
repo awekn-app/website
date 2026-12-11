@@ -80,6 +80,8 @@ const nextConfig: NextConfig = {
       // only the bare /app (kept narrow since 2026-10-01, when a /app/:path* redirect blanked the site's own
       // screenshots under /app; those old stills are gone since 2026-12-10, the v4 media live under /v4)
       { source: "/app", destination: app, permanent: false },
+      // the old pricing page (founder 2026-12-12: no price on the site; Pro is got in the app)
+      { source: "/pricing", destination: "/pro", permanent: true },
     ];
   },
 };

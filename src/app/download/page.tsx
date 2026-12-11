@@ -11,7 +11,7 @@ import s from "../v4/pages/Download.module.css";
 
 export const metadata = pageMeta({
   title: "Download",
-  description: "Get Awekn, the World's Smartest Gym and Fitness App. Smart enough to cite its sources. Free on iPhone. Android is coming.",
+  description: "Get Awekn, the World's Smartest Gym and Fitness App. Smart enough to cite its sources. On iPhone. Android is coming.",
   path: "/download",
 });
 
@@ -42,7 +42,7 @@ export default function DownloadPage() {
             <p className={k.caption}>Scan with your iPhone camera.</p>
           </div>
           <div className={s.others}>
-            <p className={k.body}>Free on iPhone. Android is coming.</p>
+            <p className={k.body}>On iPhone. Android is coming.</p>
             <p className={k.caption}>Planning on a big screen? <a href={WEB_APP} className={k.link}>Open the web app</a></p>
           </div>
         </div>

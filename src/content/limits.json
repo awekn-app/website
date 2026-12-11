@@ -4,12 +4,5 @@
   "splits": 3,
   "customExercises": 7,
   "mealPlans": 1
- },
- "pro": {
-  "currency": "USD",
-  "monthly": 9.99,
-  "yearly": 39.99,
-  "trial": false,
-  "lifetime": false
  }
 }

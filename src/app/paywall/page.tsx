@@ -39,7 +39,7 @@ export default async function PaywallDoor({ searchParams }: P) {
         <DeskQr text={paywallUrl(p)} line="Scan with your phone to continue in Awekn" />
       </div>
       <p className={`${t.caption} ${s.note}`}>
-        Everything you log is free, forever. Pro opens the deeper tools. <a href="/pricing">See what Pro adds</a>
+        Everything you log stays yours. Pro opens the deeper tools. <a href="/pro">See what Pro adds</a>
       </p>
     </Door>
   );

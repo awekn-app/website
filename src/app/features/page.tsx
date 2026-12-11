@@ -30,7 +30,7 @@ export default function FeaturesHub() {
         title="Everything in Awekn."
         line="One app for the gym, the kitchen and the road, in the order lifters use it."
         placement="/features"
-        caption="Free on iPhone. Android is coming."
+        caption="On iPhone. Android is coming."
       />
 
       <section className={k.section} aria-label="The core">

@@ -33,7 +33,7 @@ export function ScienceLine({ children, aside }: { children: ReactNode; aside?: 
 }
 
 /** More in Awekn: the next four features in priority order after this one, each with its own real screen. */
-export function MoreInAwekn({ after }: { after: FeatureSlug | "zeno" | "plans" | "pricing" | "web" }) {
+export function MoreInAwekn({ after }: { after: FeatureSlug | "zeno" | "plans" | "pro" | "web" }) {
   const order = FEATURES.map((f) => f.slug);
   const start = Math.max(0, order.indexOf(after as FeatureSlug) + 1);
   const next = [...FEATURES.slice(start), ...FEATURES.slice(0, start)].filter((f) => f.slug !== after).slice(0, 4);

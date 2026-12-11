@@ -10,7 +10,7 @@ import s from "../v4/pages/Plans.module.css";
 
 export const metadata = pageMeta({
   title: "Workout plans that cite their sources",
-  description: `${PLAN_COUNT} free built-in workout plans: push pull legs, upper lower, full body, bring up a muscle, glute focus and busy weeks. Each lists its research.`,
+  description: `${PLAN_COUNT} built-in workout plans: push pull legs, upper lower, full body, bring up a muscle, glute focus and busy weeks. Each lists its research.`,
   path: "/plans",
 });
 
@@ -31,7 +31,7 @@ export default function PlansPage() {
         line="Push pull legs, upper lower, full body, bring up a muscle, glute focus, and plans for 45 minutes or two days a week. Apply one in a tap."
         clip="V14"
         placement="/plans"
-        caption="Free in the app, for everyone."
+        caption="In the app, for everyone."
       />
 
       <section className={k.section} aria-label="The plans">

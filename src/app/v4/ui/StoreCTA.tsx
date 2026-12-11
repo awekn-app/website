@@ -9,7 +9,7 @@ import { MarkGlyph } from "./Glyphs";
  * THE heat key (PLAN 5.4, law 2): "Get Awekn" to the App Store, the only orange on the site.
  * Every in-page key carries `data-heat`, which the nav watches so its own pill hides while another
  * heat key is on screen (one heat per viewport). Each click is counted with its placement
- * (nav, hero, pricing-teaser, closing, page:<route>).
+ * (nav, hero, pro-teaser, closing, page:<route>).
  */
 export function StoreCTA({
   placement,
