@@ -27,7 +27,8 @@ function Tick() {
 /** Free and Pro side by side, with the Monthly / Yearly toggle (4.5). Prices swap instantly: no rolling digits. */
 export default function PricingCards({ monthly, yearly, free, pro }: Props) {
   const [period, setPeriod] = useState<"monthly" | "yearly">("yearly");
-  const save = Math.round((1 - yearly / (monthly * 12)) * 100);
+  // floored, like the app's paywall, so the saving is never rounded up (US$9.99 / US$39.99: 66%)
+  const save = Math.floor((1 - yearly / (monthly * 12)) * 100 + 1e-9);
   return (
     <>
       <div className={s.toggle} data-period={period} role="group" aria-label="Billing period">

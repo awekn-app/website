@@ -129,9 +129,10 @@ const limits = {
     customExercises: num(/customExercises: (\d+)/),
     mealPlans: num(/mealPlans: (\d+)/),
   },
-  // App Store Connect, Awekn Pro (applied 2026-10-05). The app reads prices from the store at run time, so the
-  // US price points live here; re-check in App Store Connect before a price change ships.
-  pro: { currency: "USD", monthly: 7.99, yearly: 39.99, trial: false, lifetime: false },
+  // App Store Connect, Awekn Pro (monthly raised to US$9.99 from 2026-12-13; yearly US$39.99 since 2026-10-05). The app
+  // reads prices from the store at run time, so the US price points live here; re-check in App Store Connect before a
+  // price change ships.
+  pro: { currency: "USD", monthly: 9.99, yearly: 39.99, trial: false, lifetime: false },
 };
 for (const [k, v] of Object.entries({ ...limits.freeCaps, freeWindowDays: limits.freeWindowDays })) {
   if (!Number.isFinite(v)) throw new Error(`could not read ${k} from lib/freemiumLimits.ts`);
