@@ -1,10 +1,10 @@
 "use client";
 
-// awekn.com/unsubscribe. The footer link of Awekn's update and come-back mail lands here and nothing happens until
+// awekn.com/unsubscribe. The footer link of Awekn's founder notes lands here and nothing happens until
 // the button is pressed: link scanners (Outlook Safe Links, corporate gateways) open every link in a mail, so opening
 // this page must never unsubscribe. The button POSTs e and t to the email-unsubscribe function exactly as the RFC 8058
 // one-click does (lib/unsubscribeLink); the function answers awekn.com's origin, so the page reads the result.
-// Receipts and notices about a purchase still arrive either way.
+// Account emails (a reset code the person asked for) still arrive either way.
 
 import { useEffect, useState } from "react";
 import { Button } from "../v4/ui/Button";
@@ -74,7 +74,7 @@ export function Unsubscribe() {
       <>
         <DoorHead kicker="Email" title="You are unsubscribed." done />
         <p className={`${t.lead} ${s.line}`}>
-          No more updates or come-back notes to <b>{link?.email}</b>. Receipts and notices about a purchase you made still arrive.
+          No more founder notes to <b>{link?.email}</b>. Account emails, like a password reset code, still arrive when you ask for one.
         </p>
         <p className={`${t.caption} ${s.note}`}>Changed your mind? Reply to any Awekn email.</p>
       </>
@@ -85,7 +85,7 @@ export function Unsubscribe() {
     <>
       <DoorHead kicker="Email" title="Stop these emails?" />
       <p className={`${t.lead} ${s.line}`}>
-        Awekn will stop sending updates and come-back notes to <b>{link?.email}</b>. Receipts and notices about a purchase you made still arrive.
+        Awekn will stop sending founder notes to <b>{link?.email}</b>. Account emails, like a password reset code, still arrive when you ask for one.
       </p>
       {error ? <p role="alert" className={`${t.body} ${s.error}`}>{error}</p> : null}
       <div className={s.actions}>
