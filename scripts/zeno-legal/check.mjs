@@ -288,7 +288,7 @@ const pages = {
       // the founder's alert channel, each as the app builds it (awekn wip/gap-legal)
       "It is free for every account, once every 30 days (with Awekn Pro, at any time), and covers everything you have logged, however old.",
       "You can turn product analytics off at any time in Settings, Privacy",
-      "We answer only if you turned on “Share my usage if I ask for a refund” in Settings, Privacy (off unless you turn it on)",
+      "We answer only if you turned on “Share my Pro usage with the store” in Settings, Privacy (off unless you turn it on)",
       // the "asks you first" import wording is published only while the page's IMPORT_AI_CHOICE_LIVE flag is true (the
       // flag's other branch is the AMEND wording above); read from the source so a dead branch never passes this line
       ...(IMPORT_AI_CHOICE_LIVE ? ["Matching exercise names with AI is optional and the app asks you first."] : []),

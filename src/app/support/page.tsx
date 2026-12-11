@@ -30,7 +30,6 @@ export default function Support() {
           <ul>
             <li><strong>Cancel or change a plan</strong>: on iPhone, the Settings app, your name, Subscriptions, Awekn. Apple handles billing, so a plan is changed there.</li>
             <li><strong>Pro not showing after you paid</strong>: in Awekn, Settings, Restore purchases.</li>
-            <li><strong>A refund</strong>: Apple decides refunds at reportaproblem.apple.com.</li>
           </ul>
 
           <h2>My data</h2>
