@@ -282,8 +282,9 @@ const pages = {
       // Zeno ships in the store builds (awekn docs/zeno/build/DECISIONS.md 2026-11-21 "Zeno ships in the store builds",
       // lib/zeno/ui/visibility.ts RELEASE_BUILD), so the Variant A "Not yet offered" paragraph is gone (absent below).
       // the maps processors (Apple Maps, Google Maps) joined the provider table on 2026-12-10; imported weigh-ins and body
-      // fat (synced, read by Zeno) were added on 2026-12-11 (ready audit P1-4)
-      "Last updated: December 11, 2026",
+      // fat (synced, read by Zeno) were added on 2026-12-11 (ready audit P1-4); the Telegram row names the public display
+      // name, free or Pro, the sign-up method and the country on 2026-12-14 (awekn 20261214090000, the founder's order)
+      "Last updated: December 14, 2026",
       // gap-legal P1: the free JSON export, the analytics switch, the refund-usage switch, the import's AI choice and
       // the founder's alert channel, each as the app builds it (awekn wip/gap-legal)
       "It is free for every account, once every 30 days (with Awekn Pro, at any time), and covers everything you have logged, however old.",
@@ -293,6 +294,7 @@ const pages = {
       // flag's other branch is the AMEND wording above); read from the source so a dead branch never passes this line
       ...(IMPORT_AI_CHOICE_LIVE ? ["Matching exercise names with AI is optional and the app asks you first."] : []),
       "Telegram (internal operational alerts to the founder)",
+      "your @username and the display name on your public profile, and for a new account whether it is free or Pro",
       "Transfer Impact Assessments for the remainder (Supabase, RevenueCat), and on Standard Contractual Clauses with the UK and Swiss addenda for Anthropic (Section 6).",
       "our AI provider, Anthropic, stores data in the United States and may process it in other countries (Section 6)",
       // Health Connect reads steps and distance only: awekn cee481b80 dropped active calories and is on origin
