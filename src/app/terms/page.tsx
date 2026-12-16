@@ -15,7 +15,7 @@ export default function TermsOfService() {
       <div className="legal-container">
         <a href="/" className="legal-back">&larr; Back to home</a>
         <h1 className="legal-title">Terms of Service</h1>
-        <p className="legal-updated">Last updated: December 6, 2026</p>
+        <p className="legal-updated">Last updated: December 17, 2026</p>
 
         <div className="legal-content">
           <p>
@@ -27,7 +27,7 @@ export default function TermsOfService() {
 
           <h2>2. Your Account</h2>
           <p>You need an account to use Awekn. You are responsible for the accuracy of the information you provide, for keeping your password and sign-in credentials confidential, and for any activity under your account. Notify us at <a href="mailto:support@awekn.com">support@awekn.com</a> if you suspect unauthorized use.</p>
-          <p><strong>Setup.</strong> After you create your account, a short setup asks for your name and a username, which are required, and for your date of birth, body stats, training preferences, units and how you heard about Awekn, and then shows a short tour and the subscription screen, where you choose Free or Awekn Pro. You reach the rest of the app once setup is finished. Your progress through setup is saved to your account, so you continue from the same step on any device. Body stats are asked only after you give the health-data consent described in our <a href="/privacy">Privacy Policy</a>, and you can leave them empty. You agree that the information you give is accurate, in particular your date of birth, which we use to apply the age limits in Section 1.</p>
+          <p><strong>Setup.</strong> After you create your account, a short setup asks for a username, which is required, for your name unless you signed in with Apple, and for your date of birth, body stats, training preferences, units and how you heard about Awekn, and then shows a short tour and the subscription screen, where you choose Free or Awekn Pro. You reach the rest of the app once setup is finished. Your progress through setup is saved to your account, so you continue from the same step on any device. Body stats are asked only after you give the health-data consent described in our <a href="/privacy">Privacy Policy</a>, and you can leave them empty. You agree that the information you give is accurate, in particular your date of birth, which we use to apply the age limits in Section 1.</p>
           <p><strong>Username policy.</strong> Your chosen username is unique across Awekn. When you delete your account, we retain a reserved record of the lowercased username so another user cannot claim it and impersonate you. If you later return and would like your old username back, email us and we will release it where possible.</p>
 
           <h2>3. Your Content, Your Data</h2>
