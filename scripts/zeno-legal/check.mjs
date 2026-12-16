@@ -378,7 +378,7 @@ const pages = {
     // CMP 3.2 A: kept only if the founder confirms it.
     unsettled: ["you keep your current limits until your next renewal"],
     contains: [
-      "Last updated: December 6, 2026",
+      "Last updated: December 17, 2026",
       // gap-legal P1 (Apple 3.1.2): Pro unlocks what the purchase screen lists; logging and the community stay free
       "It unlocks the Pro features listed on the purchase screen at the time you buy.",
       "Regimen is only available to users aged 18 or over",
