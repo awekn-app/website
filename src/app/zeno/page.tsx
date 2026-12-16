@@ -14,7 +14,7 @@ import s from "../v4/pages/Zeno.module.css";
 export const metadata = pageMeta({
   title: "Zeno, your training companion",
   description:
-    "Zeno reads every set, meal and weigh-in before it answers. It logs, builds splits and sets goals with Undo, and asks about pain before it touches your plan.",
+    "Zeno reads every set, meal and weigh-in before it answers. It logs, adjusts your split and sets goals with Undo, and asks about pain before it touches your plan.",
   path: "/zeno",
 });
 
@@ -98,7 +98,7 @@ export default function ZenoPage() {
       <Faq
         items={[
           { q: "Do I need Pro for Zeno?", a: `Without Pro, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions about your own training each month. Pro lets you ask anything in your own words, up to ${ZENO_PRO_MESSAGES} messages a month.` },
-          { q: "What can Zeno change?", a: "It logs sets, past workouts and meals, builds and switches splits, sets goals and marks days. Every change has Undo, and when you only mention something, it asks before it logs it." },
+          { q: "What can Zeno change?", a: "It logs sets, past workouts and meals, adjusts and switches splits, sets goals and marks days. Every change has Undo, and when you only mention something, it asks before it logs it." },
           { q: "Can I use Zeno today?", a: "Yes. Zeno is in the Awekn app now for everyone 18 and over, with or without Pro." },
           { q: "Can I see what Zeno remembers?", a: "Yes. Your injuries, goals and preferences are kept in Zeno memory in Settings, where you can read and edit them." },
           { q: "Does Zeno know my plan?", a: "Yes. It reads the plan you applied, along with your sets, food, weight, steps and supplements." },

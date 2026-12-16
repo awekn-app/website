@@ -33,7 +33,7 @@ export function Runners() {
                 long run next to leg day. Replay any route on its map.
               </Reveal>
               <p className={`${t.caption} ${s.runnersPro}`}>
-                Pro adds splits, grade-adjusted pace and route planning. Export any run as GPX.
+                Pro adds splits and grade-adjusted pace. Export any run as GPX.
               </p>
               <div className={s.actions}>
                 <Button href="/features/runs">See runs</Button>

@@ -12,7 +12,7 @@ const { freeCaps: caps, freeWindowDays: W } = limits;
 
 export const metadata = pageMeta({
   title: "Awekn Pro",
-  description: "Get Pro in the app: your full history, deeper analytics, route planning, powerlifting tools and Zeno in your own words.",
+  description: "Get Pro in the app: your full history, deeper analytics, powerlifting tools and Zeno in your own words.",
   path: "/pro",
 });
 
@@ -61,7 +61,6 @@ const GROUPS: Array<{ name: string; rows: Array<[string, Cell, Cell]> }> = [
     rows: [
       ["GPS recording", true, true],
       ["Splits analysis and grade-adjusted pace", false, true],
-      ["Route planning", false, true],
       ["Six-month and year charts", false, true],
     ],
   },
@@ -122,7 +121,7 @@ export default function ProPage() {
         <div className={k.frame}>
           <div className={k.content}>
             <h1 className={`${s.h1} ${k.heroIn}`}>Get Pro in the app.</h1>
-            <p className={`${k.lead} ${s.line} ${k.heroIn2}`}>Pro adds your full history, deeper analytics, route planning, powerlifting tools and more Zeno.</p>
+            <p className={`${k.lead} ${s.line} ${k.heroIn2}`}>Pro adds your full history, deeper analytics, powerlifting tools and more Zeno.</p>
             <div className={k.heroIn3}>
               <StoreCTA placement="page:/pro" />
             </div>

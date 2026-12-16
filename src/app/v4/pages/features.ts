@@ -138,14 +138,14 @@ export const FEATURES: Feature[] = [
     word: "Runs",
     tile: "Your runs, next to your lifts.",
     hubTitle: "Runs",
-    hubLine: "GPS recording for runs, walks and rides, next to your lifts, so Zeno sees both. Pro adds splits, grade-adjusted pace and route planning.",
+    hubLine: "GPS recording for runs, walks and rides, next to your lifts, so Zeno sees both. Pro adds splits and grade-adjusted pace.",
     hubClip: "V18",
     page: {
       metaTitle: "Running tracker for lifters",
       description:
-        "GPS recording for runs, walks and rides next to your lifts, with route replay and GPX export. Pro adds grade-adjusted pace and route planning.",
+        "GPS recording for runs, walks and rides next to your lifts, with route replay and GPX export. Pro adds splits and grade-adjusted pace.",
       h1: "Your runs, next to your lifts.",
-      line: "Record runs, walks and rides with GPS, in the same record as your training, and replay any route. Pro adds splits, grade-adjusted pace and route planning.",
+      line: "Record runs, walks and rides with GPS, in the same record as your training, and replay any route. Pro adds splits and grade-adjusted pace.",
       clip: "V18",
       rowsTitle: "Every run, on the record.",
       rows: [
@@ -162,7 +162,7 @@ export const FEATURES: Feature[] = [
       faq: [
         { q: "Does it record with GPS?", a: "Yes. Runs, walks and rides are recorded with GPS, with splits, pace and elevation." },
         { q: "Can I export a run?", a: "Yes. Export any recorded route as a GPX file and open it anywhere." },
-        { q: "Which run tools are on Pro?", a: "Recording is for everyone. Grade-adjusted pace, the full splits analysis and route planning are on Pro." },
+        { q: "Which run tools are on Pro?", a: "Recording is for everyone. Grade-adjusted pace and the full splits analysis are on Pro." },
         { q: "Does it work with Apple Health?", a: "Yes. Awekn reads your steps and walking and running distance from Apple Health." },
         { q: "Can I bring my runs from Strava?", a: "Not yet. There is no Strava import today. Runs you record in Awekn export as GPX, which Strava and most running apps open." },
       ],

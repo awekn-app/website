@@ -13,7 +13,7 @@ export function PricingTeaser() {
             id="pro-h"
             align="center"
             title="Get Pro in the app."
-            line="Pro adds your full history, deeper analytics, route planning, powerlifting tools and more Zeno."
+            line="Pro adds your full history, deeper analytics, powerlifting tools and more Zeno."
             actions={
               <>
                 <StoreCTA placement="pro-teaser" />
