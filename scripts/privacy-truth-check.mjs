@@ -25,7 +25,7 @@ must("cardio sessions carry their route", page.includes("cardio sessions (with t
 must("a Device identifier paragraph", page.includes("<strong>Device identifier.</strong>"));
 must("sent whether or not notifications are allowed", page.includes("whether or not you allow notifications"));
 // finding 5: Health Connect is steps and distance; the totals sync, not on-device only
-must("Health Connect reads steps and distance only", page.includes("Awekn reads your steps and distance from Google Health Connect"));
+must("Health Connect names its exact types", page.includes("Awekn uses Google Health Connect for exactly these data types. <em>Read:</em> your steps and distance,") && page.includes("your weight and body fat percentage, to add"));
 must("no current read of active calories", !page.includes("reads your steps, distance, and active calories burned"));
 must("no on-device-only claim", !/processed on-device only|is processed on your device|The data is processed on your device/.test(page));
 must("Apple Health totals sync", /[Rr]eads from Apple Health happen on your device; the daily step and distance totals the app logs from them sync to our servers like your other logs/.test(page));
@@ -51,6 +51,14 @@ must("the Telegram row says health-consent alerts carry no id", page.includes("A
 must("no stale 'Export Data' row name", !page.includes("Settings &gt; Account &gt; Export Data"));
 // defect 5: Zeno's free taste is described
 must("3A describes the free taste", page.includes("without a subscription you get a free taste, a few of Zeno's suggested questions answered each month"));
+
+// b167-applewords (2026-12-17): the app's code against the page
+must("the sleep average is said where Health data is", page.includes("your average sleep over the last 7 nights is part of the summary that goes through our servers to our AI provider") && !page.includes("Sleep stays on your phone."));
+must("the first name is said to be sent", page.includes("We send your first name, taken from the name on your profile") && !page.includes("We never send your name"));
+must("Zeno chats have no schedule and no choice of months", page.includes("we do not delete them on a schedule") && !/12 months and then deleted|for 3 months if you choose|choose how long chats/.test(page));
+must("the store's age range stays on the phone", page.includes("<strong>Age range from your store.</strong>") && page.includes("is not sent to our servers"));
+must("workout figures left analytics in 1.0.15", page.includes("A finished workout is counted without its duration, sets or volume"));
+must("an Apple account is not asked for a name", page.includes("If you signed in with Apple we do not ask for your name"));
 
 // house rule: no em or en dash characters in the new words
 must("no em or en dash character", !/[–—]/.test(page));

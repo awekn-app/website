@@ -167,16 +167,59 @@ const AMEND = {
       // 3.1 M, gap-legal P1 (Apple 5.1.2(i), lens 6 item 2): the import's AI step is an explicit choice, the provider is
       // named as a US company, and Strong is covered. Owed back to COMPLIANCE_PACK.md section 3.1 M, then re-vendor.
       pack: "Importing from Hevy. If you import your Hevy history and Awekn cannot read some exercise names or dates in your file, we send those exercise names, how each was logged (sets, weights and reps), and a few of the dates it could not read to our AI provider, Anthropic, once, to match them to Awekn's exercises.",
-      // The P1 review's defect 3: the choice is only in the build that ships lane P5's switch, so the live page carries
-      // today's wording (IMPORT_AI_CHOICE_LIVE false in src/app/privacy/page.tsx); when the flag turns true, this entry's
-      // page words become the "asks you first" paragraph of the flag's other branch.
-      page: "Importing from Hevy or Strong. Your export file is read on your phone. If Awekn cannot read some exercise names or dates in your file, we send those exercise names, how each was logged (sets, weights and reps), and a few of the dates it could not read to our AI provider, Anthropic (a US company), once, to match them to Awekn's exercises. Anthropic does not train its models on what we send.",
+      // 2026-12-17: IMPORT_AI_CHOICE_LIVE is true (src/app/privacy/page.tsx), so the "asks you first" branch is the page's.
+      page: "Importing from Hevy or Strong. Your export file is read on your phone. Matching exercise names with AI is optional and the app asks you first. Only if you choose it, and Awekn cannot read some exercise names or dates in your file, we send those exercise names, how each was logged (sets, weights and reps), and a few of the dates it could not read to our AI provider, Anthropic (a US company), once, to match them to Awekn's exercises. If you say no, Awekn matches what it can by its own rules on your phone and asks you about the rest. Anthropic does not train its models on what we send.",
     },
     {
       // 3.1 A1, gap-legal P1 review defect 5: Zeno has a free taste (the app's taste plan, lib/zeno/ui/limits.ts), so
       // "only for Awekn Pro members" misdescribed the free tier. Owed back to COMPLIANCE_PACK.md section 3.1, then re-vendor.
       pack: "it is only for Awekn Pro members aged 18 or over.",
       page: "it is only for people aged 18 or over: with Awekn Pro you can message it within a monthly allowance, and without a subscription you get a free taste, a few of Zeno's suggested questions answered each month.",
+    },
+    {
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. 3.1 B: facts are also saved from what is said, not only on request (awekn supabase/functions/zeno/prompt/system.ts <app_facts>).
+      pack: "the facts you ask Zeno to remember, and a record",
+      page: "the facts about you that Zeno remembers, and a record",
+    },
+    {
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. 3.1 A1: sleep (lib/zeno/brief/sections/recovery.ts), photo dates (body.ts) and the first name (person.ts firstNameLine) are in the brief.
+      pack: "(for example your training, food, weight and body measurements, recovery, steps, supplements and goals, your age in years, sex and height)",
+      page: "(for example your training, food, weight and body measurements, recovery, sleep, steps, supplements and goals, the dates of your progress photos, your first name, age in years, sex and height)",
+    },
+    {
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. lift notes (lib/zeno/tools/read/exercise.ts); the summary jobs (supabase/functions/zeno/jobs.ts).
+      pack: "(for example the sets of one exercise or the food of one day); and the facts you asked Zeno to remember.",
+      page: "(for example the sets of one exercise and your notes on it, or the food of one day); and the facts about you that Zeno remembers. Anthropic also writes the short summaries of your conversations that Zeno uses later.",
+    },
+    {
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. sleep, as the app's own health page says it (app/legal/health-data-usage.tsx).
+      pack: "Daily steps that Awekn logs from Apple Health or Health Connect are part of that summary,",
+      page: "If you allowed sleep in Apple Health, your average over the last 7 nights is part of that summary, never the single nights. Daily steps that Awekn logs from Apple Health or Health Connect are part of it too,",
+    },
+    {
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. the first name is sent (lib/zeno/brief/firstName.ts).
+      pack: "We never send your name, email address,",
+      page: "We send your first name, taken from the name on your profile, so that Zeno can use it. We never send your full name, email address,",
+    },
+    {
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. facts are saved from what is said; a health fact waits for a yes.
+      pack: "save facts you ask it to remember, and propose",
+      page: "save facts you tell it (a health fact only after your yes), and propose",
+    },
+    {
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. the consent is the Meet Zeno tap (lib/zeno/ui/intro.ts INTRO_WORDS, 2026-12-17).
+      pack: "(\"Turn on Zeno\"). It needs",
+      page: "(\"Meet Zeno\", with what is sent and to whom written under the button). It needs",
+    },
+    {
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. Turn Zeno off and erase is in Settings, Privacy (ZenoPrivacyErase.tsx).
+      pack: "You can turn Zeno off at any time in Settings, Zeno.",
+      page: "You can turn Zeno off at any time in Settings, Privacy.",
+    },
+    {
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. 3.1 G: no chat is deleted on a schedule under the notice of 2026-11-12 or later (awekn 20261112300000_zeno_keep_while_open.sql, zeno_retention; read on the live database 2026-12-17: every grant is on it and keep_conversations_months is null for all). 13 months: zeno_retention item 3b.
+      pack: "Your Zeno chats are kept for 12 months and then deleted automatically, or for 3 months if you choose that in Settings, Zeno; the short summary of a conversation, its weekly chapter and its search index go with it. You can delete one day of Zeno chat, or all of it, in Settings, Zeno. Facts you asked Zeno to remember stay until",
+      page: "Your Zeno chats are kept until you delete them, turn Zeno off or delete your account; we do not delete them on a schedule. The short summary of a conversation, its weekly chapter and its search index go with it. After 13 months we remove the working copy of what Zeno read to answer you; your words and Zeno's replies stay. You can delete all your Zeno chats in Settings, Zeno. Facts about you that Zeno remembers stay until",
     },
   ],
   terms: [
@@ -223,9 +266,7 @@ const pages = {
       // 3.1 E
       "a local database on your phone, protected by your phone's own encryption",
       // 3.1 H
-      "Settings, Zeno turns off Zeno and withdraws its consent, as easily as you gave it.",
       "The export includes your Zeno history, except the model's internal working notes and anti-abuse counters, which the export names and explains.",
-      "You can see, correct and delete what Zeno remembers in Settings, Zeno, delete a day of Zeno chat or all of it, and choose how long chats are kept.",
       // 3.1 I and J
       "Zeno, the training companion, is only for people aged 18 or over. We check the date of birth on your profile before every Zeno message, and Zeno pauses if a message says you are under 18.",
       "Zeno's AI key is held only on our server, never in the app, and requests to our AI provider carry a code instead of your account identifier.",
@@ -244,12 +285,19 @@ const pages = {
       { pack: "Anthropic (the AI model behind Zeno, only if you turn Zeno on; and the Hevy import's AI step, only when you import a Hevy file Awekn cannot fully read)",
         page: "Anthropic (the AI model behind Zeno, only if you turn Zeno on; and the import's AI step, only when you import a Hevy or Strong file Awekn cannot fully read)" },
       { pack: "Your messages to Zeno, a summary of your logs that the app computes, the records Zeno reads to answer you, facts you asked Zeno to remember, a reply you report, and a code made from your account identifier instead of the identifier itself; for food lookups, only the food's name; if you import from Hevy, the exercise names in your file and how each was logged (sets, weights and reps), and a few dates whose month Awekn cannot read. Never your name, email, username, date of birth, location, photos or Regimen.",
-        page: "Your messages to Zeno, a summary of your logs that the app computes, the records Zeno reads to answer you, facts you asked Zeno to remember, a reply you report, and a code made from your account identifier instead of the identifier itself; for food lookups, only the food's name; if you import from Hevy or Strong, the exercise names in your file and how each was logged (sets, weights and reps), and a few dates whose month Awekn cannot read. Never your name, email, username, date of birth, location, photos or Regimen." },
+        page: "Your messages to Zeno, a summary of your logs that the app computes, the records Zeno reads to answer you, your first name, the facts about you that Zeno remembers, a reply you report, and a code made from your account identifier instead of the identifier itself; for food lookups, only the food's name; if you import from Hevy or Strong, the exercise names in your file and how each was logged (sets, weights and reps), and a few dates whose month Awekn cannot read. Never your full name, email, username, date of birth, location, photos or Regimen." },
       "stored in the United States; processing may take place in other countries",
       "Standard Contractual Clauses with the UK and Swiss addenda (Anthropic's DPA); deleted within 30 days, or up to 2 years if flagged by Anthropic's safety systems; never used to train models.",
     ],
     // 3.1 A3 waits for the Pause row; 3.4 removes the rest.
     absent: [
+      // 2026-12-17: what the app's code made untrue (b167-applewords)
+      "kept for 12 months and then deleted automatically",
+      "choose how long chats are kept",
+      "Sleep stays on your phone.",
+      "We never send your name",
+      "Settings, Zeno turns off Zeno",
+      'to Anthropic ("Turn on Zeno")',
       "You can also pause Zeno at any time and keep your history.",
       "encrypted local SQLite",
       "processed on-device only",
@@ -284,7 +332,7 @@ const pages = {
       // the maps processors (Apple Maps, Google Maps) joined the provider table on 2026-12-10; imported weigh-ins and body
       // fat (synced, read by Zeno) were added on 2026-12-11 (ready audit P1-4); the Telegram row names the public display
       // name, free or Pro, the sign-up method and the country on 2026-12-14 (awekn 20261214090000, the founder's order)
-      "Last updated: December 14, 2026",
+      "Last updated: December 17, 2026",
       // gap-legal P1: the free JSON export, the analytics switch, the refund-usage switch, the import's AI choice and
       // the founder's alert channel, each as the app builds it (awekn wip/gap-legal)
       "It is free for every account, once every 30 days (with Awekn Pro, at any time), and covers everything you have logged, however old.",
@@ -293,15 +341,21 @@ const pages = {
       // the "asks you first" import wording is published only while the page's IMPORT_AI_CHOICE_LIVE flag is true (the
       // flag's other branch is the AMEND wording above); read from the source so a dead branch never passes this line
       ...(IMPORT_AI_CHOICE_LIVE ? ["Matching exercise names with AI is optional and the app asks you first."] : []),
+      // 2026-12-17 (b167-applewords): the sleep average, the two withdrawals' place, the age range and the trimmed event
+      "Your sleep records stay on your phone. If you turn on Zeno, your average sleep over the last 7 nights is part of the summary",
+      "The same page turns off Zeno and withdraws its consent.",
+      "You can see, correct and delete what Zeno remembers, and delete all your Zeno chats, in Settings, Zeno.",
+      "The answer stays on your phone and is not sent to our servers.",
+      "A finished workout is counted without its duration, sets or volume;",
       "Telegram (internal operational alerts to the founder)",
       "your @username and the display name on your public profile, and for a new account whether it is free or Pro",
       "Transfer Impact Assessments for the remainder (Supabase, RevenueCat), and on Standard Contractual Clauses with the UK and Swiss addenda for Anthropic (Section 6).",
       "our AI provider, Anthropic, stores data in the United States and may process it in other countries (Section 6)",
-      // Health Connect reads steps and distance only: awekn cee481b80 dropped active calories and is on origin
+      // Health Connect also reads weight and body fat with its switch on (e502a4f, 2026-12-15). Active calories: awekn cee481b80 dropped active calories and is on origin
       // restore/pre-v3 and wip/lead-b4e (app.json:213-214, lib/healthConnect.ts:57-59). Earlier builds read the number
       // but nothing saved or sent it (no consumer of activeCalories outside lib/healthConnect.ts at cee481b80~1), and the
       // page says so in those words.
-      "Awekn reads your steps and distance from Google Health Connect",
+      "Awekn uses Google Health Connect for exactly these data types. Read: your steps and distance,",
       "Earlier Android versions of Awekn also asked for active calories burned; that number stayed on your phone and was never saved or sent, and current versions no longer ask for it.",
       "Erased data can remain in our encrypted backups for up to 30 days until they are replaced",
       // Section 1's Apple and Google paragraphs: the 2.3 wording, with the source named before it.
