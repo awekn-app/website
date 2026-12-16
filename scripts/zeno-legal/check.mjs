@@ -182,9 +182,9 @@ const AMEND = {
       page: "the facts about you that Zeno remembers, and a record",
     },
     {
-      // 2026-12-17 (awekn b167-applewords), owed back to the pack. 3.1 A1: sleep (lib/zeno/brief/sections/recovery.ts), photo dates (body.ts) and the first name (person.ts firstNameLine) are in the brief.
-      pack: "(for example your training, food, weight and body measurements, recovery, steps, supplements and goals, your age in years, sex and height)",
-      page: "(for example your training, food, weight and body measurements, recovery, sleep, steps, supplements and goals, the dates of your progress photos, your first name, age in years, sex and height)",
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. 3.1 A1: sleep (lib/zeno/brief/sections/recovery.ts), photo dates (body.ts) and the first name (person.ts firstNameLine) are in the brief; the free questions' data is the server's (zeno_taste_pack).
+      pack: "a summary of your logs that the app computes on your phone (for example your training, food, weight and body measurements, recovery, steps, supplements and goals, your age in years, sex and height)",
+      page: "a summary of your logs that the app computes on your phone, or our server for the free questions (for example your training, food, weight and body measurements, recovery, sleep, steps, supplements and goals, the dates of your progress photos, your first name, age in years, sex and height)",
     },
     {
       // 2026-12-17 (awekn b167-applewords), owed back to the pack. lift notes (lib/zeno/tools/read/exercise.ts); the summary jobs (supabase/functions/zeno/jobs.ts).
