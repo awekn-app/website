@@ -33,7 +33,7 @@ const GROUPS: Array<{ name: string; rows: Array<[string, Cell, Cell]> }> = [
   {
     name: "Zeno",
     rows: [
-      ["A report on your own logs", ZENO_REPORT_EVERY, ZENO_REPORT_EVERY],
+      ["Answers from your own logs", ZENO_REPORT_EVERY, "Ask any time"],
       ["Chat with Zeno, in your own words", false, `${ZENO_PRO_MESSAGES} messages a month`],
     ],
   },

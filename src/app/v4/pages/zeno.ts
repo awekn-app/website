@@ -11,8 +11,8 @@ export const ZENO_PROMPTS = [
 /**
  * Zeno's allowance (the app's own numbers, ~/awekn lib/pro/upgradeModel.ts: ZENO_FREE_REPORTS = 1,
  * ZENO_FREE_REPORT_WEEKS = 4 and ZENO_PRO_MONTHLY_MESSAGES = 300, the paywall's compare table; the first report at
- * 4 weeks and the 7-day window, lib/zeno/taste/reportWindow.ts). Free Zeno is one report every 4 weeks and Pro gets the
- * same report; chat is Pro.
+ * 4 weeks and the 7-day window, lib/zeno/taste/reportWindow.ts). Free Zeno is one report every 4 weeks; Pro has
+ * the chat instead (it draws no report row).
  */
 export const ZENO_REPORT_EVERY = "1 every 4 weeks";
 export const ZENO_PRO_MESSAGES = 300;
