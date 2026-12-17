@@ -171,10 +171,15 @@ const AMEND = {
       page: "Importing from Hevy or Strong. Your export file is read on your phone. Matching exercise names with AI is optional and the app asks you first. Only if you choose it, and Awekn cannot read some exercise names or dates in your file, we send those exercise names, how each was logged (sets, weights and reps), and a few of the dates it could not read to our AI provider, Anthropic (a US company), once, to match them to Awekn's exercises. If you say no, Awekn matches what it can by its own rules on your phone and asks you about the rest. Anthropic does not train its models on what we send.",
     },
     {
-      // 3.1 A1, gap-legal P1 review defect 5: Zeno has a free taste (the app's taste plan, lib/zeno/ui/limits.ts), so
+      // 3.1 A1, gap-legal P1 review defect 5: Zeno has a free part (one report every 4 weeks since 2026-12-17, lib/zeno/taste/reportWindow.ts), so
       // "only for Awekn Pro members" misdescribed the free tier. Owed back to COMPLIANCE_PACK.md section 3.1, then re-vendor.
       pack: "it is only for Awekn Pro members aged 18 or over.",
-      page: "it is only for people aged 18 or over: with Awekn Pro you can message it within a monthly allowance, and without a subscription you get a free taste, a few of Zeno's suggested questions answered each month.",
+      page: "it is only for people aged 18 or over: with Awekn Pro you can message it within a monthly allowance, and without a subscription you get one Zeno report on your own logs every 4 weeks. The first report opens 4 weeks after you join, and each one stays open for 7 days.",
+    },
+    {
+      // 2026-12-17 (free Zeno is one report every 4 weeks), owed back to the pack. 3.1 A1: a report sends the same kinds of log data, with no message typed.
+      pack: "When you message Zeno, we send our AI provider",
+      page: "When you message Zeno or ask for your report, we send our AI provider",
     },
     {
       // 2026-12-17 (awekn b167-applewords), owed back to the pack. 3.1 B: facts are also saved from what is said, not only on request (awekn supabase/functions/zeno/prompt/system.ts <app_facts>).
@@ -182,9 +187,9 @@ const AMEND = {
       page: "the facts about you that Zeno remembers, and a record",
     },
     {
-      // 2026-12-17 (awekn b167-applewords), owed back to the pack. 3.1 A1: sleep (lib/zeno/brief/sections/recovery.ts), photo dates (body.ts) and the first name (person.ts firstNameLine) are in the brief; the free questions' data is the server's (zeno_taste_pack).
+      // 2026-12-17 (awekn b167-applewords), owed back to the pack. 3.1 A1: sleep (lib/zeno/brief/sections/recovery.ts), photo dates (body.ts) and the first name (person.ts firstNameLine) are in the brief; the report's data is the server's (zeno_taste_report).
       pack: "a summary of your logs that the app computes on your phone (for example your training, food, weight and body measurements, recovery, steps, supplements and goals, your age in years, sex and height)",
-      page: "a summary of your logs that the app computes on your phone, or our server for the free questions (for example your training, food, weight and body measurements, recovery, sleep, steps, supplements and goals, the dates of your progress photos, your first name, age in years, sex and height)",
+      page: "a summary of your logs that the app computes on your phone, or our server for the report (for example your training, food, weight and body measurements, recovery, sleep, steps, supplements and goals, the dates of your progress photos, your first name, age in years, sex and height)",
     },
     {
       // 2026-12-17 (awekn b167-applewords), owed back to the pack. lift notes (lib/zeno/tools/read/exercise.ts); the summary jobs (supabase/functions/zeno/jobs.ts).
@@ -231,9 +236,9 @@ const AMEND = {
       page: "",
     },
     {
-      // 6A, gap-legal P1 review defect 5: the free taste. Owed back to COMPLIANCE_PACK.md section 3.2, then re-vendor.
+      // 6A, gap-legal P1 review defect 5: the free report (2026-12-17). Owed back to COMPLIANCE_PACK.md section 3.2, then re-vendor.
       pack: "Zeno is part of Awekn Pro and is only for people aged 18 or over.",
-      page: "Zeno is part of Awekn Pro, within a monthly allowance; without a subscription you get a free taste, a few of Zeno's suggested questions answered each month. Zeno is only for people aged 18 or over.",
+      page: "Chatting with Zeno is part of Awekn Pro, within a monthly allowance; without a subscription you get one Zeno report on your own logs every 4 weeks. The first report opens 4 weeks after you join, and each one stays open for 7 days. Zeno is only for people aged 18 or over.",
     },
   ],
 };

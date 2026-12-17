@@ -49,8 +49,8 @@ must("the Telegram row lists service alerts", page.includes("Service alerts (for
 must("the Telegram row says health-consent alerts carry no id", page.includes("Alerts about health-data consent (a withdrawal, or an erasure running late) carry no account identifier."));
 // the export row's name as the app shows it
 must("no stale 'Export Data' row name", !page.includes("Settings &gt; Account &gt; Export Data"));
-// defect 5: Zeno's free taste is described
-must("3A describes the free taste", page.includes("without a subscription you get a free taste, a few of Zeno's suggested questions answered each month"));
+// defect 5: free Zeno is described: one report every 4 weeks (founder 2026-12-17)
+must("3A describes the free report", page.includes("without a subscription you get one Zeno report on your own logs every 4 weeks. The first report opens 4 weeks after you join, and each one stays open for 7 days") && !/free taste|suggested questions|free questions/.test(page));
 
 // b167-applewords (2026-12-17): the app's code against the page
 must("the sleep average is said where Health data is", page.includes("your average sleep over the last 7 nights is part of the summary that goes through our servers to our AI provider") && !page.includes("Sleep stays on your phone."));

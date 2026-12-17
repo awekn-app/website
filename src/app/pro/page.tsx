@@ -4,7 +4,7 @@ import { Faq } from "../v4/pages/kit/Faq";
 import { pageMeta } from "../v4/pages/kit/seo";
 import limits from "../../content/limits.json";
 import { PLAN_COUNT } from "../v4/pages/plans";
-import { ZENO_FREE_ANSWERS, ZENO_PRO_MESSAGES } from "../v4/pages/zeno";
+import { ZENO_PRO_MESSAGES, ZENO_REPORT_EVERY } from "../v4/pages/zeno";
 import k from "../v4/pages/kit/kit.module.css";
 import s from "../v4/pages/Pricing.module.css";
 
@@ -12,7 +12,7 @@ const { freeCaps: caps, freeWindowDays: W } = limits;
 
 export const metadata = pageMeta({
   title: "Awekn Pro",
-  description: "Get Pro in the app: your full history, deeper analytics, powerlifting tools and Zeno in your own words.",
+  description: "Get Pro in the app: your full history, deeper analytics, powerlifting tools and chat with Zeno.",
   path: "/pro",
 });
 
@@ -33,8 +33,8 @@ const GROUPS: Array<{ name: string; rows: Array<[string, Cell, Cell]> }> = [
   {
     name: "Zeno",
     rows: [
-      ["Ready-made questions about your own data", `${ZENO_FREE_ANSWERS} a month`, true],
-      ["Ask anything, in your own words", false, `${ZENO_PRO_MESSAGES} messages a month`],
+      ["A report on your own logs", ZENO_REPORT_EVERY, ZENO_REPORT_EVERY],
+      ["Chat with Zeno, in your own words", false, `${ZENO_PRO_MESSAGES} messages a month`],
     ],
   },
   {

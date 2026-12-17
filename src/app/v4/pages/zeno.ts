@@ -9,10 +9,11 @@ export const ZENO_PROMPTS = [
 ];
 
 /**
- * Zeno's allowance, said plainly (the app's own numbers, ~/awekn lib/pro/upgradeModel.ts:
- * ZENO_FREE_MONTHLY_ANSWERS = 3 and ZENO_PRO_MONTHLY_MESSAGES = 300, the paywall's compare table). Free picks from
- * ready-made questions; typing your own is Pro.
+ * Zeno's allowance (the app's own numbers, ~/awekn lib/pro/upgradeModel.ts: ZENO_FREE_REPORTS = 1,
+ * ZENO_FREE_REPORT_WEEKS = 4 and ZENO_PRO_MONTHLY_MESSAGES = 300, the paywall's compare table; the first report at
+ * 4 weeks and the 7-day window, lib/zeno/taste/reportWindow.ts). Free Zeno is one report every 4 weeks and Pro gets the
+ * same report; chat is Pro.
  */
-export const ZENO_FREE_ANSWERS = 3;
+export const ZENO_REPORT_EVERY = "1 every 4 weeks";
 export const ZENO_PRO_MESSAGES = 300;
-export const ZENO_PLAN_LINE = `Without Pro, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions on your own training each month. On Pro, ask anything in your own words, up to ${ZENO_PRO_MESSAGES} messages a month.`;
+export const ZENO_PLAN_LINE = `Without Pro, you get 1 Zeno report on your own logs every 4 weeks. The first one opens 4 weeks after you join, and each stays open for 7 days. Chatting with Zeno is part of Pro, up to ${ZENO_PRO_MESSAGES} messages a month.`;

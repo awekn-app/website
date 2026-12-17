@@ -7,7 +7,7 @@ import { Faq } from "../v4/pages/kit/Faq";
 import { MoreInAwekn } from "../v4/pages/kit/Blocks";
 import { Breadcrumbs } from "../v4/pages/kit/JsonLd";
 import { pageMeta } from "../v4/pages/kit/seo";
-import { ZENO_FREE_ANSWERS, ZENO_PLAN_LINE, ZENO_PRO_MESSAGES, ZENO_PROMPTS } from "../v4/pages/zeno";
+import { ZENO_PLAN_LINE, ZENO_PROMPTS } from "../v4/pages/zeno";
 import k from "../v4/pages/kit/kit.module.css";
 import s from "../v4/pages/Zeno.module.css";
 
@@ -34,7 +34,7 @@ export default function ZenoPage() {
         line="Your training companion. It knows every set."
         clip="V06"
         placement="/zeno"
-        caption={`Without Pro, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions a month.`}
+        caption="Without Pro, you get 1 Zeno report every 4 weeks. Chat is part of Pro."
       />
 
       <section className={k.section}>
@@ -78,7 +78,7 @@ export default function ZenoPage() {
           <div className={k.content}>
             <div className={s.gridHead}>
               <h2 id="ask-title" className={k.h2} data-reveal="heading">Ask it anything about your training.</h2>
-              <p className={k.lead} data-reveal="line">Try questions like these. It answers from your own sets, meals and weigh-ins.</p>
+              <p className={k.lead} data-reveal="line">On Pro, ask questions like these. It answers from your own sets, meals and weigh-ins.</p>
             </div>
             <PromptGrid prompts={ZENO_PROMPTS} />
             <p className={`${k.caption} ${s.after}`}>{ZENO_PLAN_LINE}</p>
@@ -97,9 +97,9 @@ export default function ZenoPage() {
 
       <Faq
         items={[
-          { q: "Do I need Pro for Zeno?", a: `Without Pro, Zeno answers ${ZENO_FREE_ANSWERS} ready-made questions about your own training each month. Pro lets you ask anything in your own words, up to ${ZENO_PRO_MESSAGES} messages a month.` },
+          { q: "Do I need Pro for Zeno?", a: `To chat with it, yes. ${ZENO_PLAN_LINE}` },
           { q: "What can Zeno change?", a: "It logs sets, past workouts and meals, adjusts and switches splits, sets goals and marks days. Every change has Undo, and when you only mention something, it asks before it logs it." },
-          { q: "Can I use Zeno today?", a: "Yes. Zeno is in the Awekn app now for everyone 18 and over, with or without Pro." },
+          { q: "Can I use Zeno today?", a: "Yes. Zeno is in the Awekn app now for everyone 18 and over. On Pro you can chat with it from the first day. Without Pro, your first report opens 4 weeks after you join." },
           { q: "Can I see what Zeno remembers?", a: "Yes. Your injuries, goals and preferences are kept in Zeno memory in Settings, where you can read and edit them." },
           { q: "Does Zeno know my plan?", a: "Yes. It reads the plan you applied, along with your sets, food, weight, steps and supplements." },
           { q: "Is Zeno a doctor?", a: "No. With pain it asks questions first and adjusts your training carefully, and it tells you when something needs a professional." },
