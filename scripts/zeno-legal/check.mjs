@@ -289,8 +289,10 @@ const pages = {
       // COMPLIANCE_PACK.md section 2.1, then re-vendor.
       { pack: "Anthropic (the AI model behind Zeno, only if you turn Zeno on; and the Hevy import's AI step, only when you import a Hevy file Awekn cannot fully read)",
         page: "Anthropic (the AI model behind Zeno, only if you turn Zeno on; and the import's AI step, only when you import a Hevy or Strong file Awekn cannot fully read)" },
+      // 2026-12-18 (privacy-next): the automatic check of Zeno's replies (awekn wip/zeno-learn, supabase/functions/zeno-check/judge.ts
+      // judgeInput: about, before, person, did, zeno; no name, no id) and heart rate never sent. Owed back to the pack.
       { pack: "Your messages to Zeno, a summary of your logs that the app computes, the records Zeno reads to answer you, facts you asked Zeno to remember, a reply you report, and a code made from your account identifier instead of the identifier itself; for food lookups, only the food's name; if you import from Hevy, the exercise names in your file and how each was logged (sets, weights and reps), and a few dates whose month Awekn cannot read. Never your name, email, username, date of birth, location, photos or Regimen.",
-        page: "Your messages to Zeno, a summary of your logs that the app computes, the records Zeno reads to answer you, your first name, the facts about you that Zeno remembers, a reply you report, and a code made from your account identifier instead of the identifier itself; for food lookups, only the food's name; if you import from Hevy or Strong, the exercise names in your file and how each was logged (sets, weights and reps), and a few dates whose month Awekn cannot read. Never your full name, email, username, date of birth, location, photos or Regimen." },
+        page: "Your messages to Zeno, a summary of your logs that the app computes, the records Zeno reads to answer you, your first name, the facts about you that Zeno remembers, a reply you report, and a code made from your account identifier instead of the identifier itself; for food lookups, only the food's name; if you import from Hevy or Strong, the exercise names in your file and how each was logged (sets, weights and reps), and a few dates whose month Awekn cannot read; for the automatic check of a sample of Zeno’s replies, the reply, your message, the earlier messages of that conversation, what Zeno read and changed, and the summary of your logs Zeno was given, without your name and without the code. Never your full name, email, username, date of birth, location, photos, heart rate or Regimen." },
       "stored in the United States; processing may take place in other countries",
       "Standard Contractual Clauses with the UK and Swiss addenda (Anthropic's DPA); deleted within 30 days, or up to 2 years if flagged by Anthropic's safety systems; never used to train models.",
     ],
@@ -337,7 +339,7 @@ const pages = {
       // the maps processors (Apple Maps, Google Maps) joined the provider table on 2026-12-10; imported weigh-ins and body
       // fat (synced, read by Zeno) were added on 2026-12-11 (ready audit P1-4); the Telegram row names the public display
       // name, free or Pro, the sign-up method and the country on 2026-12-14 (awekn 20261214090000, the founder's order)
-      "Last updated: December 17, 2026",
+      "Last updated: December 18, 2026",
       // gap-legal P1: the free JSON export, the analytics switch, the refund-usage switch, the import's AI choice and
       // the founder's alert channel, each as the app builds it (awekn wip/gap-legal)
       "It is free for every account, once every 30 days (with Awekn Pro, at any time), and covers everything you have logged, however old.",
@@ -383,7 +385,7 @@ const pages = {
     // CMP 3.2 A: kept only if the founder confirms it.
     unsettled: ["you keep your current limits until your next renewal"],
     contains: [
-      "Last updated: December 17, 2026",
+      "Last updated: December 18, 2026",
       // gap-legal P1 (Apple 3.1.2): Pro unlocks what the purchase screen lists; logging and the community stay free
       "It unlocks the Pro features listed on the purchase screen at the time you buy.",
       "Regimen is only available to users aged 18 or over",
